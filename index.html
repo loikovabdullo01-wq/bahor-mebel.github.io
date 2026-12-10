@@ -10,11 +10,8 @@
     <link rel="icon" type="image/jpeg" href="11.jpg">
     <link rel="shortcut icon" href="11.jpg">
     <link rel="apple-touch-icon" sizes="180x180" href="11.jpg">
-    <link rel="manifest" href='data:application/manifest+json,{"name":"BAHOR MEBEL","short_name":"BAHOR","start_url":"./","display":"standalone","background_color":"%23f8fafc","theme_color":"%23064e3b","icons":[{"src":"11.jpg","sizes":"512x512","type":"image/jpeg"}]}'>
     <meta name="theme-color" content="#064e3b">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="apple-mobile-web-app-title" content="БАХОР МЕБЕЛ">
 
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -294,7 +291,10 @@
                         </div>
                     </div>
                     <input id="profileName" type="text" placeholder="Ваше имя" class="bg-transparent border-b border-transparent focus:border-brand-gold text-white text-lg font-black text-center outline-none transition-colors placeholder-green-200/50 w-full max-w-[200px]">
-                    <p id="profilePhone" class="text-xs text-green-100/70 mt-1">+992 00 000 0000</p>
+                    
+                    <!-- РЕДАКТИРУЕМЫЙ НОМЕР ТЕЛЕФОНА -->
+                    <input id="profilePhoneInput" type="tel" placeholder="+992 __ ___ __ __" class="bg-transparent border-b border-transparent focus:border-brand-gold text-green-100 text-xs text-center outline-none transition-colors placeholder-green-200/50 w-full max-w-[200px] mt-1">
+                    
                     <button onclick="saveProfile()" class="mt-4 px-6 py-2 bg-brand-gold text-brand-green text-xs font-black rounded-xl shadow-md hover:bg-white transition-colors"><i class="fa-solid fa-check mr-1"></i> Сохранить</button>
                 </div>
                 <div class="p-4 space-y-2">
@@ -343,9 +343,6 @@
                         </button>
                     </div>
                 </div>
-                <div class="p-4 pt-0">
-                    <button onclick="navigateTo('home')" class="w-full py-3 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 text-sm font-bold rounded-xl hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">Вернуться на главную</button>
-                </div>
             </div>
         </section>
 
@@ -361,10 +358,6 @@
                 <div>
                     <label class="text-xs font-bold text-gray-600 dark:text-gray-400 block mb-1">Улица, дом, квартира</label>
                     <input id="addrStreet" type="text" placeholder="ул. Рудаки, 15, кв. 20" class="w-full bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl py-2.5 px-3 outline-none focus:border-brand-gold text-sm">
-                </div>
-                <div>
-                    <label class="text-xs font-bold text-gray-600 dark:text-gray-400 block mb-1">Контактный телефон</label>
-                    <input id="addrPhone" type="tel" placeholder="+992 __ ___ __ __" class="w-full bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl py-2.5 px-3 outline-none focus:border-brand-gold text-sm">
                 </div>
                 <button onclick="saveDelivery()" class="w-full bg-brand-green hover:bg-brand-lightgreen text-white font-bold py-3 rounded-xl shadow-md transition-all active:scale-95 text-sm"><i class="fa-solid fa-check mr-1"></i> Сохранить адрес</button>
                 <p id="savedAddressLabel" class="text-xs text-center text-gray-500"></p>
@@ -423,12 +416,24 @@
             <button onclick="toggleCart(false)" class="text-gray-400 hover:text-red-500 bg-gray-100 dark:bg-gray-800 rounded-full w-8 h-8 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
         </div>
         <div id="cartItems" class="flex-1 overflow-y-auto p-4 space-y-3 bg-gray-50/50 dark:bg-gray-900/50"></div>
+        
         <div class="p-4 border-t border-gray-100 dark:border-gray-800 space-y-3">
-            <div>
-                <input id="checkoutName" type="text" placeholder="Ваше имя" class="w-full bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl py-2 px-3 outline-none focus:border-brand-gold text-sm mb-2">
-                <input id="checkoutPhone" type="tel" placeholder="Телефон (+992 __ ___ __ __)" class="w-full bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl py-2 px-3 outline-none focus:border-brand-gold text-sm">
-                <p id="checkoutAddressLabel" class="text-[10px] text-gray-500 mt-2"></p>
+            <!-- ИНФО О КЛИЕНТЕ (автоматически из профиля) -->
+            <div class="bg-gray-100 dark:bg-gray-800/80 p-3 rounded-xl text-xs space-y-1.5 text-gray-700 dark:text-gray-300">
+                <div class="flex justify-between items-center">
+                    <span>👤 Клиент:</span>
+                    <span id="checkoutClientName" class="font-bold text-gray-900 dark:text-white">Не указан</span>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span>📞 Телефон:</span>
+                    <span id="checkoutClientPhone" class="font-bold text-gray-900 dark:text-white">Не указан</span>
+                </div>
+                <div class="flex justify-between items-start pt-1.5 border-t border-gray-200 dark:border-gray-700">
+                    <span>📍 Адрес:</span>
+                    <span id="checkoutAddressLabel" class="font-bold text-right max-w-[200px] text-gray-900 dark:text-white">Не выбран</span>
+                </div>
             </div>
+
             <div class="flex justify-between items-end">
                 <span class="text-gray-500 text-sm font-medium">Итого:</span>
                 <span id="cartTotal" class="text-2xl font-black text-brand-green dark:text-brand-gold">0 c.</span>
@@ -481,47 +486,47 @@ const fallbackImages = {
 function getProductImages(p) { return (p.images && p.images.length > 0) ? p.images : (fallbackImages[p.category] || fallbackImages.mebel); }
 
 const products = [
-    { id:1, name:'Спальня Аркон (Код 1010)', price:14500, category:'mebel', description:'Гарнитур Аркон. Кровать, шкаф, комод, тумбы.', images:[] },
-    { id:2, name:'Спальня Аркон (Код 4444)', price:18000, category:'mebel', description:'Просторный гарнитур Аркон.', images:[] },
-    { id:3, name:'Аркон мебель (Код 1111)', price:18500, category:'mebel', description:'Премиальный гарнитур.', images:[] },
-    { id:4, name:'Спальня Аркон (Код 9999)', price:14500, category:'mebel', description:'Классическая спальня.', images:[] },
-    { id:5, name:'Спальня Аркон (Код 9090)', price:10500, category:'mebel', description:'Компактная спальня.', images:[] },
+    { id:1, name:'Спальня Аркон (Код 1010)', price:14500, category:'mebel', description:'Гарнитур Аркон.', images:[] },
+    { id:2, name:'Спальня Аркон (Код 4444)', price:18000, category:'mebel', description:'Просторный гарнитур.', images:[] },
+    { id:3, name:'Аркон мебель (Код 1111)', price:18500, category:'mebel', description:'Премиальный.', images:[] },
+    { id:4, name:'Спальня Аркон (Код 9999)', price:14500, category:'mebel', description:'Классическая.', images:[] },
+    { id:5, name:'Спальня Аркон (Код 9090)', price:10500, category:'mebel', description:'Компактная.', images:[] },
     { id:6, name:'Спальня Рейс (Код 8383)', price:9000, category:'mebel', description:'Современный дизайн.', images:[] },
-    { id:7, name:'Спальня (Код 122)', price:11500, category:'mebel', description:'Уютная спальня.', images:[] },
-    { id:8, name:'Спальня (Код 3535)', price:9500, category:'mebel', description:'Практичный гарнитур.', images:['3535.jpg','3536.jpg','3537.jpg'] },
-    { id:9, name:'Спальня Сейф (Код 8882)', price:9200, category:'mebel', description:'Надежная мебель.', images:[] },
-    { id:10, name:'Аркон мебель (Код 7777)', price:12000, category:'mebel', description:'Элегантная спальня.', images:[] },
+    { id:7, name:'Спальня (Код 122)', price:11500, category:'mebel', description:'Уютная.', images:[] },
+    { id:8, name:'Спальня (Код 3535)', price:9500, category:'mebel', description:'Практичный.', images:['3535.jpg','3536.jpg','3537.jpg'] },
+    { id:9, name:'Спальня Сейф (Код 8882)', price:9200, category:'mebel', description:'Надежная.', images:[] },
+    { id:10, name:'Аркон мебель (Код 7777)', price:12000, category:'mebel', description:'Элегантная.', images:[] },
     { id:11, name:'Спальня Аркон (Код 0808)', price:9500, category:'mebel', description:'Матовые фасады.', images:[] },
-    { id:12, name:'Спальня Шохона', price:14000, category:'mebel', description:'Роскошная спальня.', images:[] },
-    { id:13, name:'Спальня Снег', price:12000, category:'mebel', description:'Белоснежный гарнитур.', images:[] },
-    { id:14, name:'Спальня Аркон (Код 2525)', price:5900, category:'mebel', description:'Бюджетный вариант.', images:[] },
-    { id:15, name:'Спальня Аркон (Код 0707)', price:11000, category:'mebel', description:'Стильная мебель.', images:[] },
+    { id:12, name:'Спальня Шохона', price:14000, category:'mebel', description:'Роскошная.', images:[] },
+    { id:13, name:'Спальня Снег', price:12000, category:'mebel', description:'Белоснежный.', images:[] },
+    { id:14, name:'Спальня Аркон (Код 2525)', price:5900, category:'mebel', description:'Бюджетный.', images:[] },
+    { id:15, name:'Спальня Аркон (Код 0707)', price:11000, category:'mebel', description:'Стильная.', images:[] },
     { id:16, name:'Спальня Аркон (Код 0606)', price:10500, category:'mebel', description:'Вместительный шкаф.', images:[] },
-    { id:17, name:'Спальня Аркон (Код 0505)', price:10500, category:'mebel', description:'Комфорт и стиль.', images:[] },
-    { id:18, name:'Спальня Аркон (Код 0101)', price:16000, category:'mebel', description:'Премиум-класс.', images:[] },
-    { id:19, name:'Спальня Аркон (Код 0404)', price:3000, category:'mebel', description:'Компактный набор.', images:[] },
+    { id:17, name:'Спальня Аркон (Код 0505)', price:10500, category:'mebel', description:'Комфорт.', images:[] },
+    { id:18, name:'Спальня Аркон (Код 0101)', price:16000, category:'mebel', description:'Премиум.', images:[] },
+    { id:19, name:'Спальня Аркон (Код 0404)', price:3000, category:'mebel', description:'Компактный.', images:[] },
     { id:20, name:'Спальня Аркон (Код 0303)', price:9000, category:'mebel', description:'Нейтральные тона.', images:['g1.jpg','g2.jpg','g3.jpg','g4.jpg'] },
     { id:21, name:'Спальня Аркон (Код 0202)', price:10200, category:'mebel', description:'Зеркальные вставки.', images:['j1.jpg','j2.jpg','j3.jpg','j4.jpg'] },
     { id:22, name:'Спальня Моника', price:14500, category:'mebel', description:'Утонченный дизайн.', images:['d1.jpg','d2.jpg','d3.jpg','d4.jpg'] },
-    { id:23, name:'Спальня Хает', price:13000, category:'mebel', description:'Уютная спальня.', images:['c1.jpg','c2.jpg','c3.jpg','c4.jpg'] },
-    { id:24, name:'Спальня (Код 6666)', price:9000, category:'mebel', description:'Классическая спальня.', images:[] },
-    { id:25, name:'Спальня Мария 2', price:10500, category:'mebel', description:'Женственный дизайн.', images:['b1.jpg','b2.jpg','b3.jpg'] },
-    { id:26, name:'Спальня (Код 1100)', price:9000, category:'mebel', description:'Практичный гарнитур.', images:['a1.jpg','a2.jpg','a3.jpg','a4.jpg'] },
-    { id:27, name:'Спальня (Код 1200)', price:9000, category:'mebel', description:'Современная фурнитура.', images:[] },
-    { id:28, name:'Аркон — мебель Испанд', price:14300, category:'mebel', description:'Эксклюзивная модель.', images:[] },
-    { id:29, name:'Спальня (Код 8888)', price:8600, category:'mebel', description:'Доступная спальня.', images:[] },
-    { id:30, name:'Спальня (Код 1515)', price:10200, category:'mebel', description:'Стильная спальня.', images:[] },
-    { id:31, name:'Спальня (Код 7575)', price:6500, category:'mebel', description:'Компактная спальня.', images:[] },
-    { id:32, name:'Спальня (Код 6868)', price:10500, category:'mebel', description:'Качественный гарнитур.', images:[] },
-    { id:33, name:'Спальня (Код 3401)', price:7500, category:'mebel', description:'Скандинавский стиль.', images:[] },
+    { id:23, name:'Спальня Хает', price:13000, category:'mebel', description:'Уютная.', images:['c1.jpg','c2.jpg','c3.jpg','c4.jpg'] },
+    { id:24, name:'Спальня (Код 6666)', price:9000, category:'mebel', description:'Классическая.', images:[] },
+    { id:25, name:'Спальня Мария 2', price:10500, category:'mebel', description:'Женственный.', images:['b1.jpg','b2.jpg','b3.jpg'] },
+    { id:26, name:'Спальня (Код 1100)', price:9000, category:'mebel', description:'Практичный.', images:['a1.jpg','a2.jpg','a3.jpg','a4.jpg'] },
+    { id:27, name:'Спальня (Код 1200)', price:9000, category:'mebel', description:'Современная.', images:[] },
+    { id:28, name:'Аркон — мебель Испанд', price:14300, category:'mebel', description:'Эксклюзивная.', images:[] },
+    { id:29, name:'Спальня (Код 8888)', price:8600, category:'mebel', description:'Доступная.', images:[] },
+    { id:30, name:'Спальня (Код 1515)', price:10200, category:'mebel', description:'Стильная.', images:[] },
+    { id:31, name:'Спальня (Код 7575)', price:6500, category:'mebel', description:'Компактная.', images:[] },
+    { id:32, name:'Спальня (Код 6868)', price:10500, category:'mebel', description:'Качественный.', images:[] },
+    { id:33, name:'Спальня (Код 3401)', price:7500, category:'mebel', description:'Скандинавский.', images:[] },
     { id:34, name:'Спальня (Код 2626)', price:11000, category:'mebel', description:'Эргономика.', images:[] },
     { id:35, name:'Спальня (Код 1991)', price:13000, category:'mebel', description:'С декором.', images:[] },
-    { id:36, name:'Спальня (Код 5555)', price:9000, category:'mebel', description:'Надежная мебель.', images:[] },
-    { id:37, name:'Спальня (Код 3636)', price:6900, category:'mebel', description:'Бюджетная модель.', images:[] },
-    { id:38, name:'Спальня Мария 1', price:10500, category:'mebel', description:'Классическая модель.', images:['m1.jpg','m2.jpg','m3.jpg','m4.jpg'] },
-    { id:39, name:'Спальня (Код 1234)', price:11500, category:'mebel', description:'Стильная спальня.', images:[] },
-    { id:40, name:'Спальня (Код 2345)', price:12500, category:'mebel', description:'Современная модель.', images:[] },
-    { id:41, name:'Спальня (Код 3456)', price:13500, category:'mebel', description:'Просторная спальня.', images:[] },
+    { id:36, name:'Спальня (Код 5555)', price:9000, category:'mebel', description:'Надежная.', images:[] },
+    { id:37, name:'Спальня (Код 3636)', price:6900, category:'mebel', description:'Бюджетная.', images:[] },
+    { id:38, name:'Спальня Мария 1', price:10500, category:'mebel', description:'Классическая.', images:['m1.jpg','m2.jpg','m3.jpg','m4.jpg'] },
+    { id:39, name:'Спальня (Код 1234)', price:11500, category:'mebel', description:'Стильная.', images:[] },
+    { id:40, name:'Спальня (Код 2345)', price:12500, category:'mebel', description:'Современная.', images:[] },
+    { id:41, name:'Спальня (Код 3456)', price:13500, category:'mebel', description:'Просторная.', images:[] },
     { id:42, name:'Телевизор Samsung 55" 4K Smart', price:4800, category:'tehnika', sub:'tv', description:'4K HDR, Smart TV.', images:[] },
     { id:43, name:'Телевизор LG OLED 65"', price:6500, category:'tehnika', sub:'tv', description:'OLED, Dolby Vision.', images:[] },
     { id:44, name:'Холодильник Beko No Frost', price:5200, category:'tehnika', sub:'fridge', description:'No Frost, класс А+.', images:[] },
@@ -540,6 +545,9 @@ let heroIndex = 0, heroInterval = null, searchTimeout = null;
 let depth = 0;
 let currentView = 'home';
 let pendingNavigation = null;
+
+// КЭШ СЛУЧАЙНОГО ПОРЯДКА
+let viewCache = {}; 
 
 // ========== UTILS ==========
 function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
@@ -572,19 +580,27 @@ function renderViewContent(viewId, params){
         if(params && params.type==='category'){
             const cat = categoriesData.find(c=>c.id===params.id);
             if(cat) document.getElementById('currentCategoryTitle').innerText = translations[currentLang][cat.key];
-            const filtered = products.filter(p=>p.category===params.id || p.sub===params.id);
-            renderProducts(shuffle(filtered),'catalogProductGrid');
+            
+            // Используем кэш для сохранения позиции при возврате
+            const cacheKey = `cat_${params.id}`;
+            if(!viewCache[cacheKey]){
+                const filtered = products.filter(p=>p.category===params.id || p.sub===params.id);
+                viewCache[cacheKey] = shuffle(filtered);
+            }
+            renderProducts(viewCache[cacheKey],'catalogProductGrid');
+            
         } else if(params && params.type==='search'){
             const q = params.query.toLowerCase();
-            const results = products.filter(p=>{
-                const catTrans = translations[currentLang][getCategoryKey(p)] || '';
-                return p.name.toLowerCase().includes(q)
-                    || (p.description||'').toLowerCase().includes(q)
-                    || catTrans.toLowerCase().includes(q)
-                    || String(p.price).includes(q);
-            });
-            document.getElementById('currentCategoryTitle').innerText = `Поиск: "${params.query}" (${results.length})`;
-            renderProducts(shuffle(results),'catalogProductGrid');
+            const cacheKey = `search_${q}`;
+            if(!viewCache[cacheKey]){
+                const results = products.filter(p=>{
+                    const catTrans = translations[currentLang][getCategoryKey(p)] || '';
+                    return p.name.toLowerCase().includes(q) || (p.description||'').toLowerCase().includes(q) || catTrans.toLowerCase().includes(q) || String(p.price).includes(q);
+                });
+                viewCache[cacheKey] = shuffle(results);
+            }
+            document.getElementById('currentCategoryTitle').innerText = `Поиск: "${params.query}" (${viewCache[cacheKey].length})`;
+            renderProducts(viewCache[cacheKey],'catalogProductGrid');
         }
     }
     else if(viewId==='product-details'){
@@ -595,28 +611,37 @@ function renderViewContent(viewId, params){
 }
 
 function navigateTo(viewId, options={}){
+    // Сохраняем текущую позицию скролла в историю ПЕРЕД переходом
+    if(!options.fromPopstate && history.state){
+        history.replaceState({ ...history.state, scrollY: window.scrollY }, '');
+    }
+
     document.querySelectorAll('.app-view').forEach(el=>el.classList.add('hidden'));
     const targetView = document.getElementById(`view-${viewId}`);
     if(targetView) targetView.classList.remove('hidden');
-    window.scrollTo({top:0,behavior:'smooth'});
 
+    // Обновляем кнопки меню
     ['home','catalog','profile'].forEach(k=>{
         const btn = document.getElementById(`nav-btn-${k}`);
         if(btn) btn.className = "flex flex-col items-center text-gray-400 w-14 transition-colors";
     });
-    if(viewId==='home'){
-        document.getElementById('nav-btn-home').className = "flex flex-col items-center text-brand-green dark:text-brand-gold w-14 transition-colors";
-    } else if(viewId.includes('catalog')){
-        document.getElementById('nav-btn-catalog').className = "flex flex-col items-center text-brand-green dark:text-brand-gold w-14 transition-colors";
-    } else if(['profile','delivery','locations','partners'].includes(viewId)){
-        const btn = document.getElementById('nav-btn-profile');
-        if(btn) btn.className = "flex flex-col items-center text-brand-green dark:text-brand-gold w-14 transition-colors";
-    }
+    if(viewId==='home'){ document.getElementById('nav-btn-home').className = "flex flex-col items-center text-brand-green dark:text-brand-gold w-14 transition-colors"; }
+    else if(viewId.includes('catalog')){ document.getElementById('nav-btn-catalog').className = "flex flex-col items-center text-brand-green dark:text-brand-gold w-14 transition-colors"; }
+    else if(['profile','delivery','locations','partners'].includes(viewId)){ document.getElementById('nav-btn-profile').className = "flex flex-col items-center text-brand-green dark:text-brand-gold w-14 transition-colors"; }
 
+    // Рендерим контент
     renderViewContent(viewId, options.params);
 
-    if(options.fromPopstate){ currentView = viewId; return; }
+    // Если это возврат назад — восстанавливаем скролл (с задержкой, чтобы DOM успел обновиться)
+    if(options.fromPopstate){
+        currentView = viewId;
+        setTimeout(() => {
+            window.scrollTo({ top: options.scrollY || 0, behavior: 'instant' });
+        }, 15); // небольшая задержка
+        return;
+    }
 
+    // Если это новый переход — сохраняем в историю и скроллим наверх
     if(viewId==='home' && depth>0){
         history.go(-depth);
         depth = 0;
@@ -626,6 +651,7 @@ function navigateTo(viewId, options={}){
     history.pushState({ view: viewId, params: options.params || null, depth: depth + 1 }, '');
     depth++;
     currentView = viewId;
+    window.scrollTo(0, 0); // Наверх только при новых переходах
 }
 
 function menuNavigate(viewId, params){
@@ -659,7 +685,6 @@ function closeSideMenu(){
     if(!isMenuOpen()) return;
     history.back();
 }
-
 function toggleCart(show){
     if(show){
         if(isCartOpen()) return;
@@ -674,9 +699,8 @@ function toggleCart(show){
     }
 }
 
-// ========== ПОПСТЕЙТ — ГЛАВНЫЙ ОБРАБОТЧИК ==========
+// ========== ПОПСТЕЙТ ==========
 window.addEventListener('popstate', (e) => {
-    // 1. Если открыто меню — закрываем
     if(isMenuOpen()){
         closeMenuVisually();
         if(pendingNavigation){
@@ -686,28 +710,24 @@ window.addEventListener('popstate', (e) => {
         }
         return;
     }
-    // 2. Если открыта корзина — закрываем
     if(isCartOpen()){
         closeCartVisually();
         return;
     }
-    // 3. Если state содержит view — восстанавливаем
     const state = e.state;
     if(state && state.view){
         depth = state.depth || 0;
         currentView = state.view;
-        navigateTo(state.view, { fromPopstate:true, params: state.params });
+        navigateTo(state.view, { fromPopstate:true, params: state.params, scrollY: state.scrollY });
         return;
     }
-    // 4. Дошли до низа — разрешаем выход (на главной)
     depth = 0;
     currentView = 'home';
 });
 
 // ========== РЕНДЕР ==========
 function renderCategories(){
-    const grid = document.getElementById('categoryGrid');
-    grid.innerHTML = categoriesData.map(cat=>`
+    document.getElementById('categoryGrid').innerHTML = categoriesData.map(cat=>`
         <div onclick="openCategory('${cat.id}')" class="relative h-32 sm:h-48 rounded-2xl overflow-hidden cursor-pointer group shadow-premium">
             <img src="${cat.img}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
             <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
@@ -720,6 +740,7 @@ function renderCategories(){
 }
 
 function openCategory(categoryId){
+    delete viewCache[`cat_${categoryId}`]; // Принудительно перемешиваем при новом клике
     navigateTo('catalog-products', { params:{ type:'category', id: categoryId } });
 }
 
@@ -834,6 +855,7 @@ function getCategoryKey(product){
 function performSearch(query){
     const q = query.trim();
     if(!q){ navigateTo('home'); return; }
+    delete viewCache[`search_${q.toLowerCase()}`]; // Новый поиск - новый результат
     navigateTo('catalog-products', { params:{ type:'search', query: q } });
 }
 function bindSearch(){
@@ -898,17 +920,31 @@ function updateCartUI(){
         }).join('');
     }
     document.getElementById('cartTotal').innerText = totalPrice + ' c.';
-    const addr = localStorage.getItem('delivery_address') || '';
-    const label = document.getElementById('checkoutAddressLabel');
-    if(label) label.innerText = addr ? `📍 Доставка: ${addr}` : '📍 Адрес не выбран (укажите в профиле)';
+
+    // Обновляем данные о клиенте в корзине (из профиля)
+    const cName = localStorage.getItem('profile_name') || '';
+    const cPhone = localStorage.getItem('profile_phone') || '';
+    const cAddr = localStorage.getItem('delivery_address') || '';
+    
+    document.getElementById('checkoutClientName').innerText = cName || 'Не указан';
+    document.getElementById('checkoutClientPhone').innerText = cPhone || 'Не указан';
+    document.getElementById('checkoutAddressLabel').innerText = cAddr || 'Не выбран';
 }
 
 // ========== ОФОРМЛЕНИЕ В WHATSAPP ==========
 function checkoutWhatsApp(){
     if(cart.length===0) return showToast(translations[currentLang].empty_cart,'error');
-    const name = (document.getElementById('checkoutName').value || localStorage.getItem('profile_name') || '').trim();
-    const phone = (document.getElementById('checkoutPhone').value || localStorage.getItem('profile_phone') || '').trim();
+    
+    // Автоматически берём имя и телефон из профиля (localStorage)
+    const name = localStorage.getItem('profile_name') || '';
+    const phone = localStorage.getItem('profile_phone') || '';
     const address = localStorage.getItem('delivery_address') || '';
+
+    if(!name || !phone) {
+        showToast('Пожалуйста, укажите Имя и Телефон в профиле!', 'error');
+        return; // Прерываем оформление, просим заполнить
+    }
+
     let text = '*🛒 НОВЫЙ ЗАКАЗ | БАХОР МЕБЕЛ*\n━━━━━━━━━━━━━━━━━\n*📦 СОСТАВ ЗАКАЗА:*\n\n';
     let total = 0;
     cart.forEach((item,i)=>{
@@ -917,9 +953,10 @@ function checkoutWhatsApp(){
         text += `${i+1}. *${item.name}*\n   Количество: ${item.qty} × ${item.price} с.\n   Сумма: ${sum} с.\n\n`;
     });
     text += `━━━━━━━━━━━━━━━━━\n*💰 ИТОГО: ${total} с.*\n\n`;
-    if(name) text += `👤 Имя клиента: ${name}\n`;
-    if(phone) text += `📞 Телефон: ${phone}\n`;
+    text += `👤 Имя клиента: ${name}\n`;
+    text += `📞 Телефон: ${phone}\n`;
     if(address) text += `📍 Адрес доставки: ${address}\n`;
+    
     text += '\n✅ Пожалуйста, подтвердите заказ.';
     window.open(`https://wa.me/79385401876?text=${encodeURIComponent(text)}`, '_blank');
     showToast('Заказ сформирован! Открываем WhatsApp...');
@@ -950,16 +987,23 @@ function loadProfile(){
     const name = localStorage.getItem('profile_name') || '';
     const avatar = localStorage.getItem('profile_avatar') || '';
     const phone = localStorage.getItem('profile_phone') || '';
+    
     document.getElementById('profileName').value = name;
+    document.getElementById('profilePhoneInput').value = phone; // Загружаем телефон
     document.getElementById('profileAvatar').src = avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(name||'Б')}&background=064e3b&color=fbbf24&size=200&bold=true`;
-    document.getElementById('profilePhone').innerText = phone || '+992 00 000 0000';
+    
     const addr = localStorage.getItem('delivery_address') || '';
     document.getElementById('deliveryPreview').innerText = addr || 'Не выбран';
 }
 function saveProfile(){
     const name = document.getElementById('profileName').value.trim();
+    const phone = document.getElementById('profilePhoneInput').value.trim(); // Сохраняем телефон
+    
     localStorage.setItem('profile_name', name);
-    if(name) showToast('Имя сохранено!');
+    localStorage.setItem('profile_phone', phone);
+    
+    if(name || phone) showToast('Данные профиля сохранены!');
+    updateCartUI(); // Обновляем данные в корзине
 }
 function handleAvatarChange(event){
     const file = event.target.files[0];
@@ -972,29 +1016,28 @@ function handleAvatarChange(event){
     };
     reader.readAsDataURL(file);
 }
+// Автосохранение при потере фокуса
 document.getElementById('profileName').addEventListener('blur', saveProfile);
+document.getElementById('profilePhoneInput').addEventListener('blur', saveProfile);
 
 // ========== ДОСТАВКА ==========
 function loadDeliveryForm(){
     document.getElementById('addrCity').value = localStorage.getItem('addr_city') || '';
     document.getElementById('addrStreet').value = localStorage.getItem('addr_street') || '';
-    document.getElementById('addrPhone').value = localStorage.getItem('addr_phone') || '';
     const addr = localStorage.getItem('delivery_address') || '';
     document.getElementById('savedAddressLabel').innerText = addr ? `Текущий адрес: ${addr}` : '';
 }
 function saveDelivery(){
     const city = document.getElementById('addrCity').value.trim();
     const street = document.getElementById('addrStreet').value.trim();
-    const phone = document.getElementById('addrPhone').value.trim();
     if(!city || !street){ showToast('Заполните город и улицу','error'); return; }
     localStorage.setItem('addr_city', city);
     localStorage.setItem('addr_street', street);
-    localStorage.setItem('addr_phone', phone);
     localStorage.setItem('delivery_address', `${city}, ${street}`);
-    if(phone) localStorage.setItem('profile_phone', phone);
+    
     document.getElementById('savedAddressLabel').innerText = `Текущий адрес: ${city}, ${street}`;
     document.getElementById('deliveryPreview').innerText = `${city}, ${street}`;
-    document.getElementById('profilePhone').innerText = phone || '+992 00 000 000 0';
+    updateCartUI(); // Обновляем данные в корзине
     showToast('Адрес доставки сохранён!');
 }
 
@@ -1027,8 +1070,7 @@ function restartHeroInterval(){
 
 // ========== СТАРТ ==========
 window.addEventListener('DOMContentLoaded', ()=>{
-    // ВАЖНО: сидим начальное состояние home в history
-    history.replaceState({ view:'home', depth:0 }, '');
+    history.replaceState({ view:'home', depth:0, scrollY:0 }, '');
 
     applyLanguage(currentLang);
     buildHeroDots();
@@ -1042,7 +1084,6 @@ window.addEventListener('DOMContentLoaded', ()=>{
     bindSearch();
     loadProfile();
 
-    // Стартовый экран — показываем home напрямую (без pushState)
     document.getElementById('view-home').classList.remove('hidden');
     renderViewContent('home');
     updateCartUI();
