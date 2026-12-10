@@ -49,6 +49,18 @@
             from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
+
+        .hero-slide { opacity: 0; transition: opacity 0.7s ease; pointer-events: none; position: absolute; inset: 0; }
+        .hero-slide.active { opacity: 1; pointer-events: auto; }
+
+        .side-menu { transform: translateX(-100%); transition: transform 0.3s cubic-bezier(0.4,0,0.2,1); }
+        .side-menu.open { transform: translateX(0); }
+
+        .fade-in-img { animation: imgFadeIn 0.4s ease; }
+        @keyframes imgFadeIn {
+            from { opacity: 0.3; transform: scale(0.98); }
+            to { opacity: 1; transform: scale(1); }
+        }
     </style>
 </head>
 <body class="bg-[#f8fafc] text-gray-800 dark:bg-brand-dark dark:text-gray-100 pb-24 md:pb-0 font-sans relative overflow-x-hidden selection:bg-brand-gold selection:text-brand-green">
@@ -56,7 +68,6 @@
     <!-- ЭКРАН ЗАГРУЗКИ -->
     <div id="splashScreen" class="fixed inset-0 z-[999] bg-[#f8fafc] dark:bg-brand-dark flex flex-col items-center justify-center transition-opacity duration-700">
         <div class="w-32 h-32 mb-4 relative animate-pulse">
-            <!-- ЛОГОТИП -->
             <img src="11.jpg" alt="BAHOR MEBEL" class="w-full h-full object-contain filter drop-shadow-xl" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
             <div class="absolute inset-0 hidden items-center justify-center bg-brand-green rounded-full border-4 border-brand-gold text-brand-gold text-5xl font-black">Б</div>
         </div>
@@ -70,28 +81,87 @@
     <div id="overlay" class="fixed inset-0 bg-brand-dark/60 backdrop-blur-md z-[60] opacity-0 pointer-events-none transition-opacity duration-300"></div>
     <div id="toastContainer" class="fixed bottom-24 left-1/2 transform -translate-x-1/2 z-[80] flex flex-col gap-3 w-full max-w-sm px-4 pointer-events-none"></div>
 
+    <!-- БОКОВОЕ СЛАЙД-МЕНЮ -->
+    <aside id="sideMenu" class="side-menu fixed top-0 left-0 w-[280px] h-full bg-white dark:bg-brand-dark z-[75] shadow-2xl flex flex-col">
+        <div class="p-5 bg-gradient-to-br from-brand-green to-[#053a2a] text-white">
+            <div class="flex items-center gap-3 mb-1">
+                <div class="w-10 h-10 rounded-lg overflow-hidden bg-white flex items-center justify-center">
+                    <img src="11.jpg" alt="Logo" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <span class="hidden w-full h-full items-center justify-center text-brand-green font-black">Б</span>
+                </div>
+                <div>
+                    <h1 class="text-base font-black leading-none">БАХОР</h1>
+                    <p class="text-[9px] text-brand-gold font-bold tracking-[0.2em] mt-0.5">МЕБЕЛ</p>
+                </div>
+            </div>
+            <p class="text-[10px] text-green-100/70 mt-3">Мебель и техника премиум-класса</p>
+        </div>
+
+        <nav class="flex-1 overflow-y-auto p-3 space-y-1">
+            <button onclick="closeSideMenu(); navigateTo('home')" class="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 text-left transition-colors">
+                <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center"><i class="fa-solid fa-house text-xs"></i></div>
+                <span class="font-bold text-sm">Главная</span>
+            </button>
+            <button onclick="closeSideMenu(); navigateTo('catalog-categories')" class="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 text-left transition-colors">
+                <div class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center"><i class="fa-solid fa-list text-xs"></i></div>
+                <span class="font-bold text-sm">Каталог</span>
+            </button>
+            <button onclick="closeSideMenu(); navigateTo('profile')" class="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 text-left transition-colors">
+                <div class="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center"><i class="fa-solid fa-user text-xs"></i></div>
+                <span class="font-bold text-sm">Профиль</span>
+            </button>
+            <button onclick="closeSideMenu(); navigateTo('delivery')" class="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 text-left transition-colors">
+                <div class="w-8 h-8 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center"><i class="fa-solid fa-truck text-xs"></i></div>
+                <span class="font-bold text-sm">Адрес доставки</span>
+            </button>
+            <button onclick="closeSideMenu(); navigateTo('locations')" class="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 text-left transition-colors">
+                <div class="w-8 h-8 rounded-lg bg-pink-100 text-pink-700 flex items-center justify-center"><i class="fa-solid fa-location-dot text-xs"></i></div>
+                <span class="font-bold text-sm">Локации / точки выдачи</span>
+            </button>
+            <button onclick="closeSideMenu(); navigateTo('partners')" class="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 text-left transition-colors">
+                <div class="w-8 h-8 rounded-lg bg-cyan-100 text-cyan-700 flex items-center justify-center"><i class="fa-solid fa-handshake text-xs"></i></div>
+                <span class="font-bold text-sm">Партнёры</span>
+            </button>
+            <button onclick="closeSideMenu(); toggleCart(true)" class="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 text-left transition-colors">
+                <div class="w-8 h-8 rounded-lg bg-rose-100 text-rose-700 flex items-center justify-center"><i class="fa-solid fa-bag-shopping text-xs"></i></div>
+                <span class="font-bold text-sm">Корзина</span>
+            </button>
+        </nav>
+
+        <!-- КНОПКА НАЗАД ПО ЦЕНТРУ -->
+        <div class="p-3 border-t border-gray-100 dark:border-gray-800">
+            <button onclick="closeSideMenu()" class="w-full flex items-center justify-center gap-2 py-3 bg-gray-100 dark:bg-gray-800 hover:bg-brand-green hover:text-white text-gray-800 dark:text-gray-200 font-bold text-sm rounded-xl transition-colors">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Назад</span>
+            </button>
+        </div>
+    </aside>
+
     <!-- ХЕДЕР -->
     <header class="sticky top-0 z-50 bg-white/90 dark:bg-brand-dark/90 backdrop-blur-xl border-b border-gray-100 dark:border-gray-800 shadow-sm">
         <div class="container mx-auto px-4 py-2 sm:py-3">
             <div class="flex justify-between items-center gap-2">
-                <!-- НОВЫЙ ЛОГОТИП -->
-                <a href="#" class="flex items-center gap-2 flex-shrink-0" onclick="navigateTo('home')">
-                    <div class="w-10 h-10 rounded-lg overflow-hidden flex items-center justify-center bg-white shadow-sm border border-gray-100 dark:border-gray-800">
-                        <img src="11.jpg" alt="Logo" class="w-full h-full object-contain" onerror="this.src='https://i.ibb.co/680mY0K/bahor-logo-placeholder.png'">
-                    </div>
-                    <div class="hidden sm:block">
-                        <h1 class="text-lg font-black text-brand-green dark:text-white leading-none tracking-tight">БАХОР</h1>
-                        <p class="text-[9px] text-brand-gold font-bold tracking-[0.2em] mt-0.5">МЕБЕЛ</p>
-                    </div>
-                </a>
+                <div class="flex items-center gap-2 flex-shrink-0">
+                    <button onclick="openSideMenu()" class="w-10 h-10 flex items-center justify-center rounded-full text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+                        <i class="fa-solid fa-bars text-lg"></i>
+                    </button>
+                    <a href="#" class="flex items-center gap-2" onclick="event.preventDefault(); navigateTo('home')">
+                        <div class="w-9 h-9 rounded-lg overflow-hidden flex items-center justify-center bg-white shadow-sm border border-gray-100 dark:border-gray-800">
+                            <img src="11.jpg" alt="Logo" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <span class="hidden w-full h-full items-center justify-center text-brand-green font-black text-lg">Б</span>
+                        </div>
+                        <div class="hidden sm:block">
+                            <h1 class="text-base font-black text-brand-green dark:text-white leading-none tracking-tight">БАХОР</h1>
+                            <p class="text-[9px] text-brand-gold font-bold tracking-[0.2em] mt-0.5">МЕБЕЛ</p>
+                        </div>
+                    </a>
+                </div>
 
-                <!-- Поиск -->
                 <div class="hidden md:flex flex-1 max-w-lg relative mx-4 group">
-                    <input type="text" id="searchInput" data-i18n="search" placeholder="Поиск..." class="w-full bg-gray-100 dark:bg-gray-800/50 border border-transparent focus:border-brand-gold rounded-xl py-2 px-4 pr-10 focus:ring-2 focus:ring-brand-gold/20 outline-none text-sm transition-all">
+                    <input type="text" id="searchInput" placeholder="Поиск по названию, коду, категории..." class="w-full bg-gray-100 dark:bg-gray-800/50 border border-transparent focus:border-brand-gold rounded-xl py-2 px-4 pr-10 focus:ring-2 focus:ring-brand-gold/20 outline-none text-sm transition-all">
                     <button class="absolute right-3 top-2.5 text-gray-400 group-focus-within:text-brand-gold"><i class="fa-solid fa-magnifying-glass"></i></button>
                 </div>
 
-                <!-- Иконки -->
                 <div class="flex items-center gap-1 sm:gap-2 flex-shrink-0">
                     <button onclick="toggleCart(true)" class="w-10 h-10 flex items-center justify-center rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 relative transition-all">
                         <i class="fa-solid fa-bag-shopping text-lg"></i>
@@ -100,9 +170,8 @@
                 </div>
             </div>
             
-            <!-- Мобильный поиск -->
             <div class="mt-2 md:hidden relative group">
-                <input type="text" id="mobileSearchInput" data-i18n="search" placeholder="Поиск..." class="w-full bg-gray-100 dark:bg-gray-800 border border-transparent focus:border-brand-gold rounded-xl py-2 px-4 pr-10 focus:ring-2 focus:ring-brand-gold/20 outline-none text-sm transition-all">
+                <input type="text" id="mobileSearchInput" placeholder="Поиск..." class="w-full bg-gray-100 dark:bg-gray-800 border border-transparent focus:border-brand-gold rounded-xl py-2 px-4 pr-10 focus:ring-2 focus:ring-brand-gold/20 outline-none text-sm transition-all">
                 <button class="absolute right-3 top-2.5 text-gray-400"><i class="fa-solid fa-magnifying-glass"></i></button>
             </div>
         </div>
@@ -114,32 +183,73 @@
         <!-- ЭКРАН 1: ГЛАВНАЯ -->
         <section id="view-home" class="app-view container mx-auto px-4 mt-4 sm:mt-6">
             
-            <!-- КОМПАКТНЫЙ БАННЕР -->
-            <div class="bg-gradient-to-r from-brand-green to-[#053a2a] rounded-2xl p-4 sm:p-6 text-white relative overflow-hidden shadow-lg mb-6">
-                <div class="relative z-10 flex flex-col sm:flex-row justify-between items-center gap-4">
-                    <div class="text-center sm:text-left">
-                        <span class="bg-brand-gold text-brand-green text-[9px] font-black px-2 py-0.5 rounded-full uppercase tracking-wider mb-2 inline-block">Доставка Бе Пул</span>
-                        <h2 class="text-xl sm:text-2xl font-black mb-1 leading-tight" data-i18n="banner_title">Идеальный уют для дома</h2>
-                        <p class="text-green-50/80 text-xs sm:text-sm font-medium" data-i18n="banner_desc">Мебель и техника высшего качества.</p>
+            <!-- HERO-СЛАЙДЕР -->
+            <div class="relative rounded-2xl overflow-hidden shadow-2xl mb-6 h-56 sm:h-72 lg:h-80">
+                <div id="heroCarousel" class="relative w-full h-full">
+                    <!-- SLIDE 1 -->
+                    <div class="hero-slide active" data-slide="0">
+                        <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&q=80&w=1200" class="w-full h-full object-cover" alt="banner1">
+                        <div class="absolute inset-0 bg-gradient-to-r from-brand-green via-brand-green/85 to-brand-green/30"></div>
+                        <div class="absolute inset-0 flex items-center p-6 sm:p-10">
+                            <div class="max-w-md">
+                                <span class="bg-brand-gold text-brand-green text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-wider mb-3 inline-block">Доставка Бе Пул</span>
+                                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black text-white mb-2 leading-tight">Идеальный уют<br>для вашего дома</h2>
+                                <p class="text-green-50/90 text-xs sm:text-sm mb-4 font-medium">Мебель и техника высшего качества</p>
+                                <button onclick="navigateTo('catalog-categories')" class="bg-brand-gold hover:bg-white text-brand-green font-bold py-2 px-5 rounded-xl shadow-lg transition-all transform active:scale-95 text-xs sm:text-sm">Смотреть каталог</button>
+                            </div>
+                        </div>
                     </div>
-                    <button onclick="navigateTo('catalog-categories')" class="bg-brand-gold text-brand-green font-bold py-2 px-5 rounded-xl shadow-md hover:bg-white transition-all transform active:scale-95 text-xs sm:text-sm whitespace-nowrap" data-i18n="view_catalog">
-                        Смотреть каталог
-                    </button>
+                    <!-- SLIDE 2 -->
+                    <div class="hero-slide" data-slide="1">
+                        <img src="https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?auto=format&fit=crop&q=80&w=1200" class="w-full h-full object-cover" alt="banner2">
+                        <div class="absolute inset-0 bg-gradient-to-r from-[#0f172a] via-[#0f172a]/85 to-[#0f172a]/30"></div>
+                        <div class="absolute inset-0 flex items-center p-6 sm:p-10">
+                            <div class="max-w-md">
+                                <span class="bg-brand-gold text-brand-green text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-wider mb-3 inline-block">Скидки до 30%</span>
+                                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black text-white mb-2 leading-tight">Спальни Аркон<br>по супер-цене</h2>
+                                <p class="text-gray-200 text-xs sm:text-sm mb-4 font-medium">Премиальное качество по доступной цене</p>
+                                <button onclick="openCategory('mebel')" class="bg-brand-gold hover:bg-white text-brand-green font-bold py-2 px-5 rounded-xl shadow-lg transition-all transform active:scale-95 text-xs sm:text-sm">Выбрать спальню</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- SLIDE 3 -->
+                    <div class="hero-slide" data-slide="2">
+                        <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&q=80&w=1200" class="w-full h-full object-cover" alt="banner3">
+                        <div class="absolute inset-0 bg-gradient-to-r from-[#7c2d12] via-[#7c2d12]/85 to-[#7c2d12]/30"></div>
+                        <div class="absolute inset-0 flex items-center p-6 sm:p-10">
+                            <div class="max-w-md">
+                                <span class="bg-brand-gold text-brand-green text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-wider mb-3 inline-block">Новинки</span>
+                                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black text-white mb-2 leading-tight">Техника для<br>вашей кухни</h2>
+                                <p class="text-orange-50/90 text-xs sm:text-sm mb-4 font-medium">Холодильники, плиты, микроволновки</p>
+                                <button onclick="openCategory('tehnika')" class="bg-brand-gold hover:bg-white text-brand-green font-bold py-2 px-5 rounded-xl shadow-lg transition-all transform active:scale-95 text-xs sm:text-sm">Купить технику</button>
+                            </div>
+                        </div>
+                    </div>
                 </div>
+
+                <!-- Стрелки -->
+                <button onclick="changeHeroSlide(-1)" class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/20 hover:bg-white/40 backdrop-blur-md flex items-center justify-center text-white transition-colors z-10">
+                    <i class="fa-solid fa-chevron-left text-xs"></i>
+                </button>
+                <button onclick="changeHeroSlide(1)" class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/20 hover:bg-white/40 backdrop-blur-md flex items-center justify-center text-white transition-colors z-10">
+                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                </button>
+
+                <!-- Точки -->
+                <div id="heroDots" class="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2 z-10"></div>
             </div>
 
             <div class="flex items-center justify-between mb-3 px-1">
-                <h3 class="text-lg font-black text-gray-900 dark:text-white" data-i18n="popular">Популярные товары</h3>
-                <button onclick="navigateTo('catalog-categories')" class="text-brand-green dark:text-brand-gold font-bold text-xs hover:underline" data-i18n="all_categories">Все категории</button>
+                <h3 class="text-lg font-black text-gray-900 dark:text-white">Популярные товары</h3>
+                <button onclick="navigateTo('catalog-categories')" class="text-brand-green dark:text-brand-gold font-bold text-xs hover:underline">Все категории</button>
             </div>
 
-            <!-- Сетка 2x2 для мобилок -->
             <div id="homeProductGrid" class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4"></div>
         </section>
 
         <!-- ЭКРАН 2: КАТЕГОРИИ -->
         <section id="view-catalog-categories" class="app-view hidden container mx-auto px-4 mt-4">
-            <h3 class="text-xl font-black mb-4 text-gray-900 dark:text-white" data-i18n="catalog">Каталог товаров</h3>
+            <h3 class="text-xl font-black mb-4 text-gray-900 dark:text-white">Каталог товаров</h3>
             <div id="categoryGrid" class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4"></div>
         </section>
 
@@ -157,7 +267,7 @@
         <!-- ЭКРАН 4: ДЕТАЛИ ТОВАРА -->
         <section id="view-product-details" class="app-view hidden container mx-auto px-4 mt-2 pb-10">
             <button onclick="goBackFromProduct()" class="mb-3 flex items-center gap-2 text-gray-500 hover:text-brand-green font-bold text-sm transition-colors">
-                <i class="fa-solid fa-arrow-left"></i> <span data-i18n="back">Назад</span>
+                <i class="fa-solid fa-arrow-left"></i> <span>Назад</span>
             </button>
 
             <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-premium overflow-hidden border border-gray-100 dark:border-gray-700">
@@ -165,11 +275,16 @@
                     <!-- Галерея -->
                     <div class="w-full lg:w-1/2 p-4 bg-gray-50 dark:bg-gray-900/50 relative">
                         <div class="relative aspect-square rounded-xl overflow-hidden bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700" ontouchstart="handleDetailsTouchStart(event)" ontouchend="handleDetailsTouchEnd(event)">
-                            <img id="detailImg" src="" class="w-full h-full object-cover transition-opacity duration-300">
-                            <button onclick="changeDetailImage(-1)" class="absolute left-2 top-1/2 -translate-y-1/2 bg-white/80 w-8 h-8 rounded-full flex items-center justify-center shadow-md"><i class="fa-solid fa-chevron-left text-xs"></i></button>
-                            <button onclick="changeDetailImage(1)" class="absolute right-2 top-1/2 -translate-y-1/2 bg-white/80 w-8 h-8 rounded-full flex items-center justify-center shadow-md"><i class="fa-solid fa-chevron-right text-xs"></i></button>
+                            <img id="detailImg" src="" class="w-full h-full object-cover fade-in-img">
+                            <button onclick="changeDetailImage(-1)" class="absolute left-2 top-1/2 -translate-y-1/2 bg-white/90 dark:bg-gray-800/90 w-9 h-9 rounded-full flex items-center justify-center shadow-md hover:bg-white transition-colors">
+                                <i class="fa-solid fa-chevron-left text-xs"></i>
+                            </button>
+                            <button onclick="changeDetailImage(1)" class="absolute right-2 top-1/2 -translate-y-1/2 bg-white/90 dark:bg-gray-800/90 w-9 h-9 rounded-full flex items-center justify-center shadow-md hover:bg-white transition-colors">
+                                <i class="fa-solid fa-chevron-right text-xs"></i>
+                            </button>
                         </div>
-                        <div id="detailDots" class="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-1.5 bg-black/30 px-2 py-1.5 rounded-full backdrop-blur-md"></div>
+                        <div id="detailThumbs" class="flex gap-2 mt-3 overflow-x-auto hide-scrollbar"></div>
+                        <div id="detailDots" class="absolute bottom-24 left-1/2 -translate-x-1/2 flex gap-1.5 bg-black/30 px-2 py-1.5 rounded-full backdrop-blur-md"></div>
                     </div>
 
                     <!-- Информация -->
@@ -179,23 +294,22 @@
                         
                         <div class="flex items-center gap-3 mb-4 pb-4 border-b border-gray-100 dark:border-gray-700">
                             <span id="detailPrice" class="text-2xl font-black text-brand-green dark:text-brand-gold">0 c.</span>
-                            <span class="bg-green-100 text-green-700 text-[10px] font-bold px-2 py-1 rounded" data-i18n="in_stock">В наличии</span>
+                            <span class="bg-green-100 text-green-700 text-[10px] font-bold px-2 py-1 rounded">В наличии</span>
                         </div>
 
                         <div class="mb-6 flex-1">
-                            <h3 class="text-sm font-bold text-gray-900 dark:text-white mb-2" data-i18n="description">Описание</h3>
+                            <h3 class="text-sm font-bold text-gray-900 dark:text-white mb-2">Описание</h3>
                             <p id="detailDesc" class="text-gray-600 dark:text-gray-400 text-xs sm:text-sm leading-relaxed">Описание...</p>
                         </div>
 
                         <button id="detailAddToCartBtn" class="w-full bg-brand-green hover:bg-brand-lightgreen text-white font-bold py-3 rounded-xl shadow-md transition-all active:scale-95 flex items-center justify-center gap-2 text-sm">
-                            <i class="fa-solid fa-cart-plus"></i> <span data-i18n="add_to_cart">Добавить в корзину</span>
+                            <i class="fa-solid fa-cart-plus"></i> <span>Добавить в корзину</span>
                         </button>
                     </div>
                 </div>
 
-                <!-- Похожие -->
                 <div class="p-4 border-t border-gray-100 dark:border-gray-700 bg-gray-50 dark:bg-gray-900/50">
-                    <h3 class="text-sm font-black text-gray-900 dark:text-white mb-3" data-i18n="similar">Похожие товары</h3>
+                    <h3 class="text-sm font-black text-gray-900 dark:text-white mb-3">Похожие товары</h3>
                     <div id="similarProductsGrid" class="grid grid-cols-2 md:grid-cols-4 gap-3"></div>
                 </div>
             </div>
@@ -203,26 +317,58 @@
 
         <!-- ЭКРАН 5: ПРОФИЛЬ -->
         <section id="view-profile" class="app-view hidden container mx-auto px-4 mt-4 pb-10">
-            <h3 class="text-xl font-black mb-4 text-gray-900 dark:text-white" data-i18n="profile">Профиль</h3>
+            <h3 class="text-xl font-black mb-4 text-gray-900 dark:text-white">Профиль</h3>
             
             <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-premium overflow-hidden border border-gray-100 dark:border-gray-700">
                 <!-- Шапка профиля -->
-                <div class="p-6 flex flex-col items-center border-b border-gray-100 dark:border-gray-700 bg-gray-50 dark:bg-gray-900/30">
-                    <div class="w-20 h-20 bg-brand-green rounded-full flex items-center justify-center text-brand-gold text-3xl font-black shadow-lg mb-3">
-                        Б
+                <div class="p-6 flex flex-col items-center border-b border-gray-100 dark:border-gray-700 bg-gradient-to-br from-brand-green to-[#053a2a]">
+                    <input type="file" id="avatarInput" accept="image/*" class="hidden" onchange="handleAvatarChange(event)">
+                    <div onclick="document.getElementById('avatarInput').click()" class="relative w-24 h-24 rounded-full overflow-hidden border-4 border-brand-gold shadow-xl mb-3 cursor-pointer group">
+                        <img id="profileAvatar" src="" class="w-full h-full object-cover bg-white" alt="avatar">
+                        <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <i class="fa-solid fa-camera text-white text-xl"></i>
+                        </div>
                     </div>
-                    <h4 class="text-lg font-black text-gray-900 dark:text-white">Гость / Мехмон</h4>
-                    <p class="text-xs text-gray-500 mt-1">+992 00 000 0000</p>
-                    <button class="mt-4 px-6 py-2 bg-brand-green text-white text-xs font-bold rounded-xl shadow-md hover:bg-brand-lightgreen transition-colors" data-i18n="login">Войти в аккаунт</button>
+                    <input id="profileName" type="text" placeholder="Ваше имя" class="bg-transparent border-b border-transparent focus:border-brand-gold text-white text-lg font-black text-center outline-none transition-colors placeholder-green-200/50 w-full max-w-[200px]">
+                    <p id="profilePhone" class="text-xs text-green-100/70 mt-1">+992 00 000 0000</p>
+                    <button onclick="saveProfile()" class="mt-4 px-6 py-2 bg-brand-gold text-brand-green text-xs font-black rounded-xl shadow-md hover:bg-white transition-colors">
+                        <i class="fa-solid fa-check mr-1"></i> Сохранить
+                    </button>
                 </div>
 
-                <!-- Настройки -->
+                <!-- Кнопки разделов -->
                 <div class="p-4 space-y-2">
-                    <!-- Язык -->
+                    <button onclick="navigateTo('delivery')" class="w-full flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800/50 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-purple-100 text-purple-600 flex items-center justify-center"><i class="fa-solid fa-truck"></i></div>
+                            <div class="text-left">
+                                <span class="text-sm font-bold text-gray-800 dark:text-gray-200 block">Адрес доставки</span>
+                                <span id="deliveryPreview" class="text-[10px] text-gray-500">Не выбран</span>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-gray-400 text-xs"></i>
+                    </button>
+
+                    <button onclick="navigateTo('locations')" class="w-full flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800/50 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-pink-100 text-pink-600 flex items-center justify-center"><i class="fa-solid fa-location-dot"></i></div>
+                            <span class="text-sm font-bold text-gray-800 dark:text-gray-200">Локации / точки выдачи</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-gray-400 text-xs"></i>
+                    </button>
+
+                    <button onclick="navigateTo('partners')" class="w-full flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800/50 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-lg bg-cyan-100 text-cyan-600 flex items-center justify-center"><i class="fa-solid fa-handshake"></i></div>
+                            <span class="text-sm font-bold text-gray-800 dark:text-gray-200">Партнёры</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-gray-400 text-xs"></i>
+                    </button>
+
                     <div class="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800/50 rounded-xl">
                         <div class="flex items-center gap-3">
                             <div class="w-8 h-8 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center"><i class="fa-solid fa-globe"></i></div>
-                            <span class="text-sm font-bold text-gray-800 dark:text-gray-200" data-i18n="language">Язык сайта</span>
+                            <span class="text-sm font-bold text-gray-800 dark:text-gray-200">Язык сайта</span>
                         </div>
                         <select id="profileLangSelect" class="bg-white dark:bg-gray-700 border border-gray-200 dark:border-gray-600 text-sm rounded-lg px-2 py-1 outline-none font-medium cursor-pointer">
                             <option value="ru">Русский</option>
@@ -231,29 +377,111 @@
                         </select>
                     </div>
 
-                    <!-- Тема -->
                     <div class="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800/50 rounded-xl">
                         <div class="flex items-center gap-3">
                             <div class="w-8 h-8 rounded-lg bg-yellow-100 text-yellow-600 flex items-center justify-center"><i class="fa-solid fa-moon"></i></div>
-                            <span class="text-sm font-bold text-gray-800 dark:text-gray-200" data-i18n="theme">Тёмная тема</span>
+                            <span class="text-sm font-bold text-gray-800 dark:text-gray-200">Тёмная тема</span>
                         </div>
                         <button id="profileThemeToggle" class="w-12 h-6 bg-gray-300 dark:bg-brand-green rounded-full relative transition-colors">
                             <div class="w-5 h-5 bg-white rounded-full absolute top-0.5 left-0.5 dark:translate-x-6 transition-transform shadow-sm"></div>
                         </button>
                     </div>
-
-                    <!-- Инфо -->
-                    <div class="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800/50 rounded-xl cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
-                        <div class="flex items-center gap-3">
-                            <div class="w-8 h-8 rounded-lg bg-gray-200 text-gray-600 flex items-center justify-center"><i class="fa-solid fa-circle-info"></i></div>
-                            <span class="text-sm font-bold text-gray-800 dark:text-gray-200" data-i18n="about">О компании</span>
-                        </div>
-                        <i class="fa-solid fa-chevron-right text-gray-400 text-xs"></i>
-                    </div>
                 </div>
                 
                 <div class="p-4 pt-0">
-                    <button onclick="navigateTo('home')" class="w-full py-3 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 text-sm font-bold rounded-xl hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors" data-i18n="back_home">Вернуться на главную</button>
+                    <button onclick="navigateTo('home')" class="w-full py-3 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 text-sm font-bold rounded-xl hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">Вернуться на главную</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ЭКРАН 6: АДРЕС ДОСТАВКИ -->
+        <section id="view-delivery" class="app-view hidden container mx-auto px-4 mt-4 pb-10">
+            <button onclick="navigateTo('profile')" class="mb-3 flex items-center gap-2 text-gray-500 hover:text-brand-green font-bold text-sm">
+                <i class="fa-solid fa-arrow-left"></i> Назад
+            </button>
+            <h3 class="text-xl font-black mb-4 text-gray-900 dark:text-white">Адрес доставки</h3>
+            <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-premium border border-gray-100 dark:border-gray-700 p-5 space-y-4">
+                <div>
+                    <label class="text-xs font-bold text-gray-600 dark:text-gray-400 block mb-1">Город / район</label>
+                    <input id="addrCity" type="text" placeholder="Душанбе" class="w-full bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl py-2.5 px-3 outline-none focus:border-brand-gold text-sm">
+                </div>
+                <div>
+                    <label class="text-xs font-bold text-gray-600 dark:text-gray-400 block mb-1">Улица, дом, квартира</label>
+                    <input id="addrStreet" type="text" placeholder="ул. Рудаки, 15, кв. 20" class="w-full bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl py-2.5 px-3 outline-none focus:border-brand-gold text-sm">
+                </div>
+                <div>
+                    <label class="text-xs font-bold text-gray-600 dark:text-gray-400 block mb-1">Контактный телефон</label>
+                    <input id="addrPhone" type="tel" placeholder="+992 __ ___ __ __" class="w-full bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl py-2.5 px-3 outline-none focus:border-brand-gold text-sm">
+                </div>
+                <button onclick="saveDelivery()" class="w-full bg-brand-green hover:bg-brand-lightgreen text-white font-bold py-3 rounded-xl shadow-md transition-all active:scale-95 text-sm">
+                    <i class="fa-solid fa-check mr-1"></i> Сохранить адрес
+                </button>
+                <p id="savedAddressLabel" class="text-xs text-center text-gray-500"></p>
+            </div>
+        </section>
+
+        <!-- ЭКРАН 7: ЛОКАЦИИ -->
+        <section id="view-locations" class="app-view hidden container mx-auto px-4 mt-4 pb-10">
+            <button onclick="navigateTo('profile')" class="mb-3 flex items-center gap-2 text-gray-500 hover:text-brand-green font-bold text-sm">
+                <i class="fa-solid fa-arrow-left"></i> Назад
+            </button>
+            <h3 class="text-xl font-black mb-4 text-gray-900 dark:text-white">Локации / точки выдачи</h3>
+            <div class="space-y-3">
+                <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-premium border border-gray-100 dark:border-gray-700 p-4 flex items-start gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-brand-green text-brand-gold flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-store"></i></div>
+                    <div>
+                        <h4 class="font-black text-sm text-gray-900 dark:text-white">Главный магазин — Душанбе</h4>
+                        <p class="text-xs text-gray-500 mt-1">ул. Рудаки, 45 (ТЦ Бахор, 2 этаж)</p>
+                        <p class="text-xs text-gray-500">Пн–Вс: 09:00 – 20:00</p>
+                        <a href="tel:+992000000000" class="text-brand-green dark:text-brand-gold text-xs font-bold mt-2 inline-block">+992 00 000 00 00</a>
+                    </div>
+                </div>
+                <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-premium border border-gray-100 dark:border-gray-700 p-4 flex items-start gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-brand-green text-brand-gold flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-store"></i></div>
+                    <div>
+                        <h4 class="font-black text-sm text-gray-900 dark:text-white">Филиал — Худжанд</h4>
+                        <p class="text-xs text-gray-500 mt-1">ул. Ленина, 12</p>
+                        <p class="text-xs text-gray-500">Пн–Вс: 09:00 – 20:00</p>
+                        <a href="tel:+992000000000" class="text-brand-green dark:text-brand-gold text-xs font-bold mt-2 inline-block">+992 00 000 00 00</a>
+                    </div>
+                </div>
+                <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-premium border border-gray-100 dark:border-gray-700 p-4 flex items-start gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-brand-green text-brand-gold flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-warehouse"></i></div>
+                    <div>
+                        <h4 class="font-black text-sm text-gray-900 dark:text-white">Пункт выдачи — Бохтар</h4>
+                        <p class="text-xs text-gray-500 mt-1">ул. Айни, 8</p>
+                        <p class="text-xs text-gray-500">Пн–Сб: 10:00 – 18:00</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ЭКРАН 8: ПАРТНЁРЫ -->
+        <section id="view-partners" class="app-view hidden container mx-auto px-4 mt-4 pb-10">
+            <button onclick="navigateTo('profile')" class="mb-3 flex items-center gap-2 text-gray-500 hover:text-brand-green font-bold text-sm">
+                <i class="fa-solid fa-arrow-left"></i> Назад
+            </button>
+            <h3 class="text-xl font-black mb-4 text-gray-900 dark:text-white">Наши партнёры</h3>
+            <div class="grid grid-cols-2 gap-3">
+                <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-premium border border-gray-100 dark:border-gray-700 p-4 flex flex-col items-center text-center">
+                    <div class="w-12 h-12 rounded-full bg-brand-green text-brand-gold flex items-center justify-center mb-2"><i class="fa-solid fa-couch"></i></div>
+                    <h4 class="font-black text-sm">Arkon Mebel</h4>
+                    <p class="text-[10px] text-gray-500 mt-1">Официальный поставщик спален</p>
+                </div>
+                <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-premium border border-gray-100 dark:border-gray-700 p-4 flex flex-col items-center text-center">
+                    <div class="w-12 h-12 rounded-full bg-brand-green text-brand-gold flex items-center justify-center mb-2"><i class="fa-solid fa-tv"></i></div>
+                    <h4 class="font-black text-sm">Samsung</h4>
+                    <p class="text-[10px] text-gray-500 mt-1">Бытовая техника</p>
+                </div>
+                <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-premium border border-gray-100 dark:border-gray-700 p-4 flex flex-col items-center text-center">
+                    <div class="w-12 h-12 rounded-full bg-brand-green text-brand-gold flex items-center justify-center mb-2"><i class="fa-solid fa-industry"></i></div>
+                    <h4 class="font-black text-sm">LG</h4>
+                    <p class="text-[10px] text-gray-500 mt-1">Электроника и климат</p>
+                </div>
+                <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-premium border border-gray-100 dark:border-gray-700 p-4 flex flex-col items-center text-center">
+                    <div class="w-12 h-12 rounded-full bg-brand-green text-brand-gold flex items-center justify-center mb-2"><i class="fa-solid fa-fire-burner"></i></div>
+                    <h4 class="font-black text-sm">Beko</h4>
+                    <p class="text-[10px] text-gray-500 mt-1">Кухонная техника</p>
                 </div>
             </div>
         </section>
@@ -261,100 +489,56 @@
     </main>
 
     <!-- КОРЗИНА -->
-    <div id="cartSidebar" class="fixed top-0 right-0 w-full sm:w-[350px] h-full bg-white dark:bg-brand-dark z-[70] shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col sm:rounded-l-3xl overflow-hidden">
+    <div id="cartSidebar" class="fixed top-0 right-0 w-full sm:w-[380px] h-full bg-white dark:bg-brand-dark z-[70] shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col sm:rounded-l-3xl overflow-hidden">
         <div class="flex justify-between items-center p-4 border-b border-gray-100 dark:border-gray-800">
-            <h2 class="text-lg font-black flex items-center gap-2"><i class="fa-solid fa-bag-shopping text-brand-gold"></i> <span data-i18n="cart">Корзина</span></h2>
+            <h2 class="text-lg font-black flex items-center gap-2"><i class="fa-solid fa-bag-shopping text-brand-gold"></i> Корзина</h2>
             <button onclick="toggleCart(false)" class="text-gray-400 hover:text-red-500 bg-gray-100 dark:bg-gray-800 rounded-full w-8 h-8 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
         </div>
         <div id="cartItems" class="flex-1 overflow-y-auto p-4 space-y-3 bg-gray-50/50 dark:bg-gray-900/50"></div>
-        <div class="p-4 border-t border-gray-100 dark:border-gray-800">
-            <div class="flex justify-between items-end mb-4">
-                <span class="text-gray-500 text-sm font-medium" data-i18n="total">Итого:</span>
+        <div class="p-4 border-t border-gray-100 dark:border-gray-800 space-y-3">
+            <div>
+                <input id="checkoutName" type="text" placeholder="Ваше имя" class="w-full bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl py-2 px-3 outline-none focus:border-brand-gold text-sm mb-2">
+                <input id="checkoutPhone" type="tel" placeholder="Телефон (+992 __ ___ __ __)" class="w-full bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl py-2 px-3 outline-none focus:border-brand-gold text-sm">
+                <p id="checkoutAddressLabel" class="text-[10px] text-gray-500 mt-2"></p>
+            </div>
+            <div class="flex justify-between items-end">
+                <span class="text-gray-500 text-sm font-medium">Итого:</span>
                 <span id="cartTotal" class="text-2xl font-black text-brand-green dark:text-brand-gold">0 c.</span>
             </div>
-            <button onclick="checkout()" class="w-full bg-brand-green hover:bg-brand-lightgreen text-white font-bold py-3 rounded-xl shadow-lg transition-all active:scale-95 text-sm" data-i18n="checkout">Оформить заказ</button>
+            <button onclick="checkoutWhatsApp()" class="w-full bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold py-3 rounded-xl shadow-lg transition-all active:scale-95 text-sm flex items-center justify-center gap-2">
+                <i class="fa-brands fa-whatsapp text-lg"></i> Оформить заказ
+            </button>
         </div>
     </div>
 
     <!-- МОБИЛЬНАЯ НАВИГАЦИЯ -->
     <nav class="fixed bottom-4 left-4 right-4 bg-white/95 dark:bg-gray-900/95 backdrop-blur-xl border border-gray-200 dark:border-gray-800 flex justify-around items-center h-[64px] z-50 md:hidden shadow-[0_5px_20px_rgba(0,0,0,0.1)] rounded-2xl">
         <button onclick="navigateTo('home')" id="nav-btn-home" class="flex flex-col items-center text-brand-green dark:text-brand-gold w-14 transition-colors">
-            <i class="fa-solid fa-house text-xl mb-0.5"></i><span class="text-[9px] font-bold" data-i18n="home">Главная</span>
+            <i class="fa-solid fa-house text-xl mb-0.5"></i><span class="text-[9px] font-bold">Главная</span>
         </button>
         <button onclick="navigateTo('catalog-categories')" id="nav-btn-catalog" class="flex flex-col items-center text-gray-400 hover:text-brand-green dark:hover:text-brand-gold w-14 transition-colors">
-            <i class="fa-solid fa-list text-xl mb-0.5"></i><span class="text-[9px] font-medium" data-i18n="catalog">Каталог</span>
+            <i class="fa-solid fa-list text-xl mb-0.5"></i><span class="text-[9px] font-medium">Каталог</span>
         </button>
         <button onclick="toggleCart(true)" class="flex flex-col items-center text-gray-400 hover:text-brand-green dark:hover:text-brand-gold relative w-14 transition-colors">
             <i class="fa-solid fa-bag-shopping text-xl mb-0.5"></i>
             <span class="absolute top-0 right-1 bg-brand-gold text-gray-900 text-[9px] font-black rounded-full h-4 w-4 flex items-center justify-center border border-white dark:border-gray-900 mobile-cart-count shadow-sm">0</span>
-            <span class="text-[9px] font-medium" data-i18n="cart">Корзина</span>
+            <span class="text-[9px] font-medium">Корзина</span>
         </button>
         <button onclick="navigateTo('profile')" id="nav-btn-profile" class="flex flex-col items-center text-gray-400 hover:text-brand-green dark:hover:text-brand-gold w-14 transition-colors">
-            <i class="fa-regular fa-user text-xl mb-0.5"></i><span class="text-[9px] font-medium" data-i18n="profile">Профиль</span>
+            <i class="fa-regular fa-user text-xl mb-0.5"></i><span class="text-[9px] font-medium">Профиль</span>
         </button>
     </nav>
 
     <script>
-        // --- ПЕРЕВОДЫ (i18n) ---
+        // --- ПЕРЕВОДЫ ---
         const translations = {
-            ru: {
-                search: "Поиск...", banner_title: "Идеальный уют для дома", banner_desc: "Мебель и техника высшего качества.",
-                view_catalog: "Смотреть каталог", popular: "Популярные товары", all_categories: "Все категории",
-                catalog: "Каталог товаров", home: "Главная", cart: "Корзина", profile: "Профиль", back: "Назад",
-                in_stock: "В наличии", description: "Описание", add_to_cart: "Добавить в корзину", similar: "Похожие товары",
-                total: "Итого:", checkout: "Оформить заказ", language: "Язык сайта", theme: "Тёмная тема",
-                about: "О компании", back_home: "Вернуться на главную", login: "Войти в аккаунт", empty_cart: "Корзина пуста",
-                mebel: "Мебель", tv: "Телевизоры", fridge: "Холодильники", stove: "Плиты", tehnika: "Бытовая техника"
-            },
-            tj: {
-                search: "Ҷустуҷӯ...", banner_title: "Фароғати комил барои хона", banner_desc: "Мебел ва техникаи баландсифат.",
-                view_catalog: "Дидани каталог", popular: "Молҳои машҳур", all_categories: "Ҳамаи категорияҳо",
-                catalog: "Каталоги молҳо", home: "Асосӣ", cart: "Сабад", profile: "Профил", back: "Бозгашт",
-                in_stock: "Дар анбор", description: "Тавсиф", add_to_cart: "Ба сабад", similar: "Молҳои монанд",
-                total: "Ҳамагӣ:", checkout: "Фармоиш додан", language: "Забони сайт", theme: "Мавзӯи торик",
-                about: "Дар бораи ширкат", back_home: "Ба саҳифаи асосӣ", login: "Дохил шудан", empty_cart: "Сабад холӣ аст",
-                mebel: "Мебел", tv: "Телевизорҳо", fridge: "Яхдонҳо", stove: "Плитаҳо", tehnika: "Техникаи маишӣ"
-            },
-            en: {
-                search: "Search...", banner_title: "Perfect comfort for home", banner_desc: "High quality furniture and appliances.",
-                view_catalog: "View Catalog", popular: "Popular Products", all_categories: "All Categories",
-                catalog: "Product Catalog", home: "Home", cart: "Cart", profile: "Profile", back: "Back",
-                in_stock: "In stock", description: "Description", add_to_cart: "Add to cart", similar: "Similar products",
-                total: "Total:", checkout: "Checkout", language: "Site Language", theme: "Dark Theme",
-                about: "About Company", back_home: "Back to Home", login: "Login", empty_cart: "Cart is empty",
-                mebel: "Furniture", tv: "TVs", fridge: "Refrigerators", stove: "Stoves", tehnika: "Appliances"
-            }
+            ru: { mebel:"Мебель", tv:"Телевизоры", fridge:"Холодильники", stove:"Плиты", tehnika:"Бытовая техника", empty_cart:"Корзина пуста", add_to_cart:"Добавлено в корзину" },
+            tj: { mebel:"Мебел", tv:"Телевизорҳо", fridge:"Яхдонҳо", stove:"Плитаҳо", tehnika:"Техникаи маишӣ", empty_cart:"Сабад холӣ аст", add_to_cart:"Ба сабад илова шуд" },
+            en: { mebel:"Furniture", tv:"TVs", fridge:"Refrigerators", stove:"Stoves", tehnika:"Appliances", empty_cart:"Cart is empty", add_to_cart:"Added to cart" }
         };
-
         let currentLang = localStorage.getItem('site_lang') || 'ru';
 
-        function applyLanguage(lang) {
-            currentLang = lang;
-            localStorage.setItem('site_lang', lang);
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const key = el.getAttribute('data-i18n');
-                if (translations[lang] && translations[lang][key]) {
-                    if (el.tagName === 'INPUT') {
-                        el.placeholder = translations[lang][key];
-                    } else {
-                        el.innerText = translations[lang][key];
-                    }
-                }
-            });
-            // Обновляем селектор в профиле
-            const sel = document.getElementById('profileLangSelect');
-            if(sel) sel.value = lang;
-
-            // Перерисовываем категории и товары, если они на экране
-            if (!document.getElementById('view-catalog-categories').classList.contains('hidden')) renderCategories();
-            if (!document.getElementById('view-home').classList.contains('hidden')) renderProducts(products, 'homeProductGrid');
-            if (!document.getElementById('view-product-details').classList.contains('hidden') && currentDetailProductId) {
-                const p = products.find(x => x.id === currentDetailProductId);
-                if(p) document.getElementById('detailCategory').innerText = translations[currentLang][getCategoryKey(p)];
-            }
-        }
-
-        // --- БАЗА ДАННЫХ ---
+        // --- БАЗА ---
         const categoriesData = [
             { id: 'mebel', key: 'mebel', icon: 'fa-couch', img: 'https://images.unsplash.com/photo-1505693314120-0d443867891c?auto=format&fit=crop&q=80&w=400' },
             { id: 'tv', key: 'tv', icon: 'fa-tv', img: 'https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&q=80&w=400' },
@@ -363,94 +547,189 @@
             { id: 'tehnika', key: 'tehnika', icon: 'fa-plug', img: 'https://images.unsplash.com/photo-1626806819282-2c1dc01a5e0c?auto=format&fit=crop&q=80&w=400' }
         ];
 
-      const products = [
-    // --- МЕБЕЛЬ (41 ТОВАР - СПАЛЬНИ) ---
-    // --- МЕБЕЛЬ (41 ТОВАР - СПАЛЬНИ) ---
-{ id: 1, name: 'Спальня Аркон (Код 1010)', price: 14500, category: 'mebel', description: 'Гарнитур спальни Аркон. Включает кровать, шкаф, комод и тумбы. Высокое качество и стильный дизайн.', images: [] },
-{ id: 2, name: 'Спальня Аркон (Код 4444)', price: 18000, category: 'mebel', description: 'Просторный гарнитур Аркон. Вместительный шкаф и мягкое изголовье кровати.', images: [] },
-{ id: 3, name: 'Аркон мебель (Код 1111)', price: 18500, category: 'mebel', description: 'Премиальный гарнитур спальни. Массив дерева и качественная фурнитура.', images: [] },
-{ id: 4, name: 'Спальня Аркон (Код 9999)', price: 14500, category: 'mebel', description: 'Классическая спальня Аркон. Кровать с подъемным механизмом и зеркальный шкаф.', images: [] },
-{ id: 5, name: 'Спальня Аркон (Код 9090)', price: 10500, category: 'mebel', description: 'Компактная и стильная спальня для современной квартиры.', images: [] },
-{ id: 6, name: 'Спальня Рейс (Код 8383)', price: 9000, category: 'mebel', description: 'Современный дизайн с плавными линиями. Отличный выбор по соотношению цены и качества.', images: [] },
-{ id: 7, name: 'Спальня (Код 122)', price: 11500, category: 'mebel', description: 'Уютная спальня с вместительными местами хранения.', images: [] },
-{ id: 8, name: 'Спальня (Код 3535)', price: 9500, category: 'mebel', description: 'Практичный гарнитур в светлых тонах. Визуально расширяет пространство.', images: ['3535.jpg','3536.jpg','3537.jpg'] },
-{ id: 9, name: 'Спальня Сейф (Код 8882)', price: 9200, category: 'mebel', description: 'Надежная и долговечная мебель. Включает все необходимые элементы.', images: [] },
-{ id: 10, name: 'Аркон мебель (Код 7777)', price: 12000, category: 'mebel', description: 'Элегантная спальня с резными элементами.', images: [] },
-{ id: 11, name: 'Спальня Аркон (Код 0808)', price: 9500, category: 'mebel', description: 'Современный гарнитур с матовыми фасадами.', images: [] },
-{ id: 12, name: 'Спальня Шохона', price: 14000, category: 'mebel', description: 'Роскошная спальня Шохона. Королевский дизайн и премиальные материалы.', images: [] },
-{ id: 13, name: 'Спальня Снег', price: 12000, category: 'mebel', description: 'Белоснежный гарнитур спальни. Создает ощущение чистоты и свежести.', images: [] },
-{ id: 14, name: 'Спальня Аркон (Код 2525)', price: 5900, category: 'mebel', description: 'Бюджетный вариант спальни Аркон. Все необходимое для комфортного сна.', images: [] },
-{ id: 15, name: 'Спальня Аркон (Код 0707)', price: 11000, category: 'mebel', description: 'Стильная и практичная мебель для спальни.', images: [] },
-{ id: 16, name: 'Спальня Аркон (Код 0606)', price: 10500, category: 'mebel', description: 'Гарнитур с вместительным шкафом и удобной кроватью.', images: [] },
-{ id: 17, name: 'Спальня Аркон (Код 0505)', price: 10500, category: 'mebel', description: 'Отличный выбор для тех, кто ценит комфорт и стиль.', images: [] },
-{ id: 18, name: 'Спальня Аркон (Код 0101)', price: 16000, category: 'mebel', description: 'Просторная спальня премиум-класса.', images: [] },
-{ id: 19, name: 'Спальня Аркон (Код 0404)', price: 3000, category: 'mebel', description: 'Компактный набор мебели для спальни. Кровать и тумбочка.', images: [] },
-{ id: 20, name: 'Спальня Аркон (Код 0303)', price: 9000, category: 'mebel', description: 'Современная спальня Аркон в нейтральных тонах.', images: ['g1.jpg','g2.jpg','g3.jpg','g4.jpg'] },
-{ id: 21, name: 'Спальня Аркон (Код 0202)', price: 10200, category: 'mebel', description: 'Гарнитур с зеркальными вставками и мягким изголовьем.', images: ['j1.jpg','j2.jpg','j3.jpg','j4.jpg'] },
-{ id: 22, name: 'Спальня Моника', price: 14500, category: 'mebel', description: 'Гарнитур Моника. Утонченный дизайн и качественные материалы.', images: ['d1.jpg','d2.jpg','d3.jpg','d4.jpg'] },
-{ id: 23, name: 'Спальня Хает', price: 13000, category: 'mebel', description: 'Уютная и теплая спальня Хает. Идеальна для семейного отдыха.', images: ['c1.jpg','c2.jpg','c3.jpg','c4.jpg'] },
-{ id: 24, name: 'Спальня (Код 6666)', price: 9000, category: 'mebel', description: 'Классическая спальня с вместительным шкафом.', images: [] },
-{ id: 25, name: 'Спальня Мария 2', price: 10500, category: 'mebel', description: 'Модель Мария 2. Женственный дизайн с плавными линиями.', images: ['b1.jpg','b2.jpg','b3.jpg'] },
-{ id: 26, name: 'Спальня (Код 1100)', price: 9000, category: 'mebel', description: 'Практичный гарнитур для ежедневного использования.', images: ['a1.jpg','a2.jpg','a3.jpg','a4.jpg'] },
-{ id: 27, name: 'Спальня (Код 1200)', price: 9000, category: 'mebel', description: 'Спальня с современной фурнитурой и долговечным покрытием.', images: [] },
-{ id: 28, name: 'Аркон — мебель Испанд', price: 14300, category: 'mebel', description: 'Эксклюзивная модель Испанд от Аркон. Особый стиль и комфорт.', images: [] },
-{ id: 29, name: 'Спальня (Код 8888)', price: 8600, category: 'mebel', description: 'Доступная и качественная спальня.', images: [] },
-{ id: 30, name: 'Спальня (Код 1515)', price: 10200, category: 'mebel', description: 'Стильная спальня с оптимальным набором мебели.', images: [] },
-{ id: 31, name: 'Спальня (Код 7575)', price: 6500, category: 'mebel', description: 'Компактная спальня для небольших помещений.', images: [] },
-{ id: 32, name: 'Спальня (Код 6868)', price: 10500, category: 'mebel', description: 'Качественный гарнитур по приятной цене.', images: [] },
-{ id: 33, name: 'Спальня (Код 3401)', price: 7500, category: 'mebel', description: 'Легкая и воздушная спальня в скандинавском стиле.', images: [] },
-{ id: 34, name: 'Спальня (Код 2626)', price: 11000, category: 'mebel', description: 'Гарнитур с улучшенной эргономикой.', images: [] },
-{ id: 35, name: 'Спальня (Код 1991)', price: 13000, category: 'mebel', description: 'Премиальная спальня с декоративными элементами.', images: [] },
-{ id: 36, name: 'Спальня (Код 5555)', price: 9000, category: 'mebel', description: 'Надежная мебель для спальни. Простая сборка.', images: [] },
-{ id: 37, name: 'Спальня (Код 3636)', price: 6900, category: 'mebel', description: 'Бюджетная модель с базовым набором.', images: [] },
-{ id: 38, name: 'Спальня Мария 1', price: 10500, category: 'mebel', description: 'Классическая модель Мария 1. Универсальный дизайн.', images: ['m1.jpg','m2.jpg','m3.jpg','m4.jpg'] },
-{ id: 39, name: 'Спальня (Код 1234)', price: 11500, category: 'mebel', description: 'Стильная спальня с кодом 1234.', images: [] },
-{ id: 40, name: 'Спальня (Код 2345)', price: 12500, category: 'mebel', description: 'Современная модель с кодом 2345.', images: [] },
-{ id: 41, name: 'Спальня (Код 3456)', price: 13500, category: 'mebel', description: 'Просторная спальня с кодом 3456.', images: [] },
+        // FALLBACK-КАРТИНКИ (если у товара нет своих фото)
+        const fallbackImages = {
+            mebel: [
+                'https://images.unsplash.com/photo-1505693314120-0d443867891c?auto=format&fit=crop&q=80&w=600',
+                'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&q=80&w=600',
+                'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&q=80&w=600'
+            ],
+            tehnika: [
+                'https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&q=80&w=600',
+                'https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?auto=format&fit=crop&q=80&w=600',
+                'https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&q=80&w=600'
+            ]
+        };
+        function getProductImages(p) {
+            if (p.images && p.images.length > 0) return p.images;
+            return fallbackImages[p.category] || fallbackImages.mebel;
+        }
 
-// --- БЫТОВАЯ ТЕХНИКА (8 ТОВАРОВ) ---
-{ id: 42, name: 'Телевизор Samsung 55" 4K Smart', price: 4800, category: 'tehnika', sub: 'tv', description: '55-дюймовый телевизор с кристально чистым 4K разрешением и технологией HDR. Умная система Smart TV.', images: [] },
-{ id: 43, name: 'Телевизор LG OLED 65"', price: 6500, category: 'tehnika', sub: 'tv', description: 'Премиальный OLED телевизор с идеальным черным цветом. Поддержка Dolby Vision.', images: [] },
-{ id: 44, name: 'Холодильник Beko No Frost', price: 5200, category: 'tehnika', sub: 'fridge', description: 'Двухкамерный холодильник с системой No Frost. Экономичный класс энергопотребления А+.', images: [] },
-{ id: 45, name: 'Холодильник двухдверный Indesit', price: 6100, category: 'tehnika', sub: 'fridge', description: 'Надежный холодильник с нижней морозильной камерой. Вместительный объем.', images: [] },
-{ id: 46, name: 'Плита газовая 4 комфорки', price: 2200, category: 'tehnika', sub: 'stove', description: 'Классическая газовая плита с 4 конфорками и электрическим духовым шкафом.', images: [] },
-{ id: 47, name: 'Плита электрическая стеклокерамика', price: 2500, category: 'tehnika', sub: 'stove', description: 'Стильная стеклокерамическая варочная панель. Быстрый нагрев, легко моется.', images: [] },
-{ id: 48, name: 'Стиральная машина LG 7кг', price: 4300, category: 'tehnika', description: 'Стиральная машина с прямым приводом Inverter Direct Drive. Загрузка 7 кг.', images: [] },
-{ id: 49, name: 'Микроволновая печь Samsung', price: 950, category: 'tehnika', description: 'Компактная микроволновая печь с грилем. Быстрый разогрев и приготовление.', images: [] }
-];
+        const products = [
+            // --- МЕБЕЛЬ (41 товар) ---
+            { id: 1, name: 'Спальня Аркон (Код 1010)', price: 14500, category: 'mebel', description: 'Гарнитур спальни Аркон. Включает кровать, шкаф, комод и тумбы.', images: [] },
+            { id: 2, name: 'Спальня Аркон (Код 4444)', price: 18000, category: 'mebel', description: 'Просторный гарнитур Аркон. Вместительный шкаф и мягкое изголовье.', images: [] },
+            { id: 3, name: 'Аркон мебель (Код 1111)', price: 18500, category: 'mebel', description: 'Премиальный гарнитур. Массив дерева и качественная фурнитура.', images: [] },
+            { id: 4, name: 'Спальня Аркон (Код 9999)', price: 14500, category: 'mebel', description: 'Классическая спальня Аркон. Кровать с подъемным механизмом.', images: [] },
+            { id: 5, name: 'Спальня Аркон (Код 9090)', price: 10500, category: 'mebel', description: 'Компактная и стильная спальня для современной квартиры.', images: [] },
+            { id: 6, name: 'Спальня Рейс (Код 8383)', price: 9000, category: 'mebel', description: 'Современный дизайн с плавными линиями.', images: [] },
+            { id: 7, name: 'Спальня (Код 122)', price: 11500, category: 'mebel', description: 'Уютная спальня с вместительными местами хранения.', images: [] },
+            { id: 8, name: 'Спальня (Код 3535)', price: 9500, category: 'mebel', description: 'Практичный гарнитур в светлых тонах.', images: ['3535.jpg','3536.jpg','3537.jpg'] },
+            { id: 9, name: 'Спальня Сейф (Код 8882)', price: 9200, category: 'mebel', description: 'Надежная и долговечная мебель.', images: [] },
+            { id: 10, name: 'Аркон мебель (Код 7777)', price: 12000, category: 'mebel', description: 'Элегантная спальня с резными элементами.', images: [] },
+            { id: 11, name: 'Спальня Аркон (Код 0808)', price: 9500, category: 'mebel', description: 'Современный гарнитур с матовыми фасадами.', images: [] },
+            { id: 12, name: 'Спальня Шохона', price: 14000, category: 'mebel', description: 'Роскошная спальня Шохона. Королевский дизайн.', images: [] },
+            { id: 13, name: 'Спальня Снег', price: 12000, category: 'mebel', description: 'Белоснежный гарнитур спальни.', images: [] },
+            { id: 14, name: 'Спальня Аркон (Код 2525)', price: 5900, category: 'mebel', description: 'Бюджетный вариант спальни Аркон.', images: [] },
+            { id: 15, name: 'Спальня Аркон (Код 0707)', price: 11000, category: 'mebel', description: 'Стильная и практичная мебель.', images: [] },
+            { id: 16, name: 'Спальня Аркон (Код 0606)', price: 10500, category: 'mebel', description: 'Гарнитур с вместительным шкафом.', images: [] },
+            { id: 17, name: 'Спальня Аркон (Код 0505)', price: 10500, category: 'mebel', description: 'Отличный выбор для ценителей комфорта.', images: [] },
+            { id: 18, name: 'Спальня Аркон (Код 0101)', price: 16000, category: 'mebel', description: 'Просторная спальня премиум-класса.', images: [] },
+            { id: 19, name: 'Спальня Аркон (Код 0404)', price: 3000, category: 'mebel', description: 'Компактный набор мебели для спальни.', images: [] },
+            { id: 20, name: 'Спальня Аркон (Код 0303)', price: 9000, category: 'mebel', description: 'Современная спальня в нейтральных тонах.', images: ['g1.jpg','g2.jpg','g3.jpg','g4.jpg'] },
+            { id: 21, name: 'Спальня Аркон (Код 0202)', price: 10200, category: 'mebel', description: 'Гарнитур с зеркальными вставками.', images: ['j1.jpg','j2.jpg','j3.jpg','j4.jpg'] },
+            { id: 22, name: 'Спальня Моника', price: 14500, category: 'mebel', description: 'Гарнитур Моника. Утонченный дизайн.', images: ['d1.jpg','d2.jpg','d3.jpg','d4.jpg'] },
+            { id: 23, name: 'Спальня Хает', price: 13000, category: 'mebel', description: 'Уютная и теплая спальня Хает.', images: ['c1.jpg','c2.jpg','c3.jpg','c4.jpg'] },
+            { id: 24, name: 'Спальня (Код 6666)', price: 9000, category: 'mebel', description: 'Классическая спальня с вместительным шкафом.', images: [] },
+            { id: 25, name: 'Спальня Мария 2', price: 10500, category: 'mebel', description: 'Модель Мария 2. Женственный дизайн.', images: ['b1.jpg','b2.jpg','b3.jpg'] },
+            { id: 26, name: 'Спальня (Код 1100)', price: 9000, category: 'mebel', description: 'Практичный гарнитур для ежедневного использования.', images: ['a1.jpg','a2.jpg','a3.jpg','a4.jpg'] },
+            { id: 27, name: 'Спальня (Код 1200)', price: 9000, category: 'mebel', description: 'Современная фурнитура и долговечное покрытие.', images: [] },
+            { id: 28, name: 'Аркон — мебель Испанд', price: 14300, category: 'mebel', description: 'Эксклюзивная модель Испанд.', images: [] },
+            { id: 29, name: 'Спальня (Код 8888)', price: 8600, category: 'mebel', description: 'Доступная и качественная спальня.', images: [] },
+            { id: 30, name: 'Спальня (Код 1515)', price: 10200, category: 'mebel', description: 'Стильная спальня с оптимальным набором.', images: [] },
+            { id: 31, name: 'Спальня (Код 7575)', price: 6500, category: 'mebel', description: 'Компактная спальня для небольших помещений.', images: [] },
+            { id: 32, name: 'Спальня (Код 6868)', price: 10500, category: 'mebel', description: 'Качественный гарнитур по приятной цене.', images: [] },
+            { id: 33, name: 'Спальня (Код 3401)', price: 7500, category: 'mebel', description: 'Скандинавский стиль.', images: [] },
+            { id: 34, name: 'Спальня (Код 2626)', price: 11000, category: 'mebel', description: 'Улучшенная эргономика.', images: [] },
+            { id: 35, name: 'Спальня (Код 1991)', price: 13000, category: 'mebel', description: 'Премиальная спальня с декором.', images: [] },
+            { id: 36, name: 'Спальня (Код 5555)', price: 9000, category: 'mebel', description: 'Надежная мебель для спальни.', images: [] },
+            { id: 37, name: 'Спальня (Код 3636)', price: 6900, category: 'mebel', description: 'Бюджетная модель с базовым набором.', images: [] },
+            { id: 38, name: 'Спальня Мария 1', price: 10500, category: 'mebel', description: 'Классическая модель Мария 1.', images: ['m1.jpg','m2.jpg','m3.jpg','m4.jpg'] },
+            { id: 39, name: 'Спальня (Код 1234)', price: 11500, category: 'mebel', description: 'Стильная спальня с кодом 1234.', images: [] },
+            { id: 40, name: 'Спальня (Код 2345)', price: 12500, category: 'mebel', description: 'Современная модель с кодом 2345.', images: [] },
+            { id: 41, name: 'Спальня (Код 3456)', price: 13500, category: 'mebel', description: 'Просторная спальня с кодом 3456.', images: [] },
+            // --- ТЕХНИКА ---
+            { id: 42, name: 'Телевизор Samsung 55" 4K Smart', price: 4800, category: 'tehnika', sub: 'tv', description: '55-дюймовый телевизор с 4K разрешением и HDR.', images: [] },
+            { id: 43, name: 'Телевизор LG OLED 65"', price: 6500, category: 'tehnika', sub: 'tv', description: 'Премиальный OLED телевизор с Dolby Vision.', images: [] },
+            { id: 44, name: 'Холодильник Beko No Frost', price: 5200, category: 'tehnika', sub: 'fridge', description: 'Двухкамерный холодильник No Frost. Класс А+.', images: [] },
+            { id: 45, name: 'Холодильник двухдверный Indesit', price: 6100, category: 'tehnika', sub: 'fridge', description: 'Надежный холодильник с нижней морозильной камерой.', images: [] },
+            { id: 46, name: 'Плита газовая 4 комфорки', price: 2200, category: 'tehnika', sub: 'stove', description: 'Классическая газовая плита с 4 конфорками.', images: [] },
+            { id: 47, name: 'Плита электрическая стеклокерамика', price: 2500, category: 'tehnika', sub: 'stove', description: 'Стильная стеклокерамическая варочная панель.', images: [] },
+            { id: 48, name: 'Стиральная машина LG 7кг', price: 4300, category: 'tehnika', description: 'Прямой привод Inverter Direct Drive. 7 кг.', images: [] },
+            { id: 49, name: 'Микроволновая печь Samsung', price: 950, category: 'tehnika', description: 'Компактная микроволновка с грилем.', images: [] }
+        ];
 
-        let cart = [];
-        let productImgIndex = {}; 
+        let cart = JSON.parse(localStorage.getItem('cart_data') || '[]');
         let currentDetailProductId = null;
         let detailImgIndex = 0;
         let previousView = 'home';
+        let heroIndex = 0;
+        let heroInterval = null;
+        let searchTimeout = null;
+
+        // --- УТИЛИТЫ ---
+        function shuffle(arr) {
+            const a = [...arr];
+            for (let i = a.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [a[i], a[j]] = [a[j], a[i]];
+            }
+            return a;
+        }
+
+        function showToast(msg, type = 'success') {
+            const c = document.getElementById('toastContainer');
+            const t = document.createElement('div');
+            t.className = `toast-show bg-${type === 'error' ? 'red-500' : 'brand-green'} text-white px-4 py-3 rounded-xl shadow-2xl font-bold text-sm transform translate-y-20 opacity-0 transition-all duration-300`;
+            t.innerHTML = `<i class="fa-solid fa-${type === 'error' ? 'circle-exclamation' : 'circle-check'} mr-2"></i>${msg}`;
+            c.appendChild(t);
+            setTimeout(() => { t.style.opacity = '0'; t.style.transform = 'translateY(20px)'; setTimeout(() => t.remove(), 300); }, 2200);
+        }
+
+        // --- БОКОВОЕ МЕНЮ ---
+        function openSideMenu() {
+            document.getElementById('sideMenu').classList.add('open');
+            document.getElementById('overlay').classList.add('overlay-open');
+            document.body.style.overflow = 'hidden';
+            history.pushState({ menuOpen: true }, '');
+        }
+        function closeSideMenu() {
+            const menu = document.getElementById('sideMenu');
+            if (!menu.classList.contains('open')) return;
+            menu.classList.remove('open');
+            document.getElementById('overlay').classList.remove('overlay-open');
+            document.body.style.overflow = '';
+            if (history.state && history.state.menuOpen) {
+                history.back();
+            }
+        }
+        // Обработка системной кнопки "Назад" — сначала закрываем меню, не выходим с сайта
+        window.addEventListener('popstate', () => {
+            const menu = document.getElementById('sideMenu');
+            if (menu.classList.contains('open')) {
+                menu.classList.remove('open');
+                document.getElementById('overlay').classList.remove('overlay-open');
+                document.body.style.overflow = '';
+            }
+            const cartEl = document.getElementById('cartSidebar');
+            if (cartEl.classList.contains('cart-open')) {
+                cartEl.classList.remove('cart-open');
+                document.getElementById('overlay').classList.remove('overlay-open');
+                document.body.style.overflow = '';
+            }
+        });
 
         // --- НАВИГАЦИЯ ---
         function navigateTo(viewId) {
             document.querySelectorAll('.app-view').forEach(el => el.classList.add('hidden'));
             const targetView = document.getElementById(`view-${viewId}`);
-            if(targetView) targetView.classList.remove('hidden');
-            
+            if (targetView) targetView.classList.remove('hidden');
             window.scrollTo({ top: 0, behavior: 'smooth' });
 
-            // Сброс цветов меню
             ['home', 'catalog', 'profile'].forEach(k => {
                 const btn = document.getElementById(`nav-btn-${k}`);
-                if(btn) {
-                    btn.className = "flex flex-col items-center text-gray-400 w-14 transition-colors";
-                }
+                if (btn) btn.className = "flex flex-col items-center text-gray-400 w-14 transition-colors";
             });
-
-            // Установка активного цвета
             if (viewId === 'home') {
                 document.getElementById('nav-btn-home').className = "flex flex-col items-center text-brand-green dark:text-brand-gold w-14 transition-colors";
                 renderProducts(products, 'homeProductGrid');
             } else if (viewId.includes('catalog')) {
                 document.getElementById('nav-btn-catalog').className = "flex flex-col items-center text-brand-green dark:text-brand-gold w-14 transition-colors";
-                if(viewId === 'catalog-categories') renderCategories();
-            } else if (viewId === 'profile') {
-                document.getElementById('nav-btn-profile').className = "flex flex-col items-center text-brand-green dark:text-brand-gold w-14 transition-colors";
+                if (viewId === 'catalog-categories') renderCategories();
+            } else if (viewId === 'profile' || viewId === 'delivery' || viewId === 'locations' || viewId === 'partners') {
+                const btn = document.getElementById('nav-btn-profile');
+                if (btn) btn.className = "flex flex-col items-center text-brand-green dark:text-brand-gold w-14 transition-colors";
             }
+            if (viewId === 'delivery') loadDeliveryForm();
+        }
+
+        // --- HERO-СЛАЙДЕР ---
+        function buildHeroDots() {
+            const dots = document.getElementById('heroDots');
+            dots.innerHTML = '';
+            for (let i = 0; i < 3; i++) {
+                const d = document.createElement('button');
+                d.className = 'dot h-1.5 rounded-full ' + (i === 0 ? 'active' : 'bg-white/50 w-1.5');
+                d.onclick = () => { heroIndex = i; updateHero(); };
+                dots.appendChild(d);
+            }
+        }
+        function updateHero() {
+            document.querySelectorAll('.hero-slide').forEach((s, i) => {
+                s.classList.toggle('active', i === heroIndex);
+            });
+            document.querySelectorAll('#heroDots .dot').forEach((d, i) => {
+                d.className = 'dot h-1.5 rounded-full ' + (i === heroIndex ? 'active bg-brand-gold w-4' : 'bg-white/50 w-1.5');
+            });
+        }
+        function changeHeroSlide(dir) {
+            heroIndex = (heroIndex + dir + 3) % 3;
+            updateHero();
+            restartHeroInterval();
+        }
+        function restartHeroInterval() {
+            if (heroInterval) clearInterval(heroInterval);
+            heroInterval = setInterval(() => { heroIndex = (heroIndex + 1) % 3; updateHero(); }, 5000);
         }
 
         // --- РЕНДЕР КАТЕГОРИЙ ---
@@ -470,29 +749,27 @@
             `).join('');
         }
 
-        // --- ОТКРЫТИЕ КАТЕГОРИИ ---
+        // --- ОТКРЫТИЕ КАТЕГОРИИ (СЛУЧАЙНЫЙ ПОРЯДОК) ---
         function openCategory(categoryId) {
             const catData = categoriesData.find(c => c.id === categoryId);
             document.getElementById('currentCategoryTitle').innerText = translations[currentLang][catData.key];
             previousView = 'catalog-categories';
-            
             const filtered = products.filter(p => p.category === categoryId || p.sub === categoryId);
-            renderProducts(filtered, 'catalogProductGrid');
-            
+            renderProducts(shuffle(filtered), 'catalogProductGrid');
             navigateTo('catalog-products');
         }
 
-        // --- ОТРИСОВКА ТОВАРОВ (КОМПАКТНАЯ 2Х2) ---
+        // --- РЕНДЕР ТОВАРОВ ---
         function renderProducts(items, containerId) {
             const grid = document.getElementById(containerId);
             if (!grid) return;
-
             grid.innerHTML = items.map(product => {
-                const imgUrl = (product.images && product.images[0]) ? product.images[0] : 'https://via.placeholder.com/400x400?text=Фото+нет';
+                const imgs = getProductImages(product);
+                const imgUrl = imgs[0];
                 return `
                     <div onclick="openProductDetails(${product.id})" class="bg-white dark:bg-gray-800 rounded-xl shadow-sm hover:shadow-md transition-all border border-gray-100 dark:border-gray-700 overflow-hidden flex flex-col cursor-pointer group">
                         <div class="relative aspect-square w-full bg-gray-50 dark:bg-gray-900 overflow-hidden">
-                            <img src="${imgUrl}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                            <img src="${imgUrl}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://via.placeholder.com/400x400?text=Фото'">
                         </div>
                         <div class="p-2.5 flex flex-col flex-1">
                             <h4 class="font-bold text-xs sm:text-sm text-gray-900 dark:text-white line-clamp-2 mb-1.5 leading-tight">${product.name}</h4>
@@ -512,68 +789,87 @@
         function openProductDetails(id) {
             const product = products.find(p => p.id === id);
             if (!product) return;
-
             currentDetailProductId = id;
             detailImgIndex = 0;
             previousView = document.getElementById('view-catalog-products').classList.contains('hidden') ? 'home' : 'catalog-products';
 
             document.getElementById('detailTitle').innerText = product.name;
             document.getElementById('detailPrice').innerText = product.price + ' c.';
-            
-            const catKey = getCategoryKey(product);
-            document.getElementById('detailCategory').innerText = translations[currentLang][catKey];
+            document.getElementById('detailCategory').innerText = translations[currentLang][getCategoryKey(product)];
             document.getElementById('detailDesc').innerText = product.description || 'Описание отсутствует.';
-            
+
+            buildDetailThumbs();
             updateDetailImage();
 
-            const similar = products.filter(p => (p.category === product.category || p.sub === product.sub) && p.id !== product.id).slice(0, 4);
+            const similar = shuffle(products.filter(p => (p.category === product.category || p.sub === product.sub) && p.id !== product.id)).slice(0, 4);
             const similarGrid = document.getElementById('similarProductsGrid');
-            
-            if(similar.length === 0) {
+            if (similar.length === 0) {
                 similarGrid.innerHTML = '<p class="text-gray-500 text-xs col-span-4">Нет товаров</p>';
             } else {
-                similarGrid.innerHTML = similar.map(prod => `
-                    <div onclick="openProductDetails(${prod.id})" class="bg-white dark:bg-gray-800 rounded-lg p-2 shadow-sm border border-gray-100 dark:border-gray-700 hover:shadow-md cursor-pointer flex flex-col items-center text-center">
-                        <img src="${prod.images[0]}" class="w-full h-20 sm:h-24 rounded object-cover mb-2">
-                        <h4 class="text-[10px] font-bold text-gray-900 dark:text-white line-clamp-2 leading-tight">${prod.name}</h4>
-                        <p class="text-brand-green dark:text-brand-gold font-black text-xs mt-1">${prod.price} c.</p>
-                    </div>
-                `).join('');
+                similarGrid.innerHTML = similar.map(prod => {
+                    const im = getProductImages(prod)[0];
+                    return `
+                        <div onclick="openProductDetails(${prod.id})" class="bg-white dark:bg-gray-800 rounded-lg p-2 shadow-sm border border-gray-100 dark:border-gray-700 hover:shadow-md cursor-pointer flex flex-col items-center text-center">
+                            <img src="${im}" class="w-full h-20 sm:h-24 rounded object-cover mb-2" onerror="this.src='https://via.placeholder.com/200?text=Фото'">
+                            <h4 class="text-[10px] font-bold text-gray-900 dark:text-white line-clamp-2 leading-tight">${prod.name}</h4>
+                            <p class="text-brand-green dark:text-brand-gold font-black text-xs mt-1">${prod.price} c.</p>
+                        </div>
+                    `;
+                }).join('');
             }
 
             document.getElementById('detailAddToCartBtn').onclick = () => addToCart(product.id);
-
             navigateTo('product-details');
         }
 
-        function goBackFromProduct() {
-            navigateTo(previousView);
+        function goBackFromProduct() { navigateTo(previousView); }
+
+        function buildDetailThumbs() {
+            const product = products.find(p => p.id === currentDetailProductId);
+            if (!product) return;
+            const imgs = getProductImages(product);
+            const thumbs = document.getElementById('detailThumbs');
+            thumbs.innerHTML = imgs.map((im, i) => `
+                <img src="${im}" onclick="detailImgIndex=${i}; updateDetailImage()" class="w-14 h-14 rounded-lg object-cover cursor-pointer border-2 ${i===detailImgIndex?'border-brand-gold':'border-transparent'} transition-all" onerror="this.src='https://via.placeholder.com/100'">
+            `).join('');
         }
 
         function updateDetailImage() {
             const product = products.find(p => p.id === currentDetailProductId);
-            if (!product || !product.images) return;
+            if (!product) return;
+            const imgs = getProductImages(product);
+            if (detailImgIndex < 0) detailImgIndex = imgs.length - 1;
+            if (detailImgIndex >= imgs.length) detailImgIndex = 0;
+            const imgEl = document.getElementById('detailImg');
+            imgEl.src = imgs[detailImgIndex];
+            imgEl.classList.remove('fade-in-img');
+            void imgEl.offsetWidth;
+            imgEl.classList.add('fade-in-img');
+            document.getElementById('detailImg').onerror = function() { this.src = 'https://via.placeholder.com/600?text=Фото'; };
 
-            document.getElementById('detailImg').src = product.images[detailImgIndex];
-
+            // Точки
             const dotsContainer = document.getElementById('detailDots');
             dotsContainer.innerHTML = '';
-            if (product.images.length > 1) {
-                product.images.forEach((_, i) => {
+            if (imgs.length > 1) {
+                imgs.forEach((_, i) => {
                     const dot = document.createElement('div');
-                    dot.className = `dot h-1.5 rounded-full cursor-pointer transition-all ${i === detailImgIndex ? 'w-4 bg-brand-gold' : 'w-1.5 bg-white/50'}`;
+                    dot.className = `dot h-1.5 rounded-full cursor-pointer ${i === detailImgIndex ? 'w-4 bg-brand-gold' : 'w-1.5 bg-white/60'}`;
                     dot.onclick = () => { detailImgIndex = i; updateDetailImage(); };
                     dotsContainer.appendChild(dot);
                 });
             }
+            // Миниатюры
+            document.querySelectorAll('#detailThumbs img').forEach((el, i) => {
+                el.className = `w-14 h-14 rounded-lg object-cover cursor-pointer border-2 ${i===detailImgIndex?'border-brand-gold':'border-transparent'} transition-all`;
+            });
         }
 
         function changeDetailImage(dir) {
             const product = products.find(p => p.id === currentDetailProductId);
-            if (!product || !product.images || product.images.length <= 1) return;
+            if (!product) return;
+            const imgs = getProductImages(product);
+            if (imgs.length <= 1) return;
             detailImgIndex += dir;
-            if (detailImgIndex >= product.images.length) detailImgIndex = 0;
-            if (detailImgIndex < 0) detailImgIndex = product.images.length - 1;
             updateDetailImage();
         }
 
@@ -593,32 +889,64 @@
             return 'tehnika';
         }
 
+        // --- ПОИСК ---
+        function performSearch(query) {
+            const q = query.trim().toLowerCase();
+            if (!q) { navigateTo('home'); return; }
+            const results = products.filter(p => {
+                const catTrans = translations[currentLang][getCategoryKey(p)] || '';
+                return p.name.toLowerCase().includes(q)
+                    || (p.description || '').toLowerCase().includes(q)
+                    || (p.sub || '').toLowerCase().includes(q)
+                    || catTrans.toLowerCase().includes(q)
+                    || String(p.price).includes(q);
+            });
+            document.getElementById('currentCategoryTitle').innerText = `Поиск: "${query}" (${results.length})`;
+            renderProducts(shuffle(results), 'catalogProductGrid');
+            previousView = 'home';
+            navigateTo('catalog-products');
+        }
+
+        function bindSearch() {
+            const s1 = document.getElementById('searchInput');
+            const s2 = document.getElementById('mobileSearchInput');
+            [s1, s2].forEach(inp => {
+                if (!inp) return;
+                inp.addEventListener('input', (e) => {
+                    clearTimeout(searchTimeout);
+                    searchTimeout = setTimeout(() => performSearch(e.target.value), 350);
+                });
+                inp.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter') { clearTimeout(searchTimeout); performSearch(e.target.value); }
+                });
+            });
+        }
+
         // --- КОРЗИНА ---
         function addToCart(id) {
             const product = products.find(p => p.id === id);
             const existing = cart.find(item => item.id === id);
-            if (existing) {
-                existing.qty += 1;
-            } else {
-                cart.push({ ...product, image: product.images[0], qty: 1 });
-            }
+            if (existing) existing.qty += 1;
+            else cart.push({ ...product, image: getProductImages(product)[0], qty: 1 });
+            saveCart();
             updateCartUI();
-            showToast(translations[currentLang].add_to_cart + '!', 'success');
+            showToast(translations[currentLang].add_to_cart);
         }
-
         function removeFromCart(id) {
             cart = cart.filter(item => item.id !== id);
+            saveCart();
             updateCartUI();
         }
+        function saveCart() { localStorage.setItem('cart_data', JSON.stringify(cart)); }
 
         function updateCartUI() {
             const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
             document.getElementById('cartCount').innerText = totalItems;
-            document.querySelector('.mobile-cart-count').innerText = totalItems;
+            const mobileCount = document.querySelector('.mobile-cart-count');
+            if (mobileCount) mobileCount.innerText = totalItems;
 
             const cartItemsContainer = document.getElementById('cartItems');
             let totalPrice = 0;
-
             if (cart.length === 0) {
                 cartItemsContainer.innerHTML = `<div class="text-center text-gray-500 mt-10 text-sm">${translations[currentLang].empty_cart}</div>`;
             } else {
@@ -626,10 +954,15 @@
                     totalPrice += item.price * item.qty;
                     return `
                         <div class="flex gap-3 bg-white dark:bg-gray-800 p-3 rounded-xl border border-gray-100 dark:border-gray-700 relative">
-                            <img src="${item.image}" class="w-14 h-14 rounded-lg object-cover">
+                            <img src="${item.image}" class="w-14 h-14 rounded-lg object-cover" onerror="this.src='https://via.placeholder.com/100'">
                             <div class="flex-1">
                                 <h4 class="text-xs font-bold text-gray-900 dark:text-white line-clamp-1 pr-6">${item.name}</h4>
                                 <p class="text-brand-green dark:text-brand-gold font-black mt-1 text-sm">${item.price} c. <span class="text-gray-400 text-[10px]">x${item.qty}</span></p>
+                                <div class="flex items-center gap-2 mt-1">
+                                    <button onclick="changeQty(${item.id}, -1)" class="w-5 h-5 rounded bg-gray-200 dark:bg-gray-700 text-xs font-black">−</button>
+                                    <span class="text-xs font-bold">${item.qty}</span>
+                                    <button onclick="changeQty(${item.id}, 1)" class="w-5 h-5 rounded bg-gray-200 dark:bg-gray-700 text-xs font-black">+</button>
+                                </div>
                             </div>
                             <button onclick="removeFromCart(${item.id})" class="absolute top-2 right-2 text-gray-400 hover:text-red-500 p-1"><i class="fa-solid fa-trash-can text-xs"></i></button>
                         </div>
@@ -637,6 +970,17 @@
                 }).join('');
             }
             document.getElementById('cartTotal').innerText = totalPrice + ' c.';
+            const addr = localStorage.getItem('delivery_address') || '';
+            const label = document.getElementById('checkoutAddressLabel');
+            if (label) label.innerText = addr ? `📍 Доставка: ${addr}` : '📍 Адрес не выбран (укажите в профиле)';
+        }
+
+        function changeQty(id, delta) {
+            const item = cart.find(x => x.id === id);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) removeFromCart(id);
+            else { saveCart(); updateCartUI(); }
         }
 
         function toggleCart(show) {
@@ -646,6 +990,7 @@
                 sidebar.classList.add('cart-open');
                 overlay.classList.add('overlay-open');
                 document.body.style.overflow = 'hidden';
+                history.pushState({ cartOpen: true }, '');
             } else {
                 sidebar.classList.remove('cart-open');
                 overlay.classList.remove('overlay-open');
@@ -653,27 +998,48 @@
             }
         }
 
-        document.getElementById('overlay').addEventListener('click', () => toggleCart(false));
-
-        function checkout() {
+        // --- ОФОРМЛЕНИЕ В WHATSAPP ---
+        function checkoutWhatsApp() {
             if (cart.length === 0) return showToast(translations[currentLang].empty_cart, 'error');
-            showToast(translations[currentLang].checkout + '!', 'success');
-            cart = [];
-            updateCartUI();
-            setTimeout(() => toggleCart(false), 1000);
+            const name = (document.getElementById('checkoutName').value || localStorage.getItem('profile_name') || '').trim();
+            const phone = (document.getElementById('checkoutPhone').value || localStorage.getItem('profile_phone') || '').trim();
+            const address = localStorage.getItem('delivery_address') || '';
+
+            let text = '*🛒 НОВЫЙ ЗАКАЗ | БАХОР МЕБЕЛ*\n';
+            text += '━━━━━━━━━━━━━━━━━\n';
+            text += '*📦 СОСТАВ ЗАКАЗА:*\n\n';
+            let total = 0;
+            cart.forEach((item, i) => {
+                const sum = item.price * item.qty;
+                total += sum;
+                text += `${i + 1}. *${item.name}*\n`;
+                text += `   Количество: ${item.qty} × ${item.price} с.\n`;
+                text += `   Сумма: ${sum} с.\n\n`;
+            });
+            text += '━━━━━━━━━━━━━━━━━\n';
+            text += `*💰 ИТОГО: ${total} с.*\n\n`;
+            if (name) text += `👤 Имя клиента: ${name}\n`;
+            if (phone) text += `📞 Телефон: ${phone}\n`;
+            if (address) text += `📍 Адрес доставки: ${address}\n`;
+            text += '\n✅ Пожалуйста, подтвердите заказ.';
+
+            const waUrl = `https://wa.me/79385401876?text=${encodeURIComponent(text)}`;
+            window.open(waUrl, '_blank');
+            showToast('Заказ сформирован! Открываем WhatsApp...');
         }
+
+        document.getElementById('overlay').addEventListener('click', () => { toggleCart(false); });
 
         // --- ТЕМА И ЯЗЫК ---
         const html = document.documentElement;
-        
-        // Инициализация темы
-        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        // СВЕТЛАЯ ТЕМА ПО УМОЛЧАНИЮ
+        if (localStorage.getItem('theme') === 'dark') {
             html.classList.add('dark');
         } else {
             html.classList.remove('dark');
+            if (!localStorage.getItem('theme')) localStorage.setItem('theme', 'light');
         }
 
-        // Переключатель темы в профиле
         document.getElementById('profileThemeToggle').addEventListener('click', () => {
             if (html.classList.contains('dark')) {
                 html.classList.remove('dark');
@@ -684,15 +1050,75 @@
             }
         });
 
-        // Переключатель языка в профиле
-        document.getElementById('profileLangSelect').addEventListener('change', (e) => {
-            applyLanguage(e.target.value);
-        });
+        document.getElementById('profileLangSelect').addEventListener('change', (e) => applyLanguage(e.target.value));
+
+        function applyLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('site_lang', lang);
+            const sel = document.getElementById('profileLangSelect');
+            if (sel) sel.value = lang;
+            if (!document.getElementById('view-catalog-categories').classList.contains('hidden')) renderCategories();
+            if (!document.getElementById('view-home').classList.contains('hidden')) renderProducts(products, 'homeProductGrid');
+        }
+
+        // --- ПРОФИЛЬ ---
+        function loadProfile() {
+            const name = localStorage.getItem('profile_name') || '';
+            const avatar = localStorage.getItem('profile_avatar') || '';
+            const phone = localStorage.getItem('profile_phone') || '';
+            document.getElementById('profileName').value = name;
+            document.getElementById('profileAvatar').src = avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(name || 'Б')}&background=064e3b&color=fbbf24&size=200&bold=true`;
+            document.getElementById('profilePhone').innerText = phone || '+992 00 000 0000';
+            const addr = localStorage.getItem('delivery_address') || '';
+            document.getElementById('deliveryPreview').innerText = addr || 'Не выбран';
+        }
+        function saveProfile() {
+            const name = document.getElementById('profileName').value.trim();
+            localStorage.setItem('profile_name', name);
+            if (name) showToast('Имя сохранено!');
+        }
+        function handleAvatarChange(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                document.getElementById('profileAvatar').src = e.target.result;
+                localStorage.setItem('profile_avatar', e.target.result);
+                showToast('Аватар обновлён!');
+            };
+            reader.readAsDataURL(file);
+        }
+        document.getElementById('profileName').addEventListener('blur', saveProfile);
+
+        // --- ДОСТАВКА ---
+        function loadDeliveryForm() {
+            document.getElementById('addrCity').value = localStorage.getItem('addr_city') || '';
+            document.getElementById('addrStreet').value = localStorage.getItem('addr_street') || '';
+            document.getElementById('addrPhone').value = localStorage.getItem('addr_phone') || '';
+            const addr = localStorage.getItem('delivery_address') || '';
+            document.getElementById('savedAddressLabel').innerText = addr ? `Текущий адрес: ${addr}` : '';
+        }
+        function saveDelivery() {
+            const city = document.getElementById('addrCity').value.trim();
+            const street = document.getElementById('addrStreet').value.trim();
+            const phone = document.getElementById('addrPhone').value.trim();
+            if (!city || !street) { showToast('Заполните город и улицу', 'error'); return; }
+            localStorage.setItem('addr_city', city);
+            localStorage.setItem('addr_street', street);
+            localStorage.setItem('addr_phone', phone);
+            localStorage.setItem('delivery_address', `${city}, ${street}`);
+            if (phone) localStorage.setItem('profile_phone', phone);
+            document.getElementById('savedAddressLabel').innerText = `Текущий адрес: ${city}, ${street}`;
+            document.getElementById('deliveryPreview').innerText = `${city}, ${street}`;
+            document.getElementById('profilePhone').innerText = phone || '+992 00 000 0000';
+            showToast('Адрес доставки сохранён!');
+        }
 
         // --- СТАРТ ---
         window.addEventListener('DOMContentLoaded', () => {
-            // Применяем сохраненный язык
             applyLanguage(currentLang);
+            buildHeroDots();
+            restartHeroInterval();
 
             const splash = document.getElementById('splashScreen');
             const progress = document.getElementById('splashProgress');
@@ -700,8 +1126,10 @@
             setTimeout(() => {
                 splash.style.opacity = '0';
                 setTimeout(() => { splash.style.display = 'none'; }, 500);
-            }, 3500);
+            }, 2800);
 
+            bindSearch();
+            loadProfile();
             navigateTo('home');
             updateCartUI();
         });
