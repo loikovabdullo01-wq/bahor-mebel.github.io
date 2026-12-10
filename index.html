@@ -4,7 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>BAHOR MEBEL | Бахор мебель и техника</title>
-    
+
+    <!-- ИКОНКИ САЙТА -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23064e3b'/%3E%3Ctext x='50' y='74' font-size='68' font-weight='900' fill='%23fbbf24' text-anchor='middle' font-family='Arial,sans-serif'%3E%D0%91%3C/text%3E%3C/svg%3E">
+    <link rel="icon" type="image/jpeg" href="11.jpg">
+    <link rel="shortcut icon" href="11.jpg">
+    <link rel="apple-touch-icon" sizes="180x180" href="11.jpg">
+    <link rel="manifest" href='data:application/manifest+json,{"name":"BAHOR MEBEL","short_name":"BAHOR","start_url":"./","display":"standalone","background_color":"%23f8fafc","theme_color":"%23064e3b","icons":[{"src":"11.jpg","sizes":"512x512","type":"image/jpeg"}]}'>
+    <meta name="theme-color" content="#064e3b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="БАХОР МЕБЕЛ">
+
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -15,17 +26,10 @@
             theme: {
                 extend: {
                     fontFamily: { sans: ['Montserrat', 'sans-serif'] },
-                    colors: {
-                        brand: {
-                            green: '#064e3b',
-                            lightgreen: '#10b981',
-                            gold: '#fbbf24',
-                            dark: '#0f172a'
-                        }
-                    },
+                    colors: { brand: { green:'#064e3b', lightgreen:'#10b981', gold:'#fbbf24', dark:'#0f172a' } },
                     boxShadow: {
-                        'premium': '0 4px 20px -5px rgba(0,0,0,0.05)',
-                        'premium-hover': '0 10px 25px -5px rgba(0,0,0,0.1)',
+                        'premium':'0 4px 20px -5px rgba(0,0,0,0.05)',
+                        'premium-hover':'0 10px 25px -5px rgba(0,0,0,0.1)',
                     }
                 }
             }
@@ -39,33 +43,22 @@
         .toast-show { transform: translateY(0) !important; opacity: 1 !important; }
         .dot { transition: all 0.3s ease; }
         .dot.active { background-color: #fbbf24; width: 16px; }
-        
         ::-webkit-scrollbar { width: 6px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: #064e3b; border-radius: 4px; }
-
         .app-view { animation: fadeIn 0.3s ease-in-out forwards; }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
+        @keyframes fadeIn { from { opacity:0; transform:translateY(10px);} to {opacity:1;transform:translateY(0);} }
         .hero-slide { opacity: 0; transition: opacity 0.7s ease; pointer-events: none; position: absolute; inset: 0; }
         .hero-slide.active { opacity: 1; pointer-events: auto; }
-
         .side-menu { transform: translateX(-100%); transition: transform 0.3s cubic-bezier(0.4,0,0.2,1); }
         .side-menu.open { transform: translateX(0); }
-
         .fade-in-img { animation: imgFadeIn 0.4s ease; }
-        @keyframes imgFadeIn {
-            from { opacity: 0.3; transform: scale(0.98); }
-            to { opacity: 1; transform: scale(1); }
-        }
+        @keyframes imgFadeIn { from {opacity:0.3;transform:scale(0.98);} to {opacity:1;transform:scale(1);} }
     </style>
 </head>
 <body class="bg-[#f8fafc] text-gray-800 dark:bg-brand-dark dark:text-gray-100 pb-24 md:pb-0 font-sans relative overflow-x-hidden selection:bg-brand-gold selection:text-brand-green">
 
-    <!-- ЭКРАН ЗАГРУЗКИ -->
+    <!-- ЗАГРУЗКА -->
     <div id="splashScreen" class="fixed inset-0 z-[999] bg-[#f8fafc] dark:bg-brand-dark flex flex-col items-center justify-center transition-opacity duration-700">
         <div class="w-32 h-32 mb-4 relative animate-pulse">
             <img src="11.jpg" alt="BAHOR MEBEL" class="w-full h-full object-contain filter drop-shadow-xl" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
@@ -81,7 +74,7 @@
     <div id="overlay" class="fixed inset-0 bg-brand-dark/60 backdrop-blur-md z-[60] opacity-0 pointer-events-none transition-opacity duration-300"></div>
     <div id="toastContainer" class="fixed bottom-24 left-1/2 transform -translate-x-1/2 z-[80] flex flex-col gap-3 w-full max-w-sm px-4 pointer-events-none"></div>
 
-    <!-- БОКОВОЕ СЛАЙД-МЕНЮ -->
+    <!-- БОКОВОЕ МЕНЮ -->
     <aside id="sideMenu" class="side-menu fixed top-0 left-0 w-[280px] h-full bg-white dark:bg-brand-dark z-[75] shadow-2xl flex flex-col">
         <div class="p-5 bg-gradient-to-br from-brand-green to-[#053a2a] text-white">
             <div class="flex items-center gap-3 mb-1">
@@ -98,37 +91,36 @@
         </div>
 
         <nav class="flex-1 overflow-y-auto p-3 space-y-1">
-            <button onclick="closeSideMenu(); navigateTo('home')" class="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 text-left transition-colors">
+            <button onclick="menuNavigate('home')" class="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 text-left transition-colors">
                 <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center"><i class="fa-solid fa-house text-xs"></i></div>
                 <span class="font-bold text-sm">Главная</span>
             </button>
-            <button onclick="closeSideMenu(); navigateTo('catalog-categories')" class="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 text-left transition-colors">
+            <button onclick="menuNavigate('catalog-categories')" class="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 text-left transition-colors">
                 <div class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center"><i class="fa-solid fa-list text-xs"></i></div>
                 <span class="font-bold text-sm">Каталог</span>
             </button>
-            <button onclick="closeSideMenu(); navigateTo('profile')" class="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 text-left transition-colors">
+            <button onclick="menuNavigate('profile')" class="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 text-left transition-colors">
                 <div class="w-8 h-8 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center"><i class="fa-solid fa-user text-xs"></i></div>
                 <span class="font-bold text-sm">Профиль</span>
             </button>
-            <button onclick="closeSideMenu(); navigateTo('delivery')" class="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 text-left transition-colors">
+            <button onclick="menuNavigate('delivery')" class="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 text-left transition-colors">
                 <div class="w-8 h-8 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center"><i class="fa-solid fa-truck text-xs"></i></div>
                 <span class="font-bold text-sm">Адрес доставки</span>
             </button>
-            <button onclick="closeSideMenu(); navigateTo('locations')" class="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 text-left transition-colors">
+            <button onclick="menuNavigate('locations')" class="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 text-left transition-colors">
                 <div class="w-8 h-8 rounded-lg bg-pink-100 text-pink-700 flex items-center justify-center"><i class="fa-solid fa-location-dot text-xs"></i></div>
                 <span class="font-bold text-sm">Локации / точки выдачи</span>
             </button>
-            <button onclick="closeSideMenu(); navigateTo('partners')" class="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 text-left transition-colors">
+            <button onclick="menuNavigate('partners')" class="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 text-left transition-colors">
                 <div class="w-8 h-8 rounded-lg bg-cyan-100 text-cyan-700 flex items-center justify-center"><i class="fa-solid fa-handshake text-xs"></i></div>
                 <span class="font-bold text-sm">Партнёры</span>
             </button>
-            <button onclick="closeSideMenu(); toggleCart(true)" class="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 text-left transition-colors">
+            <button onclick="menuNavigateCart()" class="w-full flex items-center gap-3 p-3 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-800 text-left transition-colors">
                 <div class="w-8 h-8 rounded-lg bg-rose-100 text-rose-700 flex items-center justify-center"><i class="fa-solid fa-bag-shopping text-xs"></i></div>
                 <span class="font-bold text-sm">Корзина</span>
             </button>
         </nav>
 
-        <!-- КНОПКА НАЗАД ПО ЦЕНТРУ -->
         <div class="p-3 border-t border-gray-100 dark:border-gray-800">
             <button onclick="closeSideMenu()" class="w-full flex items-center justify-center gap-2 py-3 bg-gray-100 dark:bg-gray-800 hover:bg-brand-green hover:text-white text-gray-800 dark:text-gray-200 font-bold text-sm rounded-xl transition-colors">
                 <i class="fa-solid fa-arrow-left"></i>
@@ -145,7 +137,7 @@
                     <button onclick="openSideMenu()" class="w-10 h-10 flex items-center justify-center rounded-full text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
                         <i class="fa-solid fa-bars text-lg"></i>
                     </button>
-                    <a href="#" class="flex items-center gap-2" onclick="event.preventDefault(); navigateTo('home')">
+                    <a href="#" class="flex items-center gap-2" onclick="event.preventDefault(); menuNavigate('home')">
                         <div class="w-9 h-9 rounded-lg overflow-hidden flex items-center justify-center bg-white shadow-sm border border-gray-100 dark:border-gray-800">
                             <img src="11.jpg" alt="Logo" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
                             <span class="hidden w-full h-full items-center justify-center text-brand-green font-black text-lg">Б</span>
@@ -169,7 +161,6 @@
                     </button>
                 </div>
             </div>
-            
             <div class="mt-2 md:hidden relative group">
                 <input type="text" id="mobileSearchInput" placeholder="Поиск..." class="w-full bg-gray-100 dark:bg-gray-800 border border-transparent focus:border-brand-gold rounded-xl py-2 px-4 pr-10 focus:ring-2 focus:ring-brand-gold/20 outline-none text-sm transition-all">
                 <button class="absolute right-3 top-2.5 text-gray-400"><i class="fa-solid fa-magnifying-glass"></i></button>
@@ -180,13 +171,10 @@
     <!-- ОСНОВНОЙ КОНТЕНТ -->
     <main id="app" class="relative min-h-[70vh]">
 
-        <!-- ЭКРАН 1: ГЛАВНАЯ -->
+        <!-- ГЛАВНАЯ -->
         <section id="view-home" class="app-view container mx-auto px-4 mt-4 sm:mt-6">
-            
-            <!-- HERO-СЛАЙДЕР -->
             <div class="relative rounded-2xl overflow-hidden shadow-2xl mb-6 h-56 sm:h-72 lg:h-80">
                 <div id="heroCarousel" class="relative w-full h-full">
-                    <!-- SLIDE 1 -->
                     <div class="hero-slide active" data-slide="0">
                         <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&q=80&w=1200" class="w-full h-full object-cover" alt="banner1">
                         <div class="absolute inset-0 bg-gradient-to-r from-brand-green via-brand-green/85 to-brand-green/30"></div>
@@ -199,7 +187,6 @@
                             </div>
                         </div>
                     </div>
-                    <!-- SLIDE 2 -->
                     <div class="hero-slide" data-slide="1">
                         <img src="https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?auto=format&fit=crop&q=80&w=1200" class="w-full h-full object-cover" alt="banner2">
                         <div class="absolute inset-0 bg-gradient-to-r from-[#0f172a] via-[#0f172a]/85 to-[#0f172a]/30"></div>
@@ -212,7 +199,6 @@
                             </div>
                         </div>
                     </div>
-                    <!-- SLIDE 3 -->
                     <div class="hero-slide" data-slide="2">
                         <img src="https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&q=80&w=1200" class="w-full h-full object-cover" alt="banner3">
                         <div class="absolute inset-0 bg-gradient-to-r from-[#7c2d12] via-[#7c2d12]/85 to-[#7c2d12]/30"></div>
@@ -226,16 +212,8 @@
                         </div>
                     </div>
                 </div>
-
-                <!-- Стрелки -->
-                <button onclick="changeHeroSlide(-1)" class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/20 hover:bg-white/40 backdrop-blur-md flex items-center justify-center text-white transition-colors z-10">
-                    <i class="fa-solid fa-chevron-left text-xs"></i>
-                </button>
-                <button onclick="changeHeroSlide(1)" class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/20 hover:bg-white/40 backdrop-blur-md flex items-center justify-center text-white transition-colors z-10">
-                    <i class="fa-solid fa-chevron-right text-xs"></i>
-                </button>
-
-                <!-- Точки -->
+                <button onclick="changeHeroSlide(-1)" class="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/20 hover:bg-white/40 backdrop-blur-md flex items-center justify-center text-white transition-colors z-10"><i class="fa-solid fa-chevron-left text-xs"></i></button>
+                <button onclick="changeHeroSlide(1)" class="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/20 hover:bg-white/40 backdrop-blur-md flex items-center justify-center text-white transition-colors z-10"><i class="fa-solid fa-chevron-right text-xs"></i></button>
                 <div id="heroDots" class="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-2 z-10"></div>
             </div>
 
@@ -243,20 +221,19 @@
                 <h3 class="text-lg font-black text-gray-900 dark:text-white">Популярные товары</h3>
                 <button onclick="navigateTo('catalog-categories')" class="text-brand-green dark:text-brand-gold font-bold text-xs hover:underline">Все категории</button>
             </div>
-
             <div id="homeProductGrid" class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4"></div>
         </section>
 
-        <!-- ЭКРАН 2: КАТЕГОРИИ -->
+        <!-- КАТЕГОРИИ -->
         <section id="view-catalog-categories" class="app-view hidden container mx-auto px-4 mt-4">
             <h3 class="text-xl font-black mb-4 text-gray-900 dark:text-white">Каталог товаров</h3>
             <div id="categoryGrid" class="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4"></div>
         </section>
 
-        <!-- ЭКРАН 3: СПИСОК ТОВАРОВ -->
+        <!-- СПИСОК ТОВАРОВ -->
         <section id="view-catalog-products" class="app-view hidden container mx-auto px-4 mt-4">
             <div class="flex items-center gap-3 mb-4">
-                <button onclick="navigateTo('catalog-categories')" class="w-8 h-8 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center shadow-sm border border-gray-200 dark:border-gray-700 hover:bg-gray-50 transition-colors">
+                <button onclick="history.back()" class="w-8 h-8 bg-white dark:bg-gray-800 rounded-full flex items-center justify-center shadow-sm border border-gray-200 dark:border-gray-700 hover:bg-gray-50 transition-colors">
                     <i class="fa-solid fa-arrow-left text-gray-600 dark:text-gray-300 text-sm"></i>
                 </button>
                 <h3 id="currentCategoryTitle" class="text-xl font-black text-gray-900 dark:text-white">Категория</h3>
@@ -264,50 +241,39 @@
             <div id="catalogProductGrid" class="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4"></div>
         </section>
 
-        <!-- ЭКРАН 4: ДЕТАЛИ ТОВАРА -->
+        <!-- ДЕТАЛИ ТОВАРА -->
         <section id="view-product-details" class="app-view hidden container mx-auto px-4 mt-2 pb-10">
-            <button onclick="goBackFromProduct()" class="mb-3 flex items-center gap-2 text-gray-500 hover:text-brand-green font-bold text-sm transition-colors">
+            <button onclick="history.back()" class="mb-3 flex items-center gap-2 text-gray-500 hover:text-brand-green font-bold text-sm transition-colors">
                 <i class="fa-solid fa-arrow-left"></i> <span>Назад</span>
             </button>
 
             <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-premium overflow-hidden border border-gray-100 dark:border-gray-700">
                 <div class="flex flex-col lg:flex-row">
-                    <!-- Галерея -->
                     <div class="w-full lg:w-1/2 p-4 bg-gray-50 dark:bg-gray-900/50 relative">
                         <div class="relative aspect-square rounded-xl overflow-hidden bg-white dark:bg-gray-800 border border-gray-100 dark:border-gray-700" ontouchstart="handleDetailsTouchStart(event)" ontouchend="handleDetailsTouchEnd(event)">
                             <img id="detailImg" src="" class="w-full h-full object-cover fade-in-img">
-                            <button onclick="changeDetailImage(-1)" class="absolute left-2 top-1/2 -translate-y-1/2 bg-white/90 dark:bg-gray-800/90 w-9 h-9 rounded-full flex items-center justify-center shadow-md hover:bg-white transition-colors">
-                                <i class="fa-solid fa-chevron-left text-xs"></i>
-                            </button>
-                            <button onclick="changeDetailImage(1)" class="absolute right-2 top-1/2 -translate-y-1/2 bg-white/90 dark:bg-gray-800/90 w-9 h-9 rounded-full flex items-center justify-center shadow-md hover:bg-white transition-colors">
-                                <i class="fa-solid fa-chevron-right text-xs"></i>
-                            </button>
+                            <button onclick="changeDetailImage(-1)" class="absolute left-2 top-1/2 -translate-y-1/2 bg-white/90 dark:bg-gray-800/90 w-9 h-9 rounded-full flex items-center justify-center shadow-md hover:bg-white transition-colors"><i class="fa-solid fa-chevron-left text-xs"></i></button>
+                            <button onclick="changeDetailImage(1)" class="absolute right-2 top-1/2 -translate-y-1/2 bg-white/90 dark:bg-gray-800/90 w-9 h-9 rounded-full flex items-center justify-center shadow-md hover:bg-white transition-colors"><i class="fa-solid fa-chevron-right text-xs"></i></button>
                         </div>
                         <div id="detailThumbs" class="flex gap-2 mt-3 overflow-x-auto hide-scrollbar"></div>
                         <div id="detailDots" class="absolute bottom-24 left-1/2 -translate-x-1/2 flex gap-1.5 bg-black/30 px-2 py-1.5 rounded-full backdrop-blur-md"></div>
                     </div>
-
-                    <!-- Информация -->
                     <div class="w-full lg:w-1/2 p-5 flex flex-col">
                         <span id="detailCategory" class="text-brand-gold text-[10px] font-black uppercase tracking-wider mb-1">Категория</span>
                         <h2 id="detailTitle" class="text-xl sm:text-2xl font-black text-gray-900 dark:text-white leading-tight mb-3">Название</h2>
-                        
                         <div class="flex items-center gap-3 mb-4 pb-4 border-b border-gray-100 dark:border-gray-700">
                             <span id="detailPrice" class="text-2xl font-black text-brand-green dark:text-brand-gold">0 c.</span>
                             <span class="bg-green-100 text-green-700 text-[10px] font-bold px-2 py-1 rounded">В наличии</span>
                         </div>
-
                         <div class="mb-6 flex-1">
                             <h3 class="text-sm font-bold text-gray-900 dark:text-white mb-2">Описание</h3>
                             <p id="detailDesc" class="text-gray-600 dark:text-gray-400 text-xs sm:text-sm leading-relaxed">Описание...</p>
                         </div>
-
                         <button id="detailAddToCartBtn" class="w-full bg-brand-green hover:bg-brand-lightgreen text-white font-bold py-3 rounded-xl shadow-md transition-all active:scale-95 flex items-center justify-center gap-2 text-sm">
                             <i class="fa-solid fa-cart-plus"></i> <span>Добавить в корзину</span>
                         </button>
                     </div>
                 </div>
-
                 <div class="p-4 border-t border-gray-100 dark:border-gray-700 bg-gray-50 dark:bg-gray-900/50">
                     <h3 class="text-sm font-black text-gray-900 dark:text-white mb-3">Похожие товары</h3>
                     <div id="similarProductsGrid" class="grid grid-cols-2 md:grid-cols-4 gap-3"></div>
@@ -315,12 +281,10 @@
             </div>
         </section>
 
-        <!-- ЭКРАН 5: ПРОФИЛЬ -->
+        <!-- ПРОФИЛЬ -->
         <section id="view-profile" class="app-view hidden container mx-auto px-4 mt-4 pb-10">
             <h3 class="text-xl font-black mb-4 text-gray-900 dark:text-white">Профиль</h3>
-            
             <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-premium overflow-hidden border border-gray-100 dark:border-gray-700">
-                <!-- Шапка профиля -->
                 <div class="p-6 flex flex-col items-center border-b border-gray-100 dark:border-gray-700 bg-gradient-to-br from-brand-green to-[#053a2a]">
                     <input type="file" id="avatarInput" accept="image/*" class="hidden" onchange="handleAvatarChange(event)">
                     <div onclick="document.getElementById('avatarInput').click()" class="relative w-24 h-24 rounded-full overflow-hidden border-4 border-brand-gold shadow-xl mb-3 cursor-pointer group">
@@ -331,12 +295,8 @@
                     </div>
                     <input id="profileName" type="text" placeholder="Ваше имя" class="bg-transparent border-b border-transparent focus:border-brand-gold text-white text-lg font-black text-center outline-none transition-colors placeholder-green-200/50 w-full max-w-[200px]">
                     <p id="profilePhone" class="text-xs text-green-100/70 mt-1">+992 00 000 0000</p>
-                    <button onclick="saveProfile()" class="mt-4 px-6 py-2 bg-brand-gold text-brand-green text-xs font-black rounded-xl shadow-md hover:bg-white transition-colors">
-                        <i class="fa-solid fa-check mr-1"></i> Сохранить
-                    </button>
+                    <button onclick="saveProfile()" class="mt-4 px-6 py-2 bg-brand-gold text-brand-green text-xs font-black rounded-xl shadow-md hover:bg-white transition-colors"><i class="fa-solid fa-check mr-1"></i> Сохранить</button>
                 </div>
-
-                <!-- Кнопки разделов -->
                 <div class="p-4 space-y-2">
                     <button onclick="navigateTo('delivery')" class="w-full flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800/50 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
                         <div class="flex items-center gap-3">
@@ -348,7 +308,6 @@
                         </div>
                         <i class="fa-solid fa-chevron-right text-gray-400 text-xs"></i>
                     </button>
-
                     <button onclick="navigateTo('locations')" class="w-full flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800/50 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
                         <div class="flex items-center gap-3">
                             <div class="w-8 h-8 rounded-lg bg-pink-100 text-pink-600 flex items-center justify-center"><i class="fa-solid fa-location-dot"></i></div>
@@ -356,7 +315,6 @@
                         </div>
                         <i class="fa-solid fa-chevron-right text-gray-400 text-xs"></i>
                     </button>
-
                     <button onclick="navigateTo('partners')" class="w-full flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800/50 rounded-xl hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors">
                         <div class="flex items-center gap-3">
                             <div class="w-8 h-8 rounded-lg bg-cyan-100 text-cyan-600 flex items-center justify-center"><i class="fa-solid fa-handshake"></i></div>
@@ -364,7 +322,6 @@
                         </div>
                         <i class="fa-solid fa-chevron-right text-gray-400 text-xs"></i>
                     </button>
-
                     <div class="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800/50 rounded-xl">
                         <div class="flex items-center gap-3">
                             <div class="w-8 h-8 rounded-lg bg-blue-100 text-blue-600 flex items-center justify-center"><i class="fa-solid fa-globe"></i></div>
@@ -376,7 +333,6 @@
                             <option value="en">English</option>
                         </select>
                     </div>
-
                     <div class="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800/50 rounded-xl">
                         <div class="flex items-center gap-3">
                             <div class="w-8 h-8 rounded-lg bg-yellow-100 text-yellow-600 flex items-center justify-center"><i class="fa-solid fa-moon"></i></div>
@@ -387,18 +343,15 @@
                         </button>
                     </div>
                 </div>
-                
                 <div class="p-4 pt-0">
                     <button onclick="navigateTo('home')" class="w-full py-3 bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 text-sm font-bold rounded-xl hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors">Вернуться на главную</button>
                 </div>
             </div>
         </section>
 
-        <!-- ЭКРАН 6: АДРЕС ДОСТАВКИ -->
+        <!-- АДРЕС ДОСТАВКИ -->
         <section id="view-delivery" class="app-view hidden container mx-auto px-4 mt-4 pb-10">
-            <button onclick="navigateTo('profile')" class="mb-3 flex items-center gap-2 text-gray-500 hover:text-brand-green font-bold text-sm">
-                <i class="fa-solid fa-arrow-left"></i> Назад
-            </button>
+            <button onclick="history.back()" class="mb-3 flex items-center gap-2 text-gray-500 hover:text-brand-green font-bold text-sm"><i class="fa-solid fa-arrow-left"></i> Назад</button>
             <h3 class="text-xl font-black mb-4 text-gray-900 dark:text-white">Адрес доставки</h3>
             <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-premium border border-gray-100 dark:border-gray-700 p-5 space-y-4">
                 <div>
@@ -413,79 +366,54 @@
                     <label class="text-xs font-bold text-gray-600 dark:text-gray-400 block mb-1">Контактный телефон</label>
                     <input id="addrPhone" type="tel" placeholder="+992 __ ___ __ __" class="w-full bg-gray-50 dark:bg-gray-900 border border-gray-200 dark:border-gray-700 rounded-xl py-2.5 px-3 outline-none focus:border-brand-gold text-sm">
                 </div>
-                <button onclick="saveDelivery()" class="w-full bg-brand-green hover:bg-brand-lightgreen text-white font-bold py-3 rounded-xl shadow-md transition-all active:scale-95 text-sm">
-                    <i class="fa-solid fa-check mr-1"></i> Сохранить адрес
-                </button>
+                <button onclick="saveDelivery()" class="w-full bg-brand-green hover:bg-brand-lightgreen text-white font-bold py-3 rounded-xl shadow-md transition-all active:scale-95 text-sm"><i class="fa-solid fa-check mr-1"></i> Сохранить адрес</button>
                 <p id="savedAddressLabel" class="text-xs text-center text-gray-500"></p>
             </div>
         </section>
 
-        <!-- ЭКРАН 7: ЛОКАЦИИ -->
+        <!-- ЛОКАЦИИ -->
         <section id="view-locations" class="app-view hidden container mx-auto px-4 mt-4 pb-10">
-            <button onclick="navigateTo('profile')" class="mb-3 flex items-center gap-2 text-gray-500 hover:text-brand-green font-bold text-sm">
-                <i class="fa-solid fa-arrow-left"></i> Назад
-            </button>
+            <button onclick="history.back()" class="mb-3 flex items-center gap-2 text-gray-500 hover:text-brand-green font-bold text-sm"><i class="fa-solid fa-arrow-left"></i> Назад</button>
             <h3 class="text-xl font-black mb-4 text-gray-900 dark:text-white">Локации / точки выдачи</h3>
             <div class="space-y-3">
                 <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-premium border border-gray-100 dark:border-gray-700 p-4 flex items-start gap-3">
                     <div class="w-10 h-10 rounded-xl bg-brand-green text-brand-gold flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-store"></i></div>
-                    <div>
-                        <h4 class="font-black text-sm text-gray-900 dark:text-white">Главный магазин — Душанбе</h4>
-                        <p class="text-xs text-gray-500 mt-1">ул. Рудаки, 45 (ТЦ Бахор, 2 этаж)</p>
-                        <p class="text-xs text-gray-500">Пн–Вс: 09:00 – 20:00</p>
-                        <a href="tel:+992000000000" class="text-brand-green dark:text-brand-gold text-xs font-bold mt-2 inline-block">+992 00 000 00 00</a>
-                    </div>
+                    <div><h4 class="font-black text-sm">Главный магазин — Душанбе</h4><p class="text-xs text-gray-500 mt-1">ул. Рудаки, 45</p><p class="text-xs text-gray-500">Пн–Вс: 09:00 – 20:00</p></div>
                 </div>
                 <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-premium border border-gray-100 dark:border-gray-700 p-4 flex items-start gap-3">
                     <div class="w-10 h-10 rounded-xl bg-brand-green text-brand-gold flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-store"></i></div>
-                    <div>
-                        <h4 class="font-black text-sm text-gray-900 dark:text-white">Филиал — Худжанд</h4>
-                        <p class="text-xs text-gray-500 mt-1">ул. Ленина, 12</p>
-                        <p class="text-xs text-gray-500">Пн–Вс: 09:00 – 20:00</p>
-                        <a href="tel:+992000000000" class="text-brand-green dark:text-brand-gold text-xs font-bold mt-2 inline-block">+992 00 000 00 00</a>
-                    </div>
+                    <div><h4 class="font-black text-sm">Филиал — Худжанд</h4><p class="text-xs text-gray-500 mt-1">ул. Ленина, 12</p></div>
                 </div>
                 <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-premium border border-gray-100 dark:border-gray-700 p-4 flex items-start gap-3">
                     <div class="w-10 h-10 rounded-xl bg-brand-green text-brand-gold flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-warehouse"></i></div>
-                    <div>
-                        <h4 class="font-black text-sm text-gray-900 dark:text-white">Пункт выдачи — Бохтар</h4>
-                        <p class="text-xs text-gray-500 mt-1">ул. Айни, 8</p>
-                        <p class="text-xs text-gray-500">Пн–Сб: 10:00 – 18:00</p>
-                    </div>
+                    <div><h4 class="font-black text-sm">Пункт выдачи — Бохтар</h4><p class="text-xs text-gray-500 mt-1">ул. Айни, 8</p></div>
                 </div>
             </div>
         </section>
 
-        <!-- ЭКРАН 8: ПАРТНЁРЫ -->
+        <!-- ПАРТНЁРЫ -->
         <section id="view-partners" class="app-view hidden container mx-auto px-4 mt-4 pb-10">
-            <button onclick="navigateTo('profile')" class="mb-3 flex items-center gap-2 text-gray-500 hover:text-brand-green font-bold text-sm">
-                <i class="fa-solid fa-arrow-left"></i> Назад
-            </button>
+            <button onclick="history.back()" class="mb-3 flex items-center gap-2 text-gray-500 hover:text-brand-green font-bold text-sm"><i class="fa-solid fa-arrow-left"></i> Назад</button>
             <h3 class="text-xl font-black mb-4 text-gray-900 dark:text-white">Наши партнёры</h3>
             <div class="grid grid-cols-2 gap-3">
                 <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-premium border border-gray-100 dark:border-gray-700 p-4 flex flex-col items-center text-center">
                     <div class="w-12 h-12 rounded-full bg-brand-green text-brand-gold flex items-center justify-center mb-2"><i class="fa-solid fa-couch"></i></div>
-                    <h4 class="font-black text-sm">Arkon Mebel</h4>
-                    <p class="text-[10px] text-gray-500 mt-1">Официальный поставщик спален</p>
+                    <h4 class="font-black text-sm">Arkon Mebel</h4><p class="text-[10px] text-gray-500 mt-1">Спальни</p>
                 </div>
                 <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-premium border border-gray-100 dark:border-gray-700 p-4 flex flex-col items-center text-center">
                     <div class="w-12 h-12 rounded-full bg-brand-green text-brand-gold flex items-center justify-center mb-2"><i class="fa-solid fa-tv"></i></div>
-                    <h4 class="font-black text-sm">Samsung</h4>
-                    <p class="text-[10px] text-gray-500 mt-1">Бытовая техника</p>
+                    <h4 class="font-black text-sm">Samsung</h4><p class="text-[10px] text-gray-500 mt-1">Техника</p>
                 </div>
                 <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-premium border border-gray-100 dark:border-gray-700 p-4 flex flex-col items-center text-center">
                     <div class="w-12 h-12 rounded-full bg-brand-green text-brand-gold flex items-center justify-center mb-2"><i class="fa-solid fa-industry"></i></div>
-                    <h4 class="font-black text-sm">LG</h4>
-                    <p class="text-[10px] text-gray-500 mt-1">Электроника и климат</p>
+                    <h4 class="font-black text-sm">LG</h4><p class="text-[10px] text-gray-500 mt-1">Электроника</p>
                 </div>
                 <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-premium border border-gray-100 dark:border-gray-700 p-4 flex flex-col items-center text-center">
                     <div class="w-12 h-12 rounded-full bg-brand-green text-brand-gold flex items-center justify-center mb-2"><i class="fa-solid fa-fire-burner"></i></div>
-                    <h4 class="font-black text-sm">Beko</h4>
-                    <p class="text-[10px] text-gray-500 mt-1">Кухонная техника</p>
+                    <h4 class="font-black text-sm">Beko</h4><p class="text-[10px] text-gray-500 mt-1">Кухня</p>
                 </div>
             </div>
         </section>
-
     </main>
 
     <!-- КОРЗИНА -->
@@ -529,610 +457,596 @@
         </button>
     </nav>
 
-    <script>
-        // --- ПЕРЕВОДЫ ---
-        const translations = {
-            ru: { mebel:"Мебель", tv:"Телевизоры", fridge:"Холодильники", stove:"Плиты", tehnika:"Бытовая техника", empty_cart:"Корзина пуста", add_to_cart:"Добавлено в корзину" },
-            tj: { mebel:"Мебел", tv:"Телевизорҳо", fridge:"Яхдонҳо", stove:"Плитаҳо", tehnika:"Техникаи маишӣ", empty_cart:"Сабад холӣ аст", add_to_cart:"Ба сабад илова шуд" },
-            en: { mebel:"Furniture", tv:"TVs", fridge:"Refrigerators", stove:"Stoves", tehnika:"Appliances", empty_cart:"Cart is empty", add_to_cart:"Added to cart" }
-        };
-        let currentLang = localStorage.getItem('site_lang') || 'ru';
+<script>
+// ========== i18n ==========
+const translations = {
+    ru: { mebel:"Мебель", tv:"Телевизоры", fridge:"Холодильники", stove:"Плиты", tehnika:"Бытовая техника", empty_cart:"Корзина пуста", add_to_cart:"Добавлено в корзину" },
+    tj: { mebel:"Мебел", tv:"Телевизорҳо", fridge:"Яхдонҳо", stove:"Плитаҳо", tehnika:"Техникаи маишӣ", empty_cart:"Сабад холӣ аст", add_to_cart:"Ба сабад илова шуд" },
+    en: { mebel:"Furniture", tv:"TVs", fridge:"Refrigerators", stove:"Stoves", tehnika:"Appliances", empty_cart:"Cart is empty", add_to_cart:"Added to cart" }
+};
+let currentLang = localStorage.getItem('site_lang') || 'ru';
 
-        // --- БАЗА ---
-        const categoriesData = [
-            { id: 'mebel', key: 'mebel', icon: 'fa-couch', img: 'https://images.unsplash.com/photo-1505693314120-0d443867891c?auto=format&fit=crop&q=80&w=400' },
-            { id: 'tv', key: 'tv', icon: 'fa-tv', img: 'https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&q=80&w=400' },
-            { id: 'fridge', key: 'fridge', icon: 'fa-box-archive', img: 'https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?auto=format&fit=crop&q=80&w=400' },
-            { id: 'stove', key: 'stove', icon: 'fa-fire-burner', img: 'https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&q=80&w=400' },
-            { id: 'tehnika', key: 'tehnika', icon: 'fa-plug', img: 'https://images.unsplash.com/photo-1626806819282-2c1dc01a5e0c?auto=format&fit=crop&q=80&w=400' }
-        ];
+// ========== DATA ==========
+const categoriesData = [
+    { id:'mebel', key:'mebel', icon:'fa-couch', img:'https://images.unsplash.com/photo-1505693314120-0d443867891c?auto=format&fit=crop&q=80&w=400' },
+    { id:'tv', key:'tv', icon:'fa-tv', img:'https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&q=80&w=400' },
+    { id:'fridge', key:'fridge', icon:'fa-box-archive', img:'https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?auto=format&fit=crop&q=80&w=400' },
+    { id:'stove', key:'stove', icon:'fa-fire-burner', img:'https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&q=80&w=400' },
+    { id:'tehnika', key:'tehnika', icon:'fa-plug', img:'https://images.unsplash.com/photo-1626806819282-2c1dc01a5e0c?auto=format&fit=crop&q=80&w=400' }
+];
+const fallbackImages = {
+    mebel: ['https://images.unsplash.com/photo-1505693314120-0d443867891c?auto=format&fit=crop&q=80&w=600','https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&q=80&w=600','https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&q=80&w=600'],
+    tehnika: ['https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&q=80&w=600','https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?auto=format&fit=crop&q=80&w=600','https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&q=80&w=600']
+};
+function getProductImages(p) { return (p.images && p.images.length > 0) ? p.images : (fallbackImages[p.category] || fallbackImages.mebel); }
 
-        // FALLBACK-КАРТИНКИ (если у товара нет своих фото)
-        const fallbackImages = {
-            mebel: [
-                'https://images.unsplash.com/photo-1505693314120-0d443867891c?auto=format&fit=crop&q=80&w=600',
-                'https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&q=80&w=600',
-                'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&q=80&w=600'
-            ],
-            tehnika: [
-                'https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&q=80&w=600',
-                'https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?auto=format&fit=crop&q=80&w=600',
-                'https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&q=80&w=600'
-            ]
-        };
-        function getProductImages(p) {
-            if (p.images && p.images.length > 0) return p.images;
-            return fallbackImages[p.category] || fallbackImages.mebel;
-        }
+const products = [
+    { id:1, name:'Спальня Аркон (Код 1010)', price:14500, category:'mebel', description:'Гарнитур Аркон. Кровать, шкаф, комод, тумбы.', images:[] },
+    { id:2, name:'Спальня Аркон (Код 4444)', price:18000, category:'mebel', description:'Просторный гарнитур Аркон.', images:[] },
+    { id:3, name:'Аркон мебель (Код 1111)', price:18500, category:'mebel', description:'Премиальный гарнитур.', images:[] },
+    { id:4, name:'Спальня Аркон (Код 9999)', price:14500, category:'mebel', description:'Классическая спальня.', images:[] },
+    { id:5, name:'Спальня Аркон (Код 9090)', price:10500, category:'mebel', description:'Компактная спальня.', images:[] },
+    { id:6, name:'Спальня Рейс (Код 8383)', price:9000, category:'mebel', description:'Современный дизайн.', images:[] },
+    { id:7, name:'Спальня (Код 122)', price:11500, category:'mebel', description:'Уютная спальня.', images:[] },
+    { id:8, name:'Спальня (Код 3535)', price:9500, category:'mebel', description:'Практичный гарнитур.', images:['3535.jpg','3536.jpg','3537.jpg'] },
+    { id:9, name:'Спальня Сейф (Код 8882)', price:9200, category:'mebel', description:'Надежная мебель.', images:[] },
+    { id:10, name:'Аркон мебель (Код 7777)', price:12000, category:'mebel', description:'Элегантная спальня.', images:[] },
+    { id:11, name:'Спальня Аркон (Код 0808)', price:9500, category:'mebel', description:'Матовые фасады.', images:[] },
+    { id:12, name:'Спальня Шохона', price:14000, category:'mebel', description:'Роскошная спальня.', images:[] },
+    { id:13, name:'Спальня Снег', price:12000, category:'mebel', description:'Белоснежный гарнитур.', images:[] },
+    { id:14, name:'Спальня Аркон (Код 2525)', price:5900, category:'mebel', description:'Бюджетный вариант.', images:[] },
+    { id:15, name:'Спальня Аркон (Код 0707)', price:11000, category:'mebel', description:'Стильная мебель.', images:[] },
+    { id:16, name:'Спальня Аркон (Код 0606)', price:10500, category:'mebel', description:'Вместительный шкаф.', images:[] },
+    { id:17, name:'Спальня Аркон (Код 0505)', price:10500, category:'mebel', description:'Комфорт и стиль.', images:[] },
+    { id:18, name:'Спальня Аркон (Код 0101)', price:16000, category:'mebel', description:'Премиум-класс.', images:[] },
+    { id:19, name:'Спальня Аркон (Код 0404)', price:3000, category:'mebel', description:'Компактный набор.', images:[] },
+    { id:20, name:'Спальня Аркон (Код 0303)', price:9000, category:'mebel', description:'Нейтральные тона.', images:['g1.jpg','g2.jpg','g3.jpg','g4.jpg'] },
+    { id:21, name:'Спальня Аркон (Код 0202)', price:10200, category:'mebel', description:'Зеркальные вставки.', images:['j1.jpg','j2.jpg','j3.jpg','j4.jpg'] },
+    { id:22, name:'Спальня Моника', price:14500, category:'mebel', description:'Утонченный дизайн.', images:['d1.jpg','d2.jpg','d3.jpg','d4.jpg'] },
+    { id:23, name:'Спальня Хает', price:13000, category:'mebel', description:'Уютная спальня.', images:['c1.jpg','c2.jpg','c3.jpg','c4.jpg'] },
+    { id:24, name:'Спальня (Код 6666)', price:9000, category:'mebel', description:'Классическая спальня.', images:[] },
+    { id:25, name:'Спальня Мария 2', price:10500, category:'mebel', description:'Женственный дизайн.', images:['b1.jpg','b2.jpg','b3.jpg'] },
+    { id:26, name:'Спальня (Код 1100)', price:9000, category:'mebel', description:'Практичный гарнитур.', images:['a1.jpg','a2.jpg','a3.jpg','a4.jpg'] },
+    { id:27, name:'Спальня (Код 1200)', price:9000, category:'mebel', description:'Современная фурнитура.', images:[] },
+    { id:28, name:'Аркон — мебель Испанд', price:14300, category:'mebel', description:'Эксклюзивная модель.', images:[] },
+    { id:29, name:'Спальня (Код 8888)', price:8600, category:'mebel', description:'Доступная спальня.', images:[] },
+    { id:30, name:'Спальня (Код 1515)', price:10200, category:'mebel', description:'Стильная спальня.', images:[] },
+    { id:31, name:'Спальня (Код 7575)', price:6500, category:'mebel', description:'Компактная спальня.', images:[] },
+    { id:32, name:'Спальня (Код 6868)', price:10500, category:'mebel', description:'Качественный гарнитур.', images:[] },
+    { id:33, name:'Спальня (Код 3401)', price:7500, category:'mebel', description:'Скандинавский стиль.', images:[] },
+    { id:34, name:'Спальня (Код 2626)', price:11000, category:'mebel', description:'Эргономика.', images:[] },
+    { id:35, name:'Спальня (Код 1991)', price:13000, category:'mebel', description:'С декором.', images:[] },
+    { id:36, name:'Спальня (Код 5555)', price:9000, category:'mebel', description:'Надежная мебель.', images:[] },
+    { id:37, name:'Спальня (Код 3636)', price:6900, category:'mebel', description:'Бюджетная модель.', images:[] },
+    { id:38, name:'Спальня Мария 1', price:10500, category:'mebel', description:'Классическая модель.', images:['m1.jpg','m2.jpg','m3.jpg','m4.jpg'] },
+    { id:39, name:'Спальня (Код 1234)', price:11500, category:'mebel', description:'Стильная спальня.', images:[] },
+    { id:40, name:'Спальня (Код 2345)', price:12500, category:'mebel', description:'Современная модель.', images:[] },
+    { id:41, name:'Спальня (Код 3456)', price:13500, category:'mebel', description:'Просторная спальня.', images:[] },
+    { id:42, name:'Телевизор Samsung 55" 4K Smart', price:4800, category:'tehnika', sub:'tv', description:'4K HDR, Smart TV.', images:[] },
+    { id:43, name:'Телевизор LG OLED 65"', price:6500, category:'tehnika', sub:'tv', description:'OLED, Dolby Vision.', images:[] },
+    { id:44, name:'Холодильник Beko No Frost', price:5200, category:'tehnika', sub:'fridge', description:'No Frost, класс А+.', images:[] },
+    { id:45, name:'Холодильник двухдверный Indesit', price:6100, category:'tehnika', sub:'fridge', description:'Нижняя морозильная камера.', images:[] },
+    { id:46, name:'Плита газовая 4 комфорки', price:2200, category:'tehnika', sub:'stove', description:'4 конфорки, электродуховка.', images:[] },
+    { id:47, name:'Плита электрическая стеклокерамика', price:2500, category:'tehnika', sub:'stove', description:'Быстрый нагрев.', images:[] },
+    { id:48, name:'Стиральная машина LG 7кг', price:4300, category:'tehnika', description:'Inverter Direct Drive.', images:[] },
+    { id:49, name:'Микроволновая печь Samsung', price:950, category:'tehnika', description:'С грилем.', images:[] }
+];
 
-        const products = [
-            // --- МЕБЕЛЬ (41 товар) ---
-            { id: 1, name: 'Спальня Аркон (Код 1010)', price: 14500, category: 'mebel', description: 'Гарнитур спальни Аркон. Включает кровать, шкаф, комод и тумбы.', images: [] },
-            { id: 2, name: 'Спальня Аркон (Код 4444)', price: 18000, category: 'mebel', description: 'Просторный гарнитур Аркон. Вместительный шкаф и мягкое изголовье.', images: [] },
-            { id: 3, name: 'Аркон мебель (Код 1111)', price: 18500, category: 'mebel', description: 'Премиальный гарнитур. Массив дерева и качественная фурнитура.', images: [] },
-            { id: 4, name: 'Спальня Аркон (Код 9999)', price: 14500, category: 'mebel', description: 'Классическая спальня Аркон. Кровать с подъемным механизмом.', images: [] },
-            { id: 5, name: 'Спальня Аркон (Код 9090)', price: 10500, category: 'mebel', description: 'Компактная и стильная спальня для современной квартиры.', images: [] },
-            { id: 6, name: 'Спальня Рейс (Код 8383)', price: 9000, category: 'mebel', description: 'Современный дизайн с плавными линиями.', images: [] },
-            { id: 7, name: 'Спальня (Код 122)', price: 11500, category: 'mebel', description: 'Уютная спальня с вместительными местами хранения.', images: [] },
-            { id: 8, name: 'Спальня (Код 3535)', price: 9500, category: 'mebel', description: 'Практичный гарнитур в светлых тонах.', images: ['3535.jpg','3536.jpg','3537.jpg'] },
-            { id: 9, name: 'Спальня Сейф (Код 8882)', price: 9200, category: 'mebel', description: 'Надежная и долговечная мебель.', images: [] },
-            { id: 10, name: 'Аркон мебель (Код 7777)', price: 12000, category: 'mebel', description: 'Элегантная спальня с резными элементами.', images: [] },
-            { id: 11, name: 'Спальня Аркон (Код 0808)', price: 9500, category: 'mebel', description: 'Современный гарнитур с матовыми фасадами.', images: [] },
-            { id: 12, name: 'Спальня Шохона', price: 14000, category: 'mebel', description: 'Роскошная спальня Шохона. Королевский дизайн.', images: [] },
-            { id: 13, name: 'Спальня Снег', price: 12000, category: 'mebel', description: 'Белоснежный гарнитур спальни.', images: [] },
-            { id: 14, name: 'Спальня Аркон (Код 2525)', price: 5900, category: 'mebel', description: 'Бюджетный вариант спальни Аркон.', images: [] },
-            { id: 15, name: 'Спальня Аркон (Код 0707)', price: 11000, category: 'mebel', description: 'Стильная и практичная мебель.', images: [] },
-            { id: 16, name: 'Спальня Аркон (Код 0606)', price: 10500, category: 'mebel', description: 'Гарнитур с вместительным шкафом.', images: [] },
-            { id: 17, name: 'Спальня Аркон (Код 0505)', price: 10500, category: 'mebel', description: 'Отличный выбор для ценителей комфорта.', images: [] },
-            { id: 18, name: 'Спальня Аркон (Код 0101)', price: 16000, category: 'mebel', description: 'Просторная спальня премиум-класса.', images: [] },
-            { id: 19, name: 'Спальня Аркон (Код 0404)', price: 3000, category: 'mebel', description: 'Компактный набор мебели для спальни.', images: [] },
-            { id: 20, name: 'Спальня Аркон (Код 0303)', price: 9000, category: 'mebel', description: 'Современная спальня в нейтральных тонах.', images: ['g1.jpg','g2.jpg','g3.jpg','g4.jpg'] },
-            { id: 21, name: 'Спальня Аркон (Код 0202)', price: 10200, category: 'mebel', description: 'Гарнитур с зеркальными вставками.', images: ['j1.jpg','j2.jpg','j3.jpg','j4.jpg'] },
-            { id: 22, name: 'Спальня Моника', price: 14500, category: 'mebel', description: 'Гарнитур Моника. Утонченный дизайн.', images: ['d1.jpg','d2.jpg','d3.jpg','d4.jpg'] },
-            { id: 23, name: 'Спальня Хает', price: 13000, category: 'mebel', description: 'Уютная и теплая спальня Хает.', images: ['c1.jpg','c2.jpg','c3.jpg','c4.jpg'] },
-            { id: 24, name: 'Спальня (Код 6666)', price: 9000, category: 'mebel', description: 'Классическая спальня с вместительным шкафом.', images: [] },
-            { id: 25, name: 'Спальня Мария 2', price: 10500, category: 'mebel', description: 'Модель Мария 2. Женственный дизайн.', images: ['b1.jpg','b2.jpg','b3.jpg'] },
-            { id: 26, name: 'Спальня (Код 1100)', price: 9000, category: 'mebel', description: 'Практичный гарнитур для ежедневного использования.', images: ['a1.jpg','a2.jpg','a3.jpg','a4.jpg'] },
-            { id: 27, name: 'Спальня (Код 1200)', price: 9000, category: 'mebel', description: 'Современная фурнитура и долговечное покрытие.', images: [] },
-            { id: 28, name: 'Аркон — мебель Испанд', price: 14300, category: 'mebel', description: 'Эксклюзивная модель Испанд.', images: [] },
-            { id: 29, name: 'Спальня (Код 8888)', price: 8600, category: 'mebel', description: 'Доступная и качественная спальня.', images: [] },
-            { id: 30, name: 'Спальня (Код 1515)', price: 10200, category: 'mebel', description: 'Стильная спальня с оптимальным набором.', images: [] },
-            { id: 31, name: 'Спальня (Код 7575)', price: 6500, category: 'mebel', description: 'Компактная спальня для небольших помещений.', images: [] },
-            { id: 32, name: 'Спальня (Код 6868)', price: 10500, category: 'mebel', description: 'Качественный гарнитур по приятной цене.', images: [] },
-            { id: 33, name: 'Спальня (Код 3401)', price: 7500, category: 'mebel', description: 'Скандинавский стиль.', images: [] },
-            { id: 34, name: 'Спальня (Код 2626)', price: 11000, category: 'mebel', description: 'Улучшенная эргономика.', images: [] },
-            { id: 35, name: 'Спальня (Код 1991)', price: 13000, category: 'mebel', description: 'Премиальная спальня с декором.', images: [] },
-            { id: 36, name: 'Спальня (Код 5555)', price: 9000, category: 'mebel', description: 'Надежная мебель для спальни.', images: [] },
-            { id: 37, name: 'Спальня (Код 3636)', price: 6900, category: 'mebel', description: 'Бюджетная модель с базовым набором.', images: [] },
-            { id: 38, name: 'Спальня Мария 1', price: 10500, category: 'mebel', description: 'Классическая модель Мария 1.', images: ['m1.jpg','m2.jpg','m3.jpg','m4.jpg'] },
-            { id: 39, name: 'Спальня (Код 1234)', price: 11500, category: 'mebel', description: 'Стильная спальня с кодом 1234.', images: [] },
-            { id: 40, name: 'Спальня (Код 2345)', price: 12500, category: 'mebel', description: 'Современная модель с кодом 2345.', images: [] },
-            { id: 41, name: 'Спальня (Код 3456)', price: 13500, category: 'mebel', description: 'Просторная спальня с кодом 3456.', images: [] },
-            // --- ТЕХНИКА ---
-            { id: 42, name: 'Телевизор Samsung 55" 4K Smart', price: 4800, category: 'tehnika', sub: 'tv', description: '55-дюймовый телевизор с 4K разрешением и HDR.', images: [] },
-            { id: 43, name: 'Телевизор LG OLED 65"', price: 6500, category: 'tehnika', sub: 'tv', description: 'Премиальный OLED телевизор с Dolby Vision.', images: [] },
-            { id: 44, name: 'Холодильник Beko No Frost', price: 5200, category: 'tehnika', sub: 'fridge', description: 'Двухкамерный холодильник No Frost. Класс А+.', images: [] },
-            { id: 45, name: 'Холодильник двухдверный Indesit', price: 6100, category: 'tehnika', sub: 'fridge', description: 'Надежный холодильник с нижней морозильной камерой.', images: [] },
-            { id: 46, name: 'Плита газовая 4 комфорки', price: 2200, category: 'tehnika', sub: 'stove', description: 'Классическая газовая плита с 4 конфорками.', images: [] },
-            { id: 47, name: 'Плита электрическая стеклокерамика', price: 2500, category: 'tehnika', sub: 'stove', description: 'Стильная стеклокерамическая варочная панель.', images: [] },
-            { id: 48, name: 'Стиральная машина LG 7кг', price: 4300, category: 'tehnika', description: 'Прямой привод Inverter Direct Drive. 7 кг.', images: [] },
-            { id: 49, name: 'Микроволновая печь Samsung', price: 950, category: 'tehnika', description: 'Компактная микроволновка с грилем.', images: [] }
-        ];
+// ========== STATE ==========
+let cart = JSON.parse(localStorage.getItem('cart_data') || '[]');
+let currentDetailProductId = null;
+let detailImgIndex = 0;
+let heroIndex = 0, heroInterval = null, searchTimeout = null;
+let depth = 0;
+let currentView = 'home';
+let pendingNavigation = null;
 
-        let cart = JSON.parse(localStorage.getItem('cart_data') || '[]');
-        let currentDetailProductId = null;
-        let detailImgIndex = 0;
-        let previousView = 'home';
-        let heroIndex = 0;
-        let heroInterval = null;
-        let searchTimeout = null;
+// ========== UTILS ==========
+function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function showToast(msg, type='success'){
+    const c=document.getElementById('toastContainer');
+    const t=document.createElement('div');
+    t.className=`toast-show bg-${type==='error'?'red-500':'brand-green'} text-white px-4 py-3 rounded-xl shadow-2xl font-bold text-sm transform translate-y-20 opacity-0 transition-all duration-300`;
+    t.innerHTML=`<i class="fa-solid fa-${type==='error'?'circle-exclamation':'circle-check'} mr-2"></i>${msg}`;
+    c.appendChild(t);
+    setTimeout(()=>{t.style.opacity='0';t.style.transform='translateY(20px)';setTimeout(()=>t.remove(),300);},2200);
+}
+function isMenuOpen(){ return document.getElementById('sideMenu').classList.contains('open'); }
+function isCartOpen(){ return document.getElementById('cartSidebar').classList.contains('cart-open'); }
+function closeMenuVisually(){
+    document.getElementById('sideMenu').classList.remove('open');
+    document.body.style.overflow='';
+    if(!isCartOpen()) document.getElementById('overlay').classList.remove('overlay-open');
+}
+function closeCartVisually(){
+    document.getElementById('cartSidebar').classList.remove('cart-open');
+    document.body.style.overflow='';
+    if(!isMenuOpen()) document.getElementById('overlay').classList.remove('overlay-open');
+}
 
-        // --- УТИЛИТЫ ---
-        function shuffle(arr) {
-            const a = [...arr];
-            for (let i = a.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [a[i], a[j]] = [a[j], a[i]];
-            }
-            return a;
-        }
-
-        function showToast(msg, type = 'success') {
-            const c = document.getElementById('toastContainer');
-            const t = document.createElement('div');
-            t.className = `toast-show bg-${type === 'error' ? 'red-500' : 'brand-green'} text-white px-4 py-3 rounded-xl shadow-2xl font-bold text-sm transform translate-y-20 opacity-0 transition-all duration-300`;
-            t.innerHTML = `<i class="fa-solid fa-${type === 'error' ? 'circle-exclamation' : 'circle-check'} mr-2"></i>${msg}`;
-            c.appendChild(t);
-            setTimeout(() => { t.style.opacity = '0'; t.style.transform = 'translateY(20px)'; setTimeout(() => t.remove(), 300); }, 2200);
-        }
-
-        // --- БОКОВОЕ МЕНЮ ---
-        function openSideMenu() {
-            document.getElementById('sideMenu').classList.add('open');
-            document.getElementById('overlay').classList.add('overlay-open');
-            document.body.style.overflow = 'hidden';
-            history.pushState({ menuOpen: true }, '');
-        }
-        function closeSideMenu() {
-            const menu = document.getElementById('sideMenu');
-            if (!menu.classList.contains('open')) return;
-            menu.classList.remove('open');
-            document.getElementById('overlay').classList.remove('overlay-open');
-            document.body.style.overflow = '';
-            if (history.state && history.state.menuOpen) {
-                history.back();
-            }
-        }
-        // Обработка системной кнопки "Назад" — сначала закрываем меню, не выходим с сайта
-        window.addEventListener('popstate', () => {
-            const menu = document.getElementById('sideMenu');
-            if (menu.classList.contains('open')) {
-                menu.classList.remove('open');
-                document.getElementById('overlay').classList.remove('overlay-open');
-                document.body.style.overflow = '';
-            }
-            const cartEl = document.getElementById('cartSidebar');
-            if (cartEl.classList.contains('cart-open')) {
-                cartEl.classList.remove('cart-open');
-                document.getElementById('overlay').classList.remove('overlay-open');
-                document.body.style.overflow = '';
-            }
-        });
-
-        // --- НАВИГАЦИЯ ---
-        function navigateTo(viewId) {
-            document.querySelectorAll('.app-view').forEach(el => el.classList.add('hidden'));
-            const targetView = document.getElementById(`view-${viewId}`);
-            if (targetView) targetView.classList.remove('hidden');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-
-            ['home', 'catalog', 'profile'].forEach(k => {
-                const btn = document.getElementById(`nav-btn-${k}`);
-                if (btn) btn.className = "flex flex-col items-center text-gray-400 w-14 transition-colors";
-            });
-            if (viewId === 'home') {
-                document.getElementById('nav-btn-home').className = "flex flex-col items-center text-brand-green dark:text-brand-gold w-14 transition-colors";
-                renderProducts(products, 'homeProductGrid');
-            } else if (viewId.includes('catalog')) {
-                document.getElementById('nav-btn-catalog').className = "flex flex-col items-center text-brand-green dark:text-brand-gold w-14 transition-colors";
-                if (viewId === 'catalog-categories') renderCategories();
-            } else if (viewId === 'profile' || viewId === 'delivery' || viewId === 'locations' || viewId === 'partners') {
-                const btn = document.getElementById('nav-btn-profile');
-                if (btn) btn.className = "flex flex-col items-center text-brand-green dark:text-brand-gold w-14 transition-colors";
-            }
-            if (viewId === 'delivery') loadDeliveryForm();
-        }
-
-        // --- HERO-СЛАЙДЕР ---
-        function buildHeroDots() {
-            const dots = document.getElementById('heroDots');
-            dots.innerHTML = '';
-            for (let i = 0; i < 3; i++) {
-                const d = document.createElement('button');
-                d.className = 'dot h-1.5 rounded-full ' + (i === 0 ? 'active' : 'bg-white/50 w-1.5');
-                d.onclick = () => { heroIndex = i; updateHero(); };
-                dots.appendChild(d);
-            }
-        }
-        function updateHero() {
-            document.querySelectorAll('.hero-slide').forEach((s, i) => {
-                s.classList.toggle('active', i === heroIndex);
-            });
-            document.querySelectorAll('#heroDots .dot').forEach((d, i) => {
-                d.className = 'dot h-1.5 rounded-full ' + (i === heroIndex ? 'active bg-brand-gold w-4' : 'bg-white/50 w-1.5');
-            });
-        }
-        function changeHeroSlide(dir) {
-            heroIndex = (heroIndex + dir + 3) % 3;
-            updateHero();
-            restartHeroInterval();
-        }
-        function restartHeroInterval() {
-            if (heroInterval) clearInterval(heroInterval);
-            heroInterval = setInterval(() => { heroIndex = (heroIndex + 1) % 3; updateHero(); }, 5000);
-        }
-
-        // --- РЕНДЕР КАТЕГОРИЙ ---
-        function renderCategories() {
-            const grid = document.getElementById('categoryGrid');
-            grid.innerHTML = categoriesData.map(cat => `
-                <div onclick="openCategory('${cat.id}')" class="relative h-32 sm:h-48 rounded-2xl overflow-hidden cursor-pointer group shadow-premium">
-                    <img src="${cat.img}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
-                    <div class="absolute bottom-3 left-3 right-3 flex items-center gap-2">
-                        <div class="w-8 h-8 bg-brand-gold rounded-full flex items-center justify-center text-brand-green text-xs">
-                            <i class="fa-solid ${cat.icon}"></i>
-                        </div>
-                        <h4 class="text-white font-black text-sm sm:text-base">${translations[currentLang][cat.key]}</h4>
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        // --- ОТКРЫТИЕ КАТЕГОРИИ (СЛУЧАЙНЫЙ ПОРЯДОК) ---
-        function openCategory(categoryId) {
-            const catData = categoriesData.find(c => c.id === categoryId);
-            document.getElementById('currentCategoryTitle').innerText = translations[currentLang][catData.key];
-            previousView = 'catalog-categories';
-            const filtered = products.filter(p => p.category === categoryId || p.sub === categoryId);
-            renderProducts(shuffle(filtered), 'catalogProductGrid');
-            navigateTo('catalog-products');
-        }
-
-        // --- РЕНДЕР ТОВАРОВ ---
-        function renderProducts(items, containerId) {
-            const grid = document.getElementById(containerId);
-            if (!grid) return;
-            grid.innerHTML = items.map(product => {
-                const imgs = getProductImages(product);
-                const imgUrl = imgs[0];
-                return `
-                    <div onclick="openProductDetails(${product.id})" class="bg-white dark:bg-gray-800 rounded-xl shadow-sm hover:shadow-md transition-all border border-gray-100 dark:border-gray-700 overflow-hidden flex flex-col cursor-pointer group">
-                        <div class="relative aspect-square w-full bg-gray-50 dark:bg-gray-900 overflow-hidden">
-                            <img src="${imgUrl}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://via.placeholder.com/400x400?text=Фото'">
-                        </div>
-                        <div class="p-2.5 flex flex-col flex-1">
-                            <h4 class="font-bold text-xs sm:text-sm text-gray-900 dark:text-white line-clamp-2 mb-1.5 leading-tight">${product.name}</h4>
-                            <div class="mt-auto flex justify-between items-center">
-                                <p class="text-sm sm:text-base font-black text-brand-green dark:text-brand-gold">${product.price} c.</p>
-                                <button onclick="event.stopPropagation(); addToCart(${product.id})" class="bg-brand-green hover:bg-brand-lightgreen text-white h-7 w-7 sm:h-8 sm:w-8 rounded-lg flex items-center justify-center transition-colors active:scale-90">
-                                    <i class="fa-solid fa-cart-plus text-[10px] sm:text-xs"></i>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-        }
-
-        // --- ДЕТАЛИ ТОВАРА ---
-        function openProductDetails(id) {
-            const product = products.find(p => p.id === id);
-            if (!product) return;
-            currentDetailProductId = id;
-            detailImgIndex = 0;
-            previousView = document.getElementById('view-catalog-products').classList.contains('hidden') ? 'home' : 'catalog-products';
-
-            document.getElementById('detailTitle').innerText = product.name;
-            document.getElementById('detailPrice').innerText = product.price + ' c.';
-            document.getElementById('detailCategory').innerText = translations[currentLang][getCategoryKey(product)];
-            document.getElementById('detailDesc').innerText = product.description || 'Описание отсутствует.';
-
-            buildDetailThumbs();
-            updateDetailImage();
-
-            const similar = shuffle(products.filter(p => (p.category === product.category || p.sub === product.sub) && p.id !== product.id)).slice(0, 4);
-            const similarGrid = document.getElementById('similarProductsGrid');
-            if (similar.length === 0) {
-                similarGrid.innerHTML = '<p class="text-gray-500 text-xs col-span-4">Нет товаров</p>';
-            } else {
-                similarGrid.innerHTML = similar.map(prod => {
-                    const im = getProductImages(prod)[0];
-                    return `
-                        <div onclick="openProductDetails(${prod.id})" class="bg-white dark:bg-gray-800 rounded-lg p-2 shadow-sm border border-gray-100 dark:border-gray-700 hover:shadow-md cursor-pointer flex flex-col items-center text-center">
-                            <img src="${im}" class="w-full h-20 sm:h-24 rounded object-cover mb-2" onerror="this.src='https://via.placeholder.com/200?text=Фото'">
-                            <h4 class="text-[10px] font-bold text-gray-900 dark:text-white line-clamp-2 leading-tight">${prod.name}</h4>
-                            <p class="text-brand-green dark:text-brand-gold font-black text-xs mt-1">${prod.price} c.</p>
-                        </div>
-                    `;
-                }).join('');
-            }
-
-            document.getElementById('detailAddToCartBtn').onclick = () => addToCart(product.id);
-            navigateTo('product-details');
-        }
-
-        function goBackFromProduct() { navigateTo(previousView); }
-
-        function buildDetailThumbs() {
-            const product = products.find(p => p.id === currentDetailProductId);
-            if (!product) return;
-            const imgs = getProductImages(product);
-            const thumbs = document.getElementById('detailThumbs');
-            thumbs.innerHTML = imgs.map((im, i) => `
-                <img src="${im}" onclick="detailImgIndex=${i}; updateDetailImage()" class="w-14 h-14 rounded-lg object-cover cursor-pointer border-2 ${i===detailImgIndex?'border-brand-gold':'border-transparent'} transition-all" onerror="this.src='https://via.placeholder.com/100'">
-            `).join('');
-        }
-
-        function updateDetailImage() {
-            const product = products.find(p => p.id === currentDetailProductId);
-            if (!product) return;
-            const imgs = getProductImages(product);
-            if (detailImgIndex < 0) detailImgIndex = imgs.length - 1;
-            if (detailImgIndex >= imgs.length) detailImgIndex = 0;
-            const imgEl = document.getElementById('detailImg');
-            imgEl.src = imgs[detailImgIndex];
-            imgEl.classList.remove('fade-in-img');
-            void imgEl.offsetWidth;
-            imgEl.classList.add('fade-in-img');
-            document.getElementById('detailImg').onerror = function() { this.src = 'https://via.placeholder.com/600?text=Фото'; };
-
-            // Точки
-            const dotsContainer = document.getElementById('detailDots');
-            dotsContainer.innerHTML = '';
-            if (imgs.length > 1) {
-                imgs.forEach((_, i) => {
-                    const dot = document.createElement('div');
-                    dot.className = `dot h-1.5 rounded-full cursor-pointer ${i === detailImgIndex ? 'w-4 bg-brand-gold' : 'w-1.5 bg-white/60'}`;
-                    dot.onclick = () => { detailImgIndex = i; updateDetailImage(); };
-                    dotsContainer.appendChild(dot);
-                });
-            }
-            // Миниатюры
-            document.querySelectorAll('#detailThumbs img').forEach((el, i) => {
-                el.className = `w-14 h-14 rounded-lg object-cover cursor-pointer border-2 ${i===detailImgIndex?'border-brand-gold':'border-transparent'} transition-all`;
-            });
-        }
-
-        function changeDetailImage(dir) {
-            const product = products.find(p => p.id === currentDetailProductId);
-            if (!product) return;
-            const imgs = getProductImages(product);
-            if (imgs.length <= 1) return;
-            detailImgIndex += dir;
-            updateDetailImage();
-        }
-
-        let detailTouchStartX = 0;
-        function handleDetailsTouchStart(evt) { detailTouchStartX = evt.changedTouches[0].screenX; }
-        function handleDetailsTouchEnd(evt) {
-            const touchEndX = evt.changedTouches[0].screenX;
-            if (touchEndX < detailTouchStartX - 40) changeDetailImage(1);
-            if (touchEndX > detailTouchStartX + 40) changeDetailImage(-1);
-        }
-
-        function getCategoryKey(product) {
-            if (product.category === 'mebel') return 'mebel';
-            if (product.sub === 'tv') return 'tv';
-            if (product.sub === 'fridge') return 'fridge';
-            if (product.sub === 'stove') return 'stove';
-            return 'tehnika';
-        }
-
-        // --- ПОИСК ---
-        function performSearch(query) {
-            const q = query.trim().toLowerCase();
-            if (!q) { navigateTo('home'); return; }
-            const results = products.filter(p => {
+// ========== HISTORY-ОРИЕНТИРОВАННАЯ НАВИГАЦИЯ ==========
+function renderViewContent(viewId, params){
+    if(viewId==='home'){ renderProducts(products,'homeProductGrid'); }
+    else if(viewId==='catalog-categories'){ renderCategories(); }
+    else if(viewId==='catalog-products'){
+        if(params && params.type==='category'){
+            const cat = categoriesData.find(c=>c.id===params.id);
+            if(cat) document.getElementById('currentCategoryTitle').innerText = translations[currentLang][cat.key];
+            const filtered = products.filter(p=>p.category===params.id || p.sub===params.id);
+            renderProducts(shuffle(filtered),'catalogProductGrid');
+        } else if(params && params.type==='search'){
+            const q = params.query.toLowerCase();
+            const results = products.filter(p=>{
                 const catTrans = translations[currentLang][getCategoryKey(p)] || '';
                 return p.name.toLowerCase().includes(q)
-                    || (p.description || '').toLowerCase().includes(q)
-                    || (p.sub || '').toLowerCase().includes(q)
+                    || (p.description||'').toLowerCase().includes(q)
                     || catTrans.toLowerCase().includes(q)
                     || String(p.price).includes(q);
             });
-            document.getElementById('currentCategoryTitle').innerText = `Поиск: "${query}" (${results.length})`;
-            renderProducts(shuffle(results), 'catalogProductGrid');
-            previousView = 'home';
-            navigateTo('catalog-products');
+            document.getElementById('currentCategoryTitle').innerText = `Поиск: "${params.query}" (${results.length})`;
+            renderProducts(shuffle(results),'catalogProductGrid');
         }
+    }
+    else if(viewId==='product-details'){
+        if(params && params.productId) renderProductDetails(params.productId);
+    }
+    else if(viewId==='profile'){ loadProfile(); }
+    else if(viewId==='delivery'){ loadDeliveryForm(); }
+}
 
-        function bindSearch() {
-            const s1 = document.getElementById('searchInput');
-            const s2 = document.getElementById('mobileSearchInput');
-            [s1, s2].forEach(inp => {
-                if (!inp) return;
-                inp.addEventListener('input', (e) => {
-                    clearTimeout(searchTimeout);
-                    searchTimeout = setTimeout(() => performSearch(e.target.value), 350);
-                });
-                inp.addEventListener('keydown', (e) => {
-                    if (e.key === 'Enter') { clearTimeout(searchTimeout); performSearch(e.target.value); }
-                });
-            });
+function navigateTo(viewId, options={}){
+    document.querySelectorAll('.app-view').forEach(el=>el.classList.add('hidden'));
+    const targetView = document.getElementById(`view-${viewId}`);
+    if(targetView) targetView.classList.remove('hidden');
+    window.scrollTo({top:0,behavior:'smooth'});
+
+    ['home','catalog','profile'].forEach(k=>{
+        const btn = document.getElementById(`nav-btn-${k}`);
+        if(btn) btn.className = "flex flex-col items-center text-gray-400 w-14 transition-colors";
+    });
+    if(viewId==='home'){
+        document.getElementById('nav-btn-home').className = "flex flex-col items-center text-brand-green dark:text-brand-gold w-14 transition-colors";
+    } else if(viewId.includes('catalog')){
+        document.getElementById('nav-btn-catalog').className = "flex flex-col items-center text-brand-green dark:text-brand-gold w-14 transition-colors";
+    } else if(['profile','delivery','locations','partners'].includes(viewId)){
+        const btn = document.getElementById('nav-btn-profile');
+        if(btn) btn.className = "flex flex-col items-center text-brand-green dark:text-brand-gold w-14 transition-colors";
+    }
+
+    renderViewContent(viewId, options.params);
+
+    if(options.fromPopstate){ currentView = viewId; return; }
+
+    if(viewId==='home' && depth>0){
+        history.go(-depth);
+        depth = 0;
+        return;
+    }
+
+    history.pushState({ view: viewId, params: options.params || null, depth: depth + 1 }, '');
+    depth++;
+    currentView = viewId;
+}
+
+function menuNavigate(viewId, params){
+    if(isMenuOpen()){
+        pendingNavigation = { viewId, params };
+        history.back();
+    } else {
+        navigateTo(viewId, { params });
+    }
+}
+function menuNavigateCart(){
+    if(isMenuOpen()){
+        closeMenuVisually();
+        document.getElementById('cartSidebar').classList.add('cart-open');
+        document.getElementById('overlay').classList.add('overlay-open');
+        document.body.style.overflow='hidden';
+        history.replaceState({ overlay:'cart' }, '');
+    } else {
+        toggleCart(true);
+    }
+}
+
+function openSideMenu(){
+    if(isMenuOpen()) return;
+    document.getElementById('sideMenu').classList.add('open');
+    document.getElementById('overlay').classList.add('overlay-open');
+    document.body.style.overflow='hidden';
+    history.pushState({ overlay:'menu' }, '');
+}
+function closeSideMenu(){
+    if(!isMenuOpen()) return;
+    history.back();
+}
+
+function toggleCart(show){
+    if(show){
+        if(isCartOpen()) return;
+        document.getElementById('cartSidebar').classList.add('cart-open');
+        document.getElementById('overlay').classList.add('overlay-open');
+        document.body.style.overflow='hidden';
+        updateCartUI();
+        history.pushState({ overlay:'cart' }, '');
+    } else {
+        if(!isCartOpen()) return;
+        history.back();
+    }
+}
+
+// ========== ПОПСТЕЙТ — ГЛАВНЫЙ ОБРАБОТЧИК ==========
+window.addEventListener('popstate', (e) => {
+    // 1. Если открыто меню — закрываем
+    if(isMenuOpen()){
+        closeMenuVisually();
+        if(pendingNavigation){
+            const nav = pendingNavigation;
+            pendingNavigation = null;
+            navigateTo(nav.viewId, { params: nav.params });
         }
+        return;
+    }
+    // 2. Если открыта корзина — закрываем
+    if(isCartOpen()){
+        closeCartVisually();
+        return;
+    }
+    // 3. Если state содержит view — восстанавливаем
+    const state = e.state;
+    if(state && state.view){
+        depth = state.depth || 0;
+        currentView = state.view;
+        navigateTo(state.view, { fromPopstate:true, params: state.params });
+        return;
+    }
+    // 4. Дошли до низа — разрешаем выход (на главной)
+    depth = 0;
+    currentView = 'home';
+});
 
-        // --- КОРЗИНА ---
-        function addToCart(id) {
-            const product = products.find(p => p.id === id);
-            const existing = cart.find(item => item.id === id);
-            if (existing) existing.qty += 1;
-            else cart.push({ ...product, image: getProductImages(product)[0], qty: 1 });
-            saveCart();
-            updateCartUI();
-            showToast(translations[currentLang].add_to_cart);
-        }
-        function removeFromCart(id) {
-            cart = cart.filter(item => item.id !== id);
-            saveCart();
-            updateCartUI();
-        }
-        function saveCart() { localStorage.setItem('cart_data', JSON.stringify(cart)); }
+// ========== РЕНДЕР ==========
+function renderCategories(){
+    const grid = document.getElementById('categoryGrid');
+    grid.innerHTML = categoriesData.map(cat=>`
+        <div onclick="openCategory('${cat.id}')" class="relative h-32 sm:h-48 rounded-2xl overflow-hidden cursor-pointer group shadow-premium">
+            <img src="${cat.img}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
+            <div class="absolute bottom-3 left-3 right-3 flex items-center gap-2">
+                <div class="w-8 h-8 bg-brand-gold rounded-full flex items-center justify-center text-brand-green text-xs"><i class="fa-solid ${cat.icon}"></i></div>
+                <h4 class="text-white font-black text-sm sm:text-base">${translations[currentLang][cat.key]}</h4>
+            </div>
+        </div>
+    `).join('');
+}
 
-        function updateCartUI() {
-            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
-            document.getElementById('cartCount').innerText = totalItems;
-            const mobileCount = document.querySelector('.mobile-cart-count');
-            if (mobileCount) mobileCount.innerText = totalItems;
+function openCategory(categoryId){
+    navigateTo('catalog-products', { params:{ type:'category', id: categoryId } });
+}
 
-            const cartItemsContainer = document.getElementById('cartItems');
-            let totalPrice = 0;
-            if (cart.length === 0) {
-                cartItemsContainer.innerHTML = `<div class="text-center text-gray-500 mt-10 text-sm">${translations[currentLang].empty_cart}</div>`;
-            } else {
-                cartItemsContainer.innerHTML = cart.map(item => {
-                    totalPrice += item.price * item.qty;
-                    return `
-                        <div class="flex gap-3 bg-white dark:bg-gray-800 p-3 rounded-xl border border-gray-100 dark:border-gray-700 relative">
-                            <img src="${item.image}" class="w-14 h-14 rounded-lg object-cover" onerror="this.src='https://via.placeholder.com/100'">
-                            <div class="flex-1">
-                                <h4 class="text-xs font-bold text-gray-900 dark:text-white line-clamp-1 pr-6">${item.name}</h4>
-                                <p class="text-brand-green dark:text-brand-gold font-black mt-1 text-sm">${item.price} c. <span class="text-gray-400 text-[10px]">x${item.qty}</span></p>
-                                <div class="flex items-center gap-2 mt-1">
-                                    <button onclick="changeQty(${item.id}, -1)" class="w-5 h-5 rounded bg-gray-200 dark:bg-gray-700 text-xs font-black">−</button>
-                                    <span class="text-xs font-bold">${item.qty}</span>
-                                    <button onclick="changeQty(${item.id}, 1)" class="w-5 h-5 rounded bg-gray-200 dark:bg-gray-700 text-xs font-black">+</button>
-                                </div>
-                            </div>
-                            <button onclick="removeFromCart(${item.id})" class="absolute top-2 right-2 text-gray-400 hover:text-red-500 p-1"><i class="fa-solid fa-trash-can text-xs"></i></button>
-                        </div>
-                    `;
-                }).join('');
-            }
-            document.getElementById('cartTotal').innerText = totalPrice + ' c.';
-            const addr = localStorage.getItem('delivery_address') || '';
-            const label = document.getElementById('checkoutAddressLabel');
-            if (label) label.innerText = addr ? `📍 Доставка: ${addr}` : '📍 Адрес не выбран (укажите в профиле)';
-        }
+function renderProducts(items, containerId){
+    const grid = document.getElementById(containerId);
+    if(!grid) return;
+    grid.innerHTML = items.map(product=>{
+        const imgUrl = getProductImages(product)[0];
+        return `<div onclick="openProductDetails(${product.id})" class="bg-white dark:bg-gray-800 rounded-xl shadow-sm hover:shadow-md transition-all border border-gray-100 dark:border-gray-700 overflow-hidden flex flex-col cursor-pointer group">
+            <div class="relative aspect-square w-full bg-gray-50 dark:bg-gray-900 overflow-hidden">
+                <img src="${imgUrl}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://via.placeholder.com/400x400?text=Фото'">
+            </div>
+            <div class="p-2.5 flex flex-col flex-1">
+                <h4 class="font-bold text-xs sm:text-sm text-gray-900 dark:text-white line-clamp-2 mb-1.5 leading-tight">${product.name}</h4>
+                <div class="mt-auto flex justify-between items-center">
+                    <p class="text-sm sm:text-base font-black text-brand-green dark:text-brand-gold">${product.price} c.</p>
+                    <button onclick="event.stopPropagation(); addToCart(${product.id})" class="bg-brand-green hover:bg-brand-lightgreen text-white h-7 w-7 sm:h-8 sm:w-8 rounded-lg flex items-center justify-center transition-colors active:scale-90"><i class="fa-solid fa-cart-plus text-[10px] sm:text-xs"></i></button>
+                </div>
+            </div>
+        </div>`;
+    }).join('');
+}
 
-        function changeQty(id, delta) {
-            const item = cart.find(x => x.id === id);
-            if (!item) return;
-            item.qty += delta;
-            if (item.qty <= 0) removeFromCart(id);
-            else { saveCart(); updateCartUI(); }
-        }
+function openProductDetails(id){
+    navigateTo('product-details', { params:{ productId:id } });
+}
 
-        function toggleCart(show) {
-            const sidebar = document.getElementById('cartSidebar');
-            const overlay = document.getElementById('overlay');
-            if (show) {
-                sidebar.classList.add('cart-open');
-                overlay.classList.add('overlay-open');
-                document.body.style.overflow = 'hidden';
-                history.pushState({ cartOpen: true }, '');
-            } else {
-                sidebar.classList.remove('cart-open');
-                overlay.classList.remove('overlay-open');
-                document.body.style.overflow = '';
-            }
-        }
+function renderProductDetails(id){
+    const product = products.find(p=>p.id===id);
+    if(!product) return;
+    currentDetailProductId = id;
+    detailImgIndex = 0;
+    document.getElementById('detailTitle').innerText = product.name;
+    document.getElementById('detailPrice').innerText = product.price + ' c.';
+    document.getElementById('detailCategory').innerText = translations[currentLang][getCategoryKey(product)];
+    document.getElementById('detailDesc').innerText = product.description || 'Описание отсутствует.';
+    buildDetailThumbs();
+    updateDetailImage();
+    const similar = shuffle(products.filter(p=>(p.category===product.category || p.sub===product.sub) && p.id!==product.id)).slice(0,4);
+    const similarGrid = document.getElementById('similarProductsGrid');
+    if(similar.length===0){
+        similarGrid.innerHTML = '<p class="text-gray-500 text-xs col-span-4">Нет товаров</p>';
+    } else {
+        similarGrid.innerHTML = similar.map(prod=>{
+            const im = getProductImages(prod)[0];
+            return `<div onclick="openProductDetails(${prod.id})" class="bg-white dark:bg-gray-800 rounded-lg p-2 shadow-sm border border-gray-100 dark:border-gray-700 hover:shadow-md cursor-pointer flex flex-col items-center text-center">
+                <img src="${im}" class="w-full h-20 sm:h-24 rounded object-cover mb-2" onerror="this.src='https://via.placeholder.com/200?text=Фото'">
+                <h4 class="text-[10px] font-bold text-gray-900 dark:text-white line-clamp-2 leading-tight">${prod.name}</h4>
+                <p class="text-brand-green dark:text-brand-gold font-black text-xs mt-1">${prod.price} c.</p>
+            </div>`;
+        }).join('');
+    }
+    document.getElementById('detailAddToCartBtn').onclick = () => addToCart(product.id);
+}
 
-        // --- ОФОРМЛЕНИЕ В WHATSAPP ---
-        function checkoutWhatsApp() {
-            if (cart.length === 0) return showToast(translations[currentLang].empty_cart, 'error');
-            const name = (document.getElementById('checkoutName').value || localStorage.getItem('profile_name') || '').trim();
-            const phone = (document.getElementById('checkoutPhone').value || localStorage.getItem('profile_phone') || '').trim();
-            const address = localStorage.getItem('delivery_address') || '';
+function buildDetailThumbs(){
+    const product = products.find(p=>p.id===currentDetailProductId);
+    if(!product) return;
+    const imgs = getProductImages(product);
+    document.getElementById('detailThumbs').innerHTML = imgs.map((im,i)=>`
+        <img src="${im}" onclick="detailImgIndex=${i}; updateDetailImage()" class="w-14 h-14 rounded-lg object-cover cursor-pointer border-2 ${i===detailImgIndex?'border-brand-gold':'border-transparent'} transition-all" onerror="this.src='https://via.placeholder.com/100'">
+    `).join('');
+}
 
-            let text = '*🛒 НОВЫЙ ЗАКАЗ | БАХОР МЕБЕЛ*\n';
-            text += '━━━━━━━━━━━━━━━━━\n';
-            text += '*📦 СОСТАВ ЗАКАЗА:*\n\n';
-            let total = 0;
-            cart.forEach((item, i) => {
-                const sum = item.price * item.qty;
-                total += sum;
-                text += `${i + 1}. *${item.name}*\n`;
-                text += `   Количество: ${item.qty} × ${item.price} с.\n`;
-                text += `   Сумма: ${sum} с.\n\n`;
-            });
-            text += '━━━━━━━━━━━━━━━━━\n';
-            text += `*💰 ИТОГО: ${total} с.*\n\n`;
-            if (name) text += `👤 Имя клиента: ${name}\n`;
-            if (phone) text += `📞 Телефон: ${phone}\n`;
-            if (address) text += `📍 Адрес доставки: ${address}\n`;
-            text += '\n✅ Пожалуйста, подтвердите заказ.';
-
-            const waUrl = `https://wa.me/79385401876?text=${encodeURIComponent(text)}`;
-            window.open(waUrl, '_blank');
-            showToast('Заказ сформирован! Открываем WhatsApp...');
-        }
-
-        document.getElementById('overlay').addEventListener('click', () => { toggleCart(false); });
-
-        // --- ТЕМА И ЯЗЫК ---
-        const html = document.documentElement;
-        // СВЕТЛАЯ ТЕМА ПО УМОЛЧАНИЮ
-        if (localStorage.getItem('theme') === 'dark') {
-            html.classList.add('dark');
-        } else {
-            html.classList.remove('dark');
-            if (!localStorage.getItem('theme')) localStorage.setItem('theme', 'light');
-        }
-
-        document.getElementById('profileThemeToggle').addEventListener('click', () => {
-            if (html.classList.contains('dark')) {
-                html.classList.remove('dark');
-                localStorage.setItem('theme', 'light');
-            } else {
-                html.classList.add('dark');
-                localStorage.setItem('theme', 'dark');
-            }
+function updateDetailImage(){
+    const product = products.find(p=>p.id===currentDetailProductId);
+    if(!product) return;
+    const imgs = getProductImages(product);
+    if(detailImgIndex<0) detailImgIndex = imgs.length-1;
+    if(detailImgIndex>=imgs.length) detailImgIndex = 0;
+    const imgEl = document.getElementById('detailImg');
+    imgEl.src = imgs[detailImgIndex];
+    imgEl.onerror = function(){ this.src='https://via.placeholder.com/600?text=Фото'; };
+    imgEl.classList.remove('fade-in-img'); void imgEl.offsetWidth; imgEl.classList.add('fade-in-img');
+    const dotsContainer = document.getElementById('detailDots');
+    dotsContainer.innerHTML = '';
+    if(imgs.length>1){
+        imgs.forEach((_,i)=>{
+            const dot = document.createElement('div');
+            dot.className = `dot h-1.5 rounded-full cursor-pointer ${i===detailImgIndex?'w-4 bg-brand-gold':'w-1.5 bg-white/60'}`;
+            dot.onclick = ()=>{ detailImgIndex=i; updateDetailImage(); };
+            dotsContainer.appendChild(dot);
         });
+    }
+    document.querySelectorAll('#detailThumbs img').forEach((el,i)=>{
+        el.className = `w-14 h-14 rounded-lg object-cover cursor-pointer border-2 ${i===detailImgIndex?'border-brand-gold':'border-transparent'} transition-all`;
+    });
+}
+function changeDetailImage(dir){
+    const product = products.find(p=>p.id===currentDetailProductId);
+    if(!product) return;
+    if(getProductImages(product).length<=1) return;
+    detailImgIndex += dir;
+    updateDetailImage();
+}
+let detailTouchStartX = 0;
+function handleDetailsTouchStart(evt){ detailTouchStartX = evt.changedTouches[0].screenX; }
+function handleDetailsTouchEnd(evt){
+    const touchEndX = evt.changedTouches[0].screenX;
+    if(touchEndX < detailTouchStartX - 40) changeDetailImage(1);
+    if(touchEndX > detailTouchStartX + 40) changeDetailImage(-1);
+}
+function getCategoryKey(product){
+    if(product.category==='mebel') return 'mebel';
+    if(product.sub==='tv') return 'tv';
+    if(product.sub==='fridge') return 'fridge';
+    if(product.sub==='stove') return 'stove';
+    return 'tehnika';
+}
 
-        document.getElementById('profileLangSelect').addEventListener('change', (e) => applyLanguage(e.target.value));
-
-        function applyLanguage(lang) {
-            currentLang = lang;
-            localStorage.setItem('site_lang', lang);
-            const sel = document.getElementById('profileLangSelect');
-            if (sel) sel.value = lang;
-            if (!document.getElementById('view-catalog-categories').classList.contains('hidden')) renderCategories();
-            if (!document.getElementById('view-home').classList.contains('hidden')) renderProducts(products, 'homeProductGrid');
-        }
-
-        // --- ПРОФИЛЬ ---
-        function loadProfile() {
-            const name = localStorage.getItem('profile_name') || '';
-            const avatar = localStorage.getItem('profile_avatar') || '';
-            const phone = localStorage.getItem('profile_phone') || '';
-            document.getElementById('profileName').value = name;
-            document.getElementById('profileAvatar').src = avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(name || 'Б')}&background=064e3b&color=fbbf24&size=200&bold=true`;
-            document.getElementById('profilePhone').innerText = phone || '+992 00 000 0000';
-            const addr = localStorage.getItem('delivery_address') || '';
-            document.getElementById('deliveryPreview').innerText = addr || 'Не выбран';
-        }
-        function saveProfile() {
-            const name = document.getElementById('profileName').value.trim();
-            localStorage.setItem('profile_name', name);
-            if (name) showToast('Имя сохранено!');
-        }
-        function handleAvatarChange(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                document.getElementById('profileAvatar').src = e.target.result;
-                localStorage.setItem('profile_avatar', e.target.result);
-                showToast('Аватар обновлён!');
-            };
-            reader.readAsDataURL(file);
-        }
-        document.getElementById('profileName').addEventListener('blur', saveProfile);
-
-        // --- ДОСТАВКА ---
-        function loadDeliveryForm() {
-            document.getElementById('addrCity').value = localStorage.getItem('addr_city') || '';
-            document.getElementById('addrStreet').value = localStorage.getItem('addr_street') || '';
-            document.getElementById('addrPhone').value = localStorage.getItem('addr_phone') || '';
-            const addr = localStorage.getItem('delivery_address') || '';
-            document.getElementById('savedAddressLabel').innerText = addr ? `Текущий адрес: ${addr}` : '';
-        }
-        function saveDelivery() {
-            const city = document.getElementById('addrCity').value.trim();
-            const street = document.getElementById('addrStreet').value.trim();
-            const phone = document.getElementById('addrPhone').value.trim();
-            if (!city || !street) { showToast('Заполните город и улицу', 'error'); return; }
-            localStorage.setItem('addr_city', city);
-            localStorage.setItem('addr_street', street);
-            localStorage.setItem('addr_phone', phone);
-            localStorage.setItem('delivery_address', `${city}, ${street}`);
-            if (phone) localStorage.setItem('profile_phone', phone);
-            document.getElementById('savedAddressLabel').innerText = `Текущий адрес: ${city}, ${street}`;
-            document.getElementById('deliveryPreview').innerText = `${city}, ${street}`;
-            document.getElementById('profilePhone').innerText = phone || '+992 00 000 0000';
-            showToast('Адрес доставки сохранён!');
-        }
-
-        // --- СТАРТ ---
-        window.addEventListener('DOMContentLoaded', () => {
-            applyLanguage(currentLang);
-            buildHeroDots();
-            restartHeroInterval();
-
-            const splash = document.getElementById('splashScreen');
-            const progress = document.getElementById('splashProgress');
-            setTimeout(() => { progress.style.width = '100%'; }, 100);
-            setTimeout(() => {
-                splash.style.opacity = '0';
-                setTimeout(() => { splash.style.display = 'none'; }, 500);
-            }, 2800);
-
-            bindSearch();
-            loadProfile();
-            navigateTo('home');
-            updateCartUI();
+// ========== ПОИСК ==========
+function performSearch(query){
+    const q = query.trim();
+    if(!q){ navigateTo('home'); return; }
+    navigateTo('catalog-products', { params:{ type:'search', query: q } });
+}
+function bindSearch(){
+    const s1 = document.getElementById('searchInput');
+    const s2 = document.getElementById('mobileSearchInput');
+    [s1,s2].forEach(inp=>{
+        if(!inp) return;
+        inp.addEventListener('input', (e)=>{
+            clearTimeout(searchTimeout);
+            searchTimeout = setTimeout(()=>performSearch(e.target.value), 350);
         });
-    </script>
+        inp.addEventListener('keydown', (e)=>{
+            if(e.key==='Enter'){ clearTimeout(searchTimeout); performSearch(e.target.value); }
+        });
+    });
+}
+
+// ========== КОРЗИНА ==========
+function addToCart(id){
+    const product = products.find(p=>p.id===id);
+    const existing = cart.find(item=>item.id===id);
+    if(existing) existing.qty += 1;
+    else cart.push({ ...product, image: getProductImages(product)[0], qty: 1 });
+    saveCart();
+    updateCartUI();
+    showToast(translations[currentLang].add_to_cart);
+}
+function removeFromCart(id){ cart = cart.filter(item=>item.id!==id); saveCart(); updateCartUI(); }
+function saveCart(){ localStorage.setItem('cart_data', JSON.stringify(cart)); }
+function changeQty(id, delta){
+    const item = cart.find(x=>x.id===id);
+    if(!item) return;
+    item.qty += delta;
+    if(item.qty<=0) removeFromCart(id);
+    else { saveCart(); updateCartUI(); }
+}
+function updateCartUI(){
+    const totalItems = cart.reduce((sum,item)=>sum+item.qty,0);
+    document.getElementById('cartCount').innerText = totalItems;
+    const mobileCount = document.querySelector('.mobile-cart-count');
+    if(mobileCount) mobileCount.innerText = totalItems;
+    const cartItemsContainer = document.getElementById('cartItems');
+    let totalPrice = 0;
+    if(cart.length===0){
+        cartItemsContainer.innerHTML = `<div class="text-center text-gray-500 mt-10 text-sm">${translations[currentLang].empty_cart}</div>`;
+    } else {
+        cartItemsContainer.innerHTML = cart.map(item=>{
+            totalPrice += item.price * item.qty;
+            return `<div class="flex gap-3 bg-white dark:bg-gray-800 p-3 rounded-xl border border-gray-100 dark:border-gray-700 relative">
+                <img src="${item.image}" class="w-14 h-14 rounded-lg object-cover" onerror="this.src='https://via.placeholder.com/100'">
+                <div class="flex-1">
+                    <h4 class="text-xs font-bold text-gray-900 dark:text-white line-clamp-1 pr-6">${item.name}</h4>
+                    <p class="text-brand-green dark:text-brand-gold font-black mt-1 text-sm">${item.price} c. <span class="text-gray-400 text-[10px]">x${item.qty}</span></p>
+                    <div class="flex items-center gap-2 mt-1">
+                        <button onclick="changeQty(${item.id},-1)" class="w-5 h-5 rounded bg-gray-200 dark:bg-gray-700 text-xs font-black">−</button>
+                        <span class="text-xs font-bold">${item.qty}</span>
+                        <button onclick="changeQty(${item.id},1)" class="w-5 h-5 rounded bg-gray-200 dark:bg-gray-700 text-xs font-black">+</button>
+                    </div>
+                </div>
+                <button onclick="removeFromCart(${item.id})" class="absolute top-2 right-2 text-gray-400 hover:text-red-500 p-1"><i class="fa-solid fa-trash-can text-xs"></i></button>
+            </div>`;
+        }).join('');
+    }
+    document.getElementById('cartTotal').innerText = totalPrice + ' c.';
+    const addr = localStorage.getItem('delivery_address') || '';
+    const label = document.getElementById('checkoutAddressLabel');
+    if(label) label.innerText = addr ? `📍 Доставка: ${addr}` : '📍 Адрес не выбран (укажите в профиле)';
+}
+
+// ========== ОФОРМЛЕНИЕ В WHATSAPP ==========
+function checkoutWhatsApp(){
+    if(cart.length===0) return showToast(translations[currentLang].empty_cart,'error');
+    const name = (document.getElementById('checkoutName').value || localStorage.getItem('profile_name') || '').trim();
+    const phone = (document.getElementById('checkoutPhone').value || localStorage.getItem('profile_phone') || '').trim();
+    const address = localStorage.getItem('delivery_address') || '';
+    let text = '*🛒 НОВЫЙ ЗАКАЗ | БАХОР МЕБЕЛ*\n━━━━━━━━━━━━━━━━━\n*📦 СОСТАВ ЗАКАЗА:*\n\n';
+    let total = 0;
+    cart.forEach((item,i)=>{
+        const sum = item.price * item.qty;
+        total += sum;
+        text += `${i+1}. *${item.name}*\n   Количество: ${item.qty} × ${item.price} с.\n   Сумма: ${sum} с.\n\n`;
+    });
+    text += `━━━━━━━━━━━━━━━━━\n*💰 ИТОГО: ${total} с.*\n\n`;
+    if(name) text += `👤 Имя клиента: ${name}\n`;
+    if(phone) text += `📞 Телефон: ${phone}\n`;
+    if(address) text += `📍 Адрес доставки: ${address}\n`;
+    text += '\n✅ Пожалуйста, подтвердите заказ.';
+    window.open(`https://wa.me/79385401876?text=${encodeURIComponent(text)}`, '_blank');
+    showToast('Заказ сформирован! Открываем WhatsApp...');
+}
+
+// ========== ТЕМА И ЯЗЫК ==========
+const html = document.documentElement;
+if(localStorage.getItem('theme')==='dark') html.classList.add('dark');
+else { html.classList.remove('dark'); if(!localStorage.getItem('theme')) localStorage.setItem('theme','light'); }
+
+document.getElementById('profileThemeToggle').addEventListener('click', ()=>{
+    if(html.classList.contains('dark')){ html.classList.remove('dark'); localStorage.setItem('theme','light'); }
+    else { html.classList.add('dark'); localStorage.setItem('theme','dark'); }
+});
+document.getElementById('profileLangSelect').addEventListener('change', (e)=>applyLanguage(e.target.value));
+
+function applyLanguage(lang){
+    currentLang = lang;
+    localStorage.setItem('site_lang', lang);
+    const sel = document.getElementById('profileLangSelect');
+    if(sel) sel.value = lang;
+    if(!document.getElementById('view-catalog-categories').classList.contains('hidden')) renderCategories();
+    if(!document.getElementById('view-home').classList.contains('hidden')) renderProducts(products,'homeProductGrid');
+}
+
+// ========== ПРОФИЛЬ ==========
+function loadProfile(){
+    const name = localStorage.getItem('profile_name') || '';
+    const avatar = localStorage.getItem('profile_avatar') || '';
+    const phone = localStorage.getItem('profile_phone') || '';
+    document.getElementById('profileName').value = name;
+    document.getElementById('profileAvatar').src = avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(name||'Б')}&background=064e3b&color=fbbf24&size=200&bold=true`;
+    document.getElementById('profilePhone').innerText = phone || '+992 00 000 0000';
+    const addr = localStorage.getItem('delivery_address') || '';
+    document.getElementById('deliveryPreview').innerText = addr || 'Не выбран';
+}
+function saveProfile(){
+    const name = document.getElementById('profileName').value.trim();
+    localStorage.setItem('profile_name', name);
+    if(name) showToast('Имя сохранено!');
+}
+function handleAvatarChange(event){
+    const file = event.target.files[0];
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = (e)=>{
+        document.getElementById('profileAvatar').src = e.target.result;
+        localStorage.setItem('profile_avatar', e.target.result);
+        showToast('Аватар обновлён!');
+    };
+    reader.readAsDataURL(file);
+}
+document.getElementById('profileName').addEventListener('blur', saveProfile);
+
+// ========== ДОСТАВКА ==========
+function loadDeliveryForm(){
+    document.getElementById('addrCity').value = localStorage.getItem('addr_city') || '';
+    document.getElementById('addrStreet').value = localStorage.getItem('addr_street') || '';
+    document.getElementById('addrPhone').value = localStorage.getItem('addr_phone') || '';
+    const addr = localStorage.getItem('delivery_address') || '';
+    document.getElementById('savedAddressLabel').innerText = addr ? `Текущий адрес: ${addr}` : '';
+}
+function saveDelivery(){
+    const city = document.getElementById('addrCity').value.trim();
+    const street = document.getElementById('addrStreet').value.trim();
+    const phone = document.getElementById('addrPhone').value.trim();
+    if(!city || !street){ showToast('Заполните город и улицу','error'); return; }
+    localStorage.setItem('addr_city', city);
+    localStorage.setItem('addr_street', street);
+    localStorage.setItem('addr_phone', phone);
+    localStorage.setItem('delivery_address', `${city}, ${street}`);
+    if(phone) localStorage.setItem('profile_phone', phone);
+    document.getElementById('savedAddressLabel').innerText = `Текущий адрес: ${city}, ${street}`;
+    document.getElementById('deliveryPreview').innerText = `${city}, ${street}`;
+    document.getElementById('profilePhone').innerText = phone || '+992 00 000 000 0';
+    showToast('Адрес доставки сохранён!');
+}
+
+// ========== HERO-СЛАЙДЕР ==========
+function buildHeroDots(){
+    const dots = document.getElementById('heroDots');
+    dots.innerHTML = '';
+    for(let i=0;i<3;i++){
+        const d = document.createElement('button');
+        d.className = 'dot h-1.5 rounded-full ' + (i===0?'active':'bg-white/50 w-1.5');
+        d.onclick = ()=>{ heroIndex=i; updateHero(); };
+        dots.appendChild(d);
+    }
+}
+function updateHero(){
+    document.querySelectorAll('.hero-slide').forEach((s,i)=>s.classList.toggle('active', i===heroIndex));
+    document.querySelectorAll('#heroDots .dot').forEach((d,i)=>{
+        d.className = 'dot h-1.5 rounded-full ' + (i===heroIndex?'active bg-brand-gold w-4':'bg-white/50 w-1.5');
+    });
+}
+function changeHeroSlide(dir){
+    heroIndex = (heroIndex + dir + 3) % 3;
+    updateHero();
+    restartHeroInterval();
+}
+function restartHeroInterval(){
+    if(heroInterval) clearInterval(heroInterval);
+    heroInterval = setInterval(()=>{ heroIndex = (heroIndex + 1) % 3; updateHero(); }, 5000);
+}
+
+// ========== СТАРТ ==========
+window.addEventListener('DOMContentLoaded', ()=>{
+    // ВАЖНО: сидим начальное состояние home в history
+    history.replaceState({ view:'home', depth:0 }, '');
+
+    applyLanguage(currentLang);
+    buildHeroDots();
+    restartHeroInterval();
+
+    const splash = document.getElementById('splashScreen');
+    const progress = document.getElementById('splashProgress');
+    setTimeout(()=>{ progress.style.width='100%'; }, 100);
+    setTimeout(()=>{ splash.style.opacity='0'; setTimeout(()=>splash.style.display='none',500); }, 2800);
+
+    bindSearch();
+    loadProfile();
+
+    // Стартовый экран — показываем home напрямую (без pushState)
+    document.getElementById('view-home').classList.remove('hidden');
+    renderViewContent('home');
+    updateCartUI();
+});
+</script>
 </body>
 </html>
