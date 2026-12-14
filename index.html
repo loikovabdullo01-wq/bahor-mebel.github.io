@@ -548,11 +548,13 @@ const products = [
     { id:38, name:'Спальня Мария 1', price:10500, category:'mebel', description:'Классическая.', images:['m1.jpg','m2.jpg','m3.jpg','m4.jpg'] },
     { id:39, name:'Спални Аркон 1818', price:9500, category:'mebel', description:'Классическая.', images:['1818.jpg','1819.jpg','1820.jpg','1821.jpg'] },
     { id:40, name:' Спални (Код 5757)', price:10000, category:'mebel', description:'Качественный.', images:['5757.jpg','5758.jpg','5759.jpg','5760.jpg'] },
+    { id:41, name:' Спальня Аркон(Код 3333)', price:11000, category:'mebel', description:'Качественный.', images:['new11.jpg','new12.jpg','new13.jpg'] },
     { id:42, name:' Спални (Код 7777)', price:9500, category:'mebel', description:'Качественный.', images:['7779.jpg','7778.jpg','7777.jpg'] },
     { id:42, name:' Спални крем (Код 1111)', price:10500, category:'mebel', description:'Качественный.', images:['1111.jpg','1112.jpg','1114.jpg'] },
     { id:43, name:' Спални new (Код 8888)', price:11000, category:'mebel', description:'Качественный.', images:['8888.jpg','8889.jpg','8890.jpg','8891.jpg'] },
     { id:44, name:' Спални сери (Код 1111)', price:10500, category:'mebel', description:'Качественный.', images:['1115.jpg','1116.jpg','1117.jpg'] },
     { id:45, name:' Спални Валенсия', price:9000, category:'mebel', description:'Качественный.', images:['new1.jpg','new2.jpg','new3.jpg'] },
+    { id:46, name:' Спальня (Код 8282)', price:9700, category:'mebel', description:'Качественный.', images:['nnew1.jpg','nnew2.jpg','nnew3.jpg','nnew4.jpg'] },
     { id:47, name:'Дивани кунҷии «Люкс»', price:6500, category:'mebel', description:'Классическая.', images:['divan2.jpg'] },
     { id:48, name:'Дивани кунҷии «Премиум Люкс»', price:4500, category:'mebel', description:'Классическая.', images:['divan3.jpg'] },
     { id:49, name:'Диван (бело-чёрный)', price:3200, category:'mebel', description:'Классическая.', images:['divan1.jpg'] },
@@ -969,7 +971,7 @@ function checkoutWhatsApp(){
     text += `📞 Телефон: ${phone}\n`;
     if(address) text += `📍 Адрес доставки: ${address}\n`;
     
-    text += '\n✅ заказ подьвержден.';
+    text += '\n✅ заказ подтвержден.';
     window.open(`https://wa.me/992939275555?text=${encodeURIComponent(text)}`, '_blank');
     showToast('Заказ сформирован! Открываем WhatsApp...');
 }
