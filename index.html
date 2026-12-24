@@ -2,7 +2,7 @@
 <html lang="ru" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>BAHOR MEBEL | Бахор мебель и техника</title>
 
     <!-- ИКОНКИ САЙТА -->
@@ -10,13 +10,46 @@
     <link rel="icon" type="image/jpeg" href="11.jpg">
     <link rel="shortcut icon" href="11.jpg">
     <link rel="apple-touch-icon" sizes="180x180" href="11.jpg">
+    <link rel="apple-touch-icon" sizes="152x152" href="11.jpg">
+    <link rel="apple-touch-icon" sizes="120x120" href="11.jpg">
     <meta name="theme-color" content="#064e3b">
     <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Бахор">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="application-name" content="Бахор">
+    <meta name="format-detection" content="telephone=no">
 
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    
+
+    <!-- PWA MANIFEST (data URI, генерируется скриптом ниже) -->
+    <script>
+        (function(){
+            var manifest = {
+                name: "Бахор Мебел — мебель и техника",
+                short_name: "Бахор",
+                description: "Мебель и техника премиум-класса. Доставка по Таджикистану.",
+                start_url: window.location.pathname,
+                scope: window.location.pathname.replace(/[^/]*$/, ''),
+                display: "standalone",
+                orientation: "portrait",
+                background_color: "#064e3b",
+                theme_color: "#064e3b",
+                lang: "ru",
+                icons: [
+                    { src: "11.jpg", sizes: "192x192", type: "image/jpeg", purpose: "any" },
+                    { src: "11.jpg", sizes: "512x512", type: "image/jpeg", purpose: "any maskable" }
+                ]
+            };
+            var link = document.createElement('link');
+            link.rel = 'manifest';
+            link.href = 'data:application/manifest+json,' + encodeURIComponent(JSON.stringify(manifest));
+            document.head.appendChild(link);
+        })();
+    </script>
+
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -52,9 +85,46 @@
         .fade-in-img { animation: imgFadeIn 0.4s ease; }
         @keyframes imgFadeIn { from {opacity:0.3;transform:scale(0.98);} to {opacity:1;transform:scale(1);} }
         .modal-open { display: flex !important; }
+
+        /* ===== ПОГОДА: СНЕГ И ДОЖДЬ ===== */
+        #weatherLayer { position: fixed; inset: 0; pointer-events: none; z-index: 30; overflow: hidden; }
+        @keyframes weather-fall {
+            from { transform: translateY(-12vh); }
+            to   { transform: translateY(112vh); }
+        }
+        #weatherLayer .snowflake,
+        #weatherLayer .raindrop {
+            position: absolute;
+            top: 0;
+            animation-name: weather-fall;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+        }
+        #weatherLayer .snowflake {
+            background: #ffffff;
+            border-radius: 50%;
+            box-shadow: 0 0 4px rgba(255,255,255,0.9);
+            opacity: 0.9;
+        }
+        #weatherLayer .raindrop {
+            width: 1px;
+            background: linear-gradient(to bottom, rgba(180,220,255,0) 0%, rgba(150,200,255,0.75) 100%);
+            border-radius: 1px;
+        }
+
+        /* ===== БЕЗОПАСНЫЕ ЗОНЫ (iPhone) ===== */
+        .safe-bottom-nav { padding-bottom: max(0px, env(safe-area-inset-bottom)); }
+        .safe-top { padding-top: env(safe-area-inset-top); }
+
+        /* Плавное скрытие баннера установки */
+        #installBanner { transition: transform 0.35s ease, opacity 0.35s ease; }
+        #installBanner.hidden-banner { transform: translateY(120%); opacity: 0; }
     </style>
 </head>
 <body class="bg-[#f8fafc] text-gray-800 dark:bg-brand-dark dark:text-gray-100 pb-24 md:pb-0 font-sans relative overflow-x-hidden selection:bg-brand-gold selection:text-brand-green">
+
+    <!-- СЛОЙ ПОГОДЫ -->
+    <div id="weatherLayer"></div>
 
     <!-- ЗАГРУЗКА -->
     <div id="splashScreen" class="fixed inset-0 z-[999] bg-[#f8fafc] dark:bg-brand-dark flex flex-col items-center justify-center transition-opacity duration-700">
@@ -128,7 +198,7 @@
     </aside>
 
     <!-- ХЕДЕР -->
-    <header class="sticky top-0 z-50 bg-white/90 dark:bg-brand-dark/90 backdrop-blur-xl border-b border-gray-100 dark:border-gray-800 shadow-sm">
+    <header class="sticky top-0 z-50 bg-white/90 dark:bg-brand-dark/90 backdrop-blur-xl border-b border-gray-100 dark:border-gray-800 shadow-sm safe-top">
         <div class="container mx-auto px-4 py-2 sm:py-3">
             <div class="flex justify-between items-center gap-2">
                 <div class="flex items-center gap-2 flex-shrink-0">
@@ -153,6 +223,15 @@
                 </div>
 
                 <div class="flex items-center gap-1 sm:gap-2 flex-shrink-0">
+                    <!-- КНОПКА ТЕМЫ -->
+                    <button onclick="toggleTheme()" id="themeToggleBtn" class="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-all" title="Переключить тему">
+                        <i id="themeIcon" class="fa-solid fa-moon text-sm sm:text-base"></i>
+                    </button>
+                    <!-- КНОПКА ПОГОДЫ (снег/дождь) -->
+                    <button onclick="cycleWeather()" id="weatherToggleBtn" class="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-all" title="Погода: выкл">
+                        <i id="weatherIcon" class="fa-solid fa-cloud text-sm sm:text-base"></i>
+                    </button>
+                    <!-- КОРЗИНА -->
                     <button onclick="toggleCart(true)" class="w-10 h-10 flex items-center justify-center rounded-full text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 relative transition-all">
                         <i class="fa-solid fa-bag-shopping text-lg"></i>
                         <span id="cartCount" class="absolute top-0 right-0 bg-brand-gold text-gray-900 text-[10px] font-black rounded-full h-4 w-4 flex items-center justify-center border-2 border-white dark:border-brand-dark shadow-sm">0</span>
@@ -205,7 +284,7 @@
                                 <span class="bg-brand-gold text-brand-green text-[10px] font-black px-3 py-1 rounded-full uppercase tracking-wider mb-3 inline-block">Новинки</span>
                                 <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black text-white mb-2 leading-tight">Техника для<br>вашей кухни</h2>
                                 <p class="text-orange-50/90 text-xs sm:text-sm mb-4 font-medium">Холодильники, плиты, микроволновки</p>
-                                <button onclick="openCategory('tehnika')" class="bg-brand-gold hover:bg-white text-brand-green font-bold py-2 px-5 rounded-xl shadow-lg transition-all transform active:scale-95 text-xs sm:text-sm">Купить технику</button>
+                                <button onclick="openCategory('stove')" class="bg-brand-gold hover:bg-white text-brand-green font-bold py-2 px-5 rounded-xl shadow-lg transition-all transform active:scale-95 text-xs sm:text-sm">Купить технику</button>
                             </div>
                         </div>
                     </div>
@@ -263,11 +342,39 @@
                             <span id="detailPrice" class="text-2xl font-black text-brand-green dark:text-brand-gold">0 c.</span>
                             <span class="bg-green-100 text-green-700 text-[10px] font-bold px-2 py-1 rounded">В наличии</span>
                         </div>
-                        <div class="mb-6 flex-1">
+                        <div class="mb-4 flex-1">
                             <h3 class="text-sm font-bold text-gray-900 dark:text-white mb-2">Описание</h3>
                             <p id="detailDesc" class="text-gray-600 dark:text-gray-400 text-xs sm:text-sm leading-relaxed">Описание...</p>
                         </div>
-                        <!-- Кнопки действий -->
+
+                        <!-- КНОПКИ СВЯЗИ -->
+                        <div class="mb-4 grid grid-cols-2 gap-2">
+                            <a id="detailCallBtn" href="tel:+992939275555" class="bg-blue-500 hover:bg-blue-600 text-white text-xs font-bold py-3 rounded-xl flex items-center justify-center gap-1.5 transition-colors shadow-md active:scale-95">
+                                <i class="fa-solid fa-phone text-sm"></i> <span>Позвонить</span>
+                            </a>
+                            <a id="detailWhatsAppBtn" href="#" target="_blank" rel="noopener" class="bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-bold py-3 rounded-xl flex items-center justify-center gap-1.5 transition-colors shadow-md active:scale-95">
+                                <i class="fa-brands fa-whatsapp text-base"></i> <span>WhatsApp</span>
+                            </a>
+                        </div>
+
+                        <!-- АДРЕСА -->
+                        <div class="mb-4 p-3 bg-gray-50 dark:bg-gray-900/50 rounded-xl border border-gray-100 dark:border-gray-700">
+                            <h4 class="text-xs font-black mb-2 flex items-center gap-1.5 text-gray-900 dark:text-white">
+                                <i class="fa-solid fa-location-dot text-brand-gold"></i> Наши адреса
+                            </h4>
+                            <div class="space-y-1.5">
+                                <p class="text-[11px] text-gray-600 dark:text-gray-400 flex items-start gap-1.5">
+                                    <span class="text-brand-green dark:text-brand-gold font-black flex-shrink-0">1.</span>
+                                    <span>Бахор, 2 ошена</span>
+                                </p>
+                                <p class="text-[11px] text-gray-600 dark:text-gray-400 flex items-start gap-1.5">
+                                    <span class="text-brand-green dark:text-brand-gold font-black flex-shrink-0">2.</span>
+                                    <span>Доми нав, подвал (Удача)</span>
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- КНОПКИ ДЕЙСТВИЙ -->
                         <div class="flex gap-2">
                             <button id="detailAddToCartBtn" class="flex-1 bg-brand-green hover:bg-brand-lightgreen text-white font-bold py-3 rounded-xl shadow-md transition-all active:scale-95 flex items-center justify-center gap-2 text-sm">
                                 <i class="fa-solid fa-cart-plus"></i> <span>В корзину</span>
@@ -298,10 +405,7 @@
                         </div>
                     </div>
                     <input id="profileName" type="text" placeholder="Ваше имя" class="bg-transparent border-b border-transparent focus:border-brand-gold text-white text-lg font-black text-center outline-none transition-colors placeholder-green-200/50 w-full max-w-[200px]">
-                    
-                    <!-- РЕДАКТИРУЕМЫЙ НОМЕР ТЕЛЕФОНА -->
                     <input id="profilePhoneInput" type="tel" placeholder="+992 __ ___ __ __" class="bg-transparent border-b border-transparent focus:border-brand-gold text-green-100 text-xs text-center outline-none transition-colors placeholder-green-200/50 w-full max-w-[200px] mt-1">
-                    
                     <button onclick="saveProfile()" class="mt-4 px-6 py-2 bg-brand-gold text-brand-green text-xs font-black rounded-xl shadow-md hover:bg-white transition-colors"><i class="fa-solid fa-check mr-1"></i> Сохранить</button>
                 </div>
                 <div class="p-4 space-y-2">
@@ -378,15 +482,15 @@
             <div class="space-y-3">
                 <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-premium border border-gray-100 dark:border-gray-700 p-4 flex items-start gap-3">
                     <div class="w-10 h-10 rounded-xl bg-brand-green text-brand-gold flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-store"></i></div>
-                    <div><h4 class="font-black text-sm">Главный магазин — Бахор</h4><p class="text-xs text-gray-500 mt-1">Бахор 2 ошена</p><p class="text-xs text-gray-500">Пн–Вс: 08:00 – 18:00</p></div>
+                    <div><h4 class="font-black text-sm">Главный магазин — Бахор</h4><p class="text-xs text-gray-500 mt-1">Бахор, 2 ошена</p><p class="text-xs text-gray-500">Пн–Вс: 08:00 – 18:00</p></div>
                 </div>
                 <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-premium border border-gray-100 dark:border-gray-700 p-4 flex items-start gap-3">
                     <div class="w-10 h-10 rounded-xl bg-brand-green text-brand-gold flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-store"></i></div>
-                    <div><h4 class="font-black text-sm">Филиал — доми нав, подвал</h4><p class="text-xs text-gray-500 mt-1">ул. К. Хучанди, 12</p></div>
+                    <div><h4 class="font-black text-sm">Филиал — Доми нав, подвал (Удача)</h4><p class="text-xs text-gray-500 mt-1">ул. К. Хучанди, 12</p></div>
                 </div>
                 <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-premium border border-gray-100 dark:border-gray-700 p-4 flex items-start gap-3">
                     <div class="w-10 h-10 rounded-xl bg-brand-green text-brand-gold flex items-center justify-center flex-shrink-0"><i class="fa-solid fa-warehouse"></i></div>
-                    <div><h4 class="font-black text-sm">на проекте, процесс</h4><p class="text-xs text-gray-500 mt-1"></p></div>
+                    <div><h4 class="font-black text-sm">На проекте, процесс</h4><p class="text-xs text-gray-500 mt-1"></p></div>
                 </div>
             </div>
         </section>
@@ -423,9 +527,8 @@
             <button onclick="toggleCart(false)" class="text-gray-400 hover:text-red-500 bg-gray-100 dark:bg-gray-800 rounded-full w-8 h-8 flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
         </div>
         <div id="cartItems" class="flex-1 overflow-y-auto p-4 space-y-3 bg-gray-50/50 dark:bg-gray-900/50"></div>
-        
+
         <div class="p-4 border-t border-gray-100 dark:border-gray-800 space-y-3">
-            <!-- ИНФО О КЛИЕНТЕ (автоматически из профиля) -->
             <div class="bg-gray-100 dark:bg-gray-800/80 p-3 rounded-xl text-xs space-y-1.5 text-gray-700 dark:text-gray-300">
                 <div class="flex justify-between items-center">
                     <span>👤 Клиент:</span>
@@ -457,7 +560,6 @@
         <div class="bg-white dark:bg-gray-800 rounded-2xl p-6 relative z-10 w-full max-w-sm shadow-2xl transform transition-all">
             <h3 class="text-lg font-black mb-4 text-gray-900 dark:text-white text-center">Поделиться товаром</h3>
             <div class="flex justify-center gap-4 mb-6">
-                <!-- Изменили теги a на button и добавили вызов функции -->
                 <button onclick="shareProduct('wa')" class="w-14 h-14 bg-[#25D366] text-white rounded-full flex items-center justify-center text-2xl hover:scale-110 transition-transform shadow-md"><i class="fa-brands fa-whatsapp"></i></button>
                 <button onclick="shareProduct('tg')" class="w-14 h-14 bg-[#0088cc] text-white rounded-full flex items-center justify-center text-2xl hover:scale-110 transition-transform shadow-md"><i class="fa-brands fa-telegram"></i></button>
                 <button onclick="copyShareLink()" class="w-14 h-14 bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 rounded-full flex items-center justify-center text-2xl hover:scale-110 transition-transform shadow-md" title="Копировать ссылку"><i class="fa-solid fa-link"></i></button>
@@ -466,8 +568,24 @@
         </div>
     </div>
 
+    <!-- БАННЕР УСТАНОВКИ ПРИЛОЖЕНИЯ -->
+    <div id="installBanner" class="fixed bottom-24 md:bottom-6 left-3 right-3 md:left-auto md:right-6 md:max-w-sm z-[55] hidden-banner" style="transform: translateY(120%); opacity: 0;">
+        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-2xl p-4 border border-gray-200 dark:border-gray-700 flex items-center gap-3">
+            <div class="w-12 h-12 rounded-xl bg-brand-green flex items-center justify-center flex-shrink-0 overflow-hidden">
+                <img src="11.jpg" class="w-full h-full object-contain" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                <span class="hidden w-full h-full items-center justify-center text-brand-gold font-black text-xl">Б</span>
+            </div>
+            <div class="flex-1 min-w-0">
+                <h4 class="font-black text-sm text-gray-900 dark:text-white leading-tight">Установить приложение</h4>
+                <p id="installBannerText" class="text-[10px] text-gray-500 dark:text-gray-400 leading-snug mt-0.5">Быстрый доступ с главного экрана</p>
+            </div>
+            <button onclick="dismissInstall()" class="text-gray-400 hover:text-gray-600 p-1.5 flex-shrink-0" title="Скрыть"><i class="fa-solid fa-xmark"></i></button>
+            <button id="installBannerBtn" onclick="triggerInstall()" class="bg-brand-green hover:bg-brand-lightgreen text-white text-xs font-bold px-3 py-2 rounded-lg flex-shrink-0 transition-colors">Установить</button>
+        </div>
+    </div>
+
     <!-- МОБИЛЬНАЯ НАВИГАЦИЯ -->
-    <nav class="fixed bottom-4 left-4 right-4 bg-white/95 dark:bg-gray-900/95 backdrop-blur-xl border border-gray-200 dark:border-gray-800 flex justify-around items-center h-[64px] z-50 md:hidden shadow-[0_5px_20px_rgba(0,0,0,0.1)] rounded-2xl">
+    <nav class="fixed bottom-3 left-3 right-3 bg-white/95 dark:bg-gray-900/95 backdrop-blur-xl border border-gray-200 dark:border-gray-800 flex justify-around items-center h-[64px] z-50 md:hidden shadow-[0_5px_20px_rgba(0,0,0,0.1)] rounded-2xl safe-bottom-nav">
         <button onclick="navigateTo('home')" id="nav-btn-home" class="flex flex-col items-center text-brand-green dark:text-brand-gold w-14 transition-colors">
             <i class="fa-solid fa-house text-xl mb-0.5"></i><span class="text-[9px] font-bold">Главная</span>
         </button>
@@ -487,23 +605,25 @@
 <script>
 // ========== i18n ==========
 const translations = {
-    ru: { mebel:"Мебель", tv:"Телевизоры", fridge:"Холодильники", stove:"Плиты", tehnika:"Бытовая техника", empty_cart:"Корзина пуста", add_to_cart:"Добавлено в корзину" },
-    tj: { mebel:"Мебел", tv:"Телевизорҳо", fridge:"Яхдонҳо", stove:"Плитаҳо", tehnika:"Техникаи маишӣ", empty_cart:"Сабад холӣ аст", add_to_cart:"Ба сабад илова шуд" },
-    en: { mebel:"Furniture", tv:"TVs", fridge:"Refrigerators", stove:"Stoves", tehnika:"Appliances", empty_cart:"Cart is empty", add_to_cart:"Added to cart" }
+    ru: { mebel:"Мебель", tv:"Телевизоры", fridge:"Холодильники", stove:"Плиты и кухня", tehnika:"Бытовая техника", deti:"Детские товары", empty_cart:"Корзина пуста", add_to_cart:"Добавлено в корзину" },
+    tj: { mebel:"Мебел", tv:"Телевизорҳо", fridge:"Яхдонҳо", stove:"Плитаҳо ва ошхона", tehnika:"Техникаи маишӣ", deti:"Молҳои кӯдакона", empty_cart:"Сабад холӣ аст", add_to_cart:"Ба сабад илова шуд" },
+    en: { mebel:"Furniture", tv:"TVs", fridge:"Refrigerators", stove:"Stoves & Kitchen", tehnika:"Appliances", deti:"Kids Goods", empty_cart:"Cart is empty", add_to_cart:"Added to cart" }
 };
 let currentLang = localStorage.getItem('site_lang') || 'ru';
 
 // ========== DATA ==========
 const categoriesData = [
     { id:'mebel', key:'mebel', icon:'fa-couch', img:'meb.png' },
+    { id:'tehnika', key:'tehnika', icon:'fa-plug', img:'mosh.png' },
     { id:'tv', key:'tv', icon:'fa-tv', img:'tel.png' },
     { id:'fridge', key:'fridge', icon:'fa-box-archive', img:'xol.png' },
     { id:'stove', key:'stove', icon:'fa-fire-burner', img:'plit.png' },
-    { id:'tehnika', key:'tehnika', icon:'fa-plug', img:'mosh.png' }
+    { id:'deti', key:'deti', icon:'fa-bicycle', img:'https://images.unsplash.com/photo-1532298229144-0ec0c57515c7?auto=format&fit=crop&q=80&w=600' }
 ];
 const fallbackImages = {
     mebel: ['https://images.unsplash.com/photo-1505693314120-0d443867891c?auto=format&fit=crop&q=80&w=600','https://images.unsplash.com/photo-1522771739844-6a9f6d5f14af?auto=format&fit=crop&q=80&w=600','https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&q=80&w=600'],
-    tehnika: ['https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&q=80&w=600','https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?auto=format&fit=crop&q=80&w=600','https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&q=80&w=600']
+    tehnika: ['https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?auto=format&fit=crop&q=80&w=600','https://images.unsplash.com/photo-1584568694244-14fbdf83bd30?auto=format&fit=crop&q=80&w=600','https://images.unsplash.com/photo-1556911220-e15b29be8c8f?auto=format&fit=crop&q=80&w=600'],
+    deti: ['https://images.unsplash.com/photo-1532298229144-0ec0c57515c7?auto=format&fit=crop&q=80&w=600']
 };
 function getProductImages(p) { return (p.images && p.images.length > 0) ? p.images : (fallbackImages[p.category] || fallbackImages.mebel); }
 
@@ -543,151 +663,198 @@ const products = [
     { id:33, name:'Спальня (Код 3401)', price:7500, category:'mebel', description:'Надежная.', images:['3401.jpg','3402.jpg','3403.jpg'] },
     { id:34, name:'Спальня (Код 3636)', price:6900, category:'mebel', description:'Скандинавский.', images:['n1.jpg','n2.jpg','n3.jpg','n4.jpg'] },
     { id:35, name:'Спальня (Код 2626)', price:11000, category:'mebel', description:'Эргономика.', images:['qqq1.jpg','qqq2.jpg','qqq3.jpg','qqq4.jpg'] },
-    { id:36, name:'Спальня (Код 1919)', price:13000, category:'mebel', description:'С декором.', images:['v1.jpg','v2.jpg','v3.jpg',] },
+    { id:36, name:'Спальня (Код 1919)', price:13000, category:'mebel', description:'С декором.', images:['v1.jpg','v2.jpg','v3.jpg'] },
     { id:37, name:'Спальня (Код 5555)', price:9000, category:'mebel', description:'Надежная.', images:['ttt1.jpg','ttt2.jpg','ttt3.jpg','ttt4.jpg'] },
     { id:38, name:'Спальня Мария 1', price:10500, category:'mebel', description:'Классическая.', images:['m1.jpg','m2.jpg','m3.jpg','m4.jpg'] },
     { id:39, name:'Спални Аркон 1818', price:9500, category:'mebel', description:'Классическая.', images:['1818.jpg','1819.jpg','1820.jpg','1821.jpg'] },
-    { id:40, name:' Спални (Код 5757)', price:10000, category:'mebel', description:'Качественный.', images:['5757.jpg','5758.jpg','5759.jpg','5760.jpg'] },
-    { id:41, name:' Спальня Аркон(Код 3333)', price:11000, category:'mebel', description:'Качественный.', images:['new11.jpg','new12.jpg','new13.jpg'] },
-    { id:42, name:' Спални (Код 7777)', price:9500, category:'mebel', description:'Качественный.', images:['7779.jpg','7778.jpg','7777.jpg'] },
-    { id:42, name:' Спални крем (Код 1111)', price:10500, category:'mebel', description:'Качественный.', images:['1111.jpg','1112.jpg','1114.jpg'] },
-    { id:43, name:' Спални new (Код 8888)', price:11000, category:'mebel', description:'Качественный.', images:['8888.jpg','8889.jpg','8890.jpg','8891.jpg'] },
-    { id:44, name:' Спални сери (Код 1111)', price:10500, category:'mebel', description:'Качественный.', images:['1115.jpg','1116.jpg','1117.jpg'] },
-    { id:45, name:' Спални Валенсия', price:9000, category:'mebel', description:'Качественный.', images:['new1.jpg','new2.jpg','new3.jpg'] },
-    { id:46, name:' Спальня (Код 8282)', price:9700, category:'mebel', description:'Качественный.', images:['nnew1.jpg','nnew2.jpg','nnew3.jpg','nnew4.jpg'] },
-    { id:47, name:'Дивани кунҷии «Люкс»', price:6500, category:'mebel', description:'Классическая.', images:['divan2.jpg'] },
-    { id:48, name:'Дивани кунҷии «Премиум Люкс»', price:4500, category:'mebel', description:'Классическая.', images:['divan3.jpg'] },
-    { id:49, name:'Диван (бело-чёрный)', price:3200, category:'mebel', description:'Классическая.', images:['divan1.jpg'] },
-    { id:50, name:'Велосипеди сечархаи кӯдакона ADL', price:250, category:'tehnika', description:'Классическая.', images:['250.jpg','251.jpg','253.jpg'] },
-
-    { id:51, name:'Велосипеди сечархаи кӯдакона ADL', price:250, category:'tehnika', description:'Классическая.', images:['250.jpg','251.jpg','253.jpg'] },
-
-   { id:70, name:'Термекс Crystal 50L', price:1050, category:'tehnika', description:'Классическая.', images:['70.jpg'] },
-{ id:71, name:'Термекс Bars 80L', price:1150, category:'tehnika', description:'Классическая.', images:['71.jpg'] },
-{ id:72, name:'Термекс плоски Rrystal 50L', price:1250, category:'tehnika', description:'Классическая.', images:['72.jpg'] },
-{ id:73, name:'Термекс Imperia 80L', price:1450, category:'tehnika', description:'Классическая.', images:['73.jpg'] },
-{ id:74, name:'Термекс плоски Rrystal 80L', price:1550, category:'tehnika', description:'Классическая.', images:['74.jpg'] },
-{ id:75, name:'Термекс плоски Rrystal 50L', price:1300, category:'tehnika', description:'Классическая.', images:['75.jpg'] },
-{ id:76, name:'Термекс 10л', price:650, category:'tehnika', description:'Классическая.', images:['76.jpg'] },
-{ id:77, name:'Термекс 15л', price:750, category:'tehnika', description:'Классическая.', images:['77.jpg'] },
-{ id:78, name:'Стиральная машина 10кг', price:2800, category:'tehnika', description:'Классическая.', images:['78.jpg'] },
-{ id:79, name:'Стиральная машина 8.5кг', price:2450, category:'tehnika', description:'Классическая.', images:['79.jpg'] },
-{ id:80, name:'Стиральная машина 8.5кг Inverter', price:2450, category:'tehnika', description:'Классическая.', images:['80.jpg'] },
-{ id:81, name:'Стиральная машина 7.5кг', price:2250, category:'tehnika', description:'Классическая.', images:['81.jpg'] },
-{ id:82, name:'Пылесос бочковой BARS', price:650, category:'tehnika', description:'Классическая.', images:['82.jpg'] },
-{ id:83, name:'Масляный обогреватель BARS', price:620, category:'stove', description:'Классическая.', images:['83.jpg'] },
-{ id:84, name:'Стиральная машина 9кг', price:2700, category:'tehnika', description:'Классическая.', images:['84.jpg'] },
-{ id:85, name:'Стиральная машина 10.5кг', price:2750, category:'tehnika', description:'Классическая.', images:['85.jpg'] },
-{ id:86, name:'Кондиционер / Сплит-система Crystal 18 (Inverter)', price:3500, category:'tehnika', description:'Классическая.', images:['86.jpg'] },
-{ id:87, name:'Кондиционер / Сплит-система BARS 12 (Inverter)', price:2600, category:'tehnika', description:'Классическая.', images:['87.jpg'] },
-{ id:88, name:'Кондиционер / Сплит-система Crystal 12 (Inverter)', price:2600, category:'tehnika', description:'Классическая.', images:['88.jpg'] },
-{ id:89, name:'Кондиционер / Сплит-система Crystal 12 (Inverter, Heat Pump)', price:2600, category:'tehnika', description:'Классическая.', images:['89.jpg'] },
-{ id:90, name:'Духовка электрическая + варочная панель Crystal', price:3500, category:'stove', description:'Классическая.', images:['90.jpg'] },
-{ id:91, name:'Холодильник чёрный Crystal (185×60)', price:4200, category:'fridge', description:'Классическая.', images:['91.jpg'] },
-{ id:92, name:'Холодильник чёрный Crystal (145×55)', price:2200, category:'fridge', description:'Классическая.', images:['92.jpg'] },
-{ id:93, name:'Холодильник серебристый Crystal (195×60, No Frost, Inverter)', price:4500, category:'fridge', description:'Классическая.', images:['93.jpg'] },
-{ id:94, name:'Холодильник серебристый Crystal (185×71)', price:4700, category:'fridge', description:'Классическая.', images:['94.jpg'] },
-{ id:95, name:'Телевизор Model 60" (126 см) 4K UHD webOS Smart TV', price:2450, category:'tv', description:'Классическая.', images:['95.jpg'] },
-{ id:96, name:'Телевизор Model 65" (140 см) 4K UHD webOS Smart TV', price:2800, category:'tv', description:'Классическая.', images:['96.jpg'] },
-{ id:97, name:'Телевизор Model 75" (152 см) 4K UHD webOS Smart TV', price:3500, category:'tv', description:'Классическая.', images:['97.jpg'] },
-{ id:98, name:'Подставки для кондиционера', price:40, category:'tehnika', description:'Классическая.', images:['98.jpg'] },
-{ id:99, name:'Термос Rrystal 80L', price:1150, category:'tehnika', description:'Классическая.', images:['99.jpg'] },
-
-{ id:100, name:'Плита Silver Craesit', price:180, category:'tehnika', description:'Классическая.', images:['114.jpg','106.jpg'] },
-{ id:101, name:'Плита Sonifer', price:250, category:'tehnika', description:'Классическая.', images:['113.jpg','112.jpg'] },
-{ id:102, name:'Микроволновка Crystal', price:700, category:'tehnika', description:'Классическая.', images:['110.jpg'] },
-{ id:103, name:'Микроволновка Империя', price:700, category:'tehnika', description:'Классическая.', images:['109.jpg'] },
-{ id:104, name:'Печка Eurotech', price:650, category:'tehnika', description:'Классическая.', images:['107.jpg','108.jpg'] },
-{ id:105, name:'Печка ODIL', price:440, category:'tehnika', description:'Классическая.', images:['115.jpg'] },
-{ id:106, name:'Утюг Super Crest (чёрный)', price:300, category:'tehnika', description:'Классическая.', images:['100.jpg'] },
-{ id:107, name:'Утюг Super Crest (белый/бирюзовый)', price:240, category:'tehnika', description:'Классическая.', images:['101.jpg','102.jpg'] },
-{ id:108, name:'Пылесос (серебристо-красный)', price:1050, category:'tehnika', description:'Классическая.', images:['103.jpg'] },
-{ id:109, name:'Пылесос Sonifer 2800W', price:1050, category:'tehnika', description:'Классическая.', images:['104.jpg'] },
-{ id:110, name:'Пылесосы EURO-MAX + SIZLER', price:850, category:'tehnika', description:'Классическая.', images:['105.jpg'] },
-
-{ id:111, name:'Стиральная машина ELEMENT 10 кг (розовые листья)', price:0, category:'tehnika', description:'Полуавтомат.', images:['140.jpg'] },
-{ id:112, name:'Стиральная машина PLATINUM 7,5 кг', price:1050, category:'tehnika', description:'Полуавтомат.', images:['141.jpg'] },
-{ id:113, name:'Стиральная машина SONOR 7 кг (река)', price:1050, category:'tehnika', description:'Полуавтомат.', images:['142.jpg'] },
-{ id:114, name:'Стиральная машина ELEMENT 7 кг (тёмные листья)', price:1000, category:'tehnika', description:'Полуавтомат.', images:['143.jpg'] },
-{ id:115, name:'Стиральная машина ELEMENT 10 кг (зелёные листья)', price:1350, category:'tehnika', description:'Полуавтомат.', images:['144.jpg'] },
-{ id:116, name:'Стиральная машина ELEMENT 7 кг (синие пузыри)', price:1000, category:'tehnika', description:'Полуавтомат.', images:['145.jpg'] },
-{ id:117, name:'Стиральная машина SONOR 8 кг (цветы)', price:1250, category:'tehnika', description:'Полуавтомат.', images:['146.jpg'] },
-
-{ id:118, name:'Полка пластиковая коричневая 4 яруса', price:140, category:'tehnika', description:'Стеллаж.', images:['130.jpg'] },
-{ id:119, name:'Полка обувная дерево + металл (золото)', price:155, category:'tehnika', description:'Стеллаж.', images:['131.jpg'] },
-{ id:120, name:'Полка металлическая белая 5 ярусов', price:175, category:'tehnika', description:'Стеллаж.', images:['132.jpg'] },
-{ id:121, name:'Масляный радиатор CRESS (серый)', price:650, category:'tehnika', description:'Обогреватель.', images:['133.jpg'] },
-{ id:122, name:'Масляные обогреватели EURO-MAX + NIKURA', price:600, category:'tehnika', description:'Обогреватели.', images:['134.jpg'] },
-{ id:123, name:'Масляный обогреватель NIKURA', price:0, category:'tehnika', description:'Обогреватель.', images:['135.jpg'] },
-{ id:124, name:'Масляный радиатор IMPERIA (чёрный)', price:650, category:'tehnika', description:'Обогреватель.', images:['136.jpg'] },
-
-{ id:125, name:'Стиральная машина Sonor белая BLDC Inverter Motor 7 кг', price:2000, category:'tehnika', description:'Автомат.', images:['147.jpg'] },
-{ id:126, name:'Стиральная машина Sonor серебристая STEAM 7 кг', price:2100, category:'tehnika', description:'Автомат.', images:['148.jpg'] },
-
-{ id:127, name:'Шкаф кремовый с золотыми ножками', price:580, category:'mebel', description:'Комод/шкаф.', images:['149.jpg'] },
-{ id:128, name:'Велосипед детский бежевый PRESTIGE', price:220, category:'deti', description:'Трицикл.', images:['150.jpg'] },
-{ id:129, name:'Велосипед детский белый/розовый PRESTIGE', price:220, category:'deti', description:'Трицикл.', images:['151.jpg'] },
-{ id:130, name:'Велосипед детский чёрный с корзиной', price:390, category:'deti', description:'Велосипед с доп. колёсами.', images:['152.jpg'] },
-{ id:131, name:'Самокат детский бежевый', price:0, category:'deti', description:'Самокат.', images:['153.jpg'] },
-{ id:132, name:'Самокат детский синий', price:155, category:'deti', description:'Самокат.', images:['154.jpg'] },
-
-{ id:133, name:'Самокат детский синий/оранжевый', price:0, category:'deti', description:'Самокат.', images:['155.jpg'] },
-{ id:134, name:'Коляска/трицикл детская бежевая', price:0, category:'deti', description:'Коляска.', images:['156.jpg'] },
-{ id:135, name:'Сундук белый с золотым медальоном', price:0, category:'mebel', description:'Сундук.', images:['157.jpg'] },
-{ id:136, name:'Сундук белый с зеркальной панелью', price:0, category:'mebel', description:'Сундук.', images:['158.jpg'] },
-{ id:137, name:'Сундук чёрный с ромбами и золотом', price:0, category:'mebel', description:'Сундук.', images:['159.jpg'] },
-{ id:138, name:'Сундук белый с золотыми ручками', price:0, category:'mebel', description:'Сундук.', images:['160.jpg'] },
-{ id:139, name:'Сундук чёрный с кругом и золотом', price:0, category:'mebel', description:'Сундук.', images:['161.jpg'] },
-{ id:140, name:'Сундук золотая с зеркалом', price:0, category:'mebel', description:'Тумба.', images:['162.jpg'] },
-
-{ id:141, name:'Варочная панель индукционная Crystal чёрная 4 конфорки', price:1500, category:'tehnika', description:'Индукционная плита.', images:['190.jpg'] },
-{ id:142, name:'Электромобиль детский фиолетовый', price:400, category:'deti', description:'Электромобиль.', images:['186.jpg'] },
-{ id:143, name:'Столик/поднос Spider-Man', price:80, category:'deti', description:'Поднос.', images:['187.jpg'] },
-{ id:144, name:'Велосипед детский серо-бирюзовый', price:350, category:'deti', description:'Велосипед.', images:['185.jpg'] },
-{ id:145, name:'Стул коричневый с отверстием', price:500, category:'mebel', description:'Стул.', images:['179.jpg'] },
-{ id:146, name:'Стул бежевый с высокой спинкой', price:260, category:'mebel', description:'Стул.', images:['178.jpg'] },
-{ id:147, name:'Велосипед детский синий', price:350, category:'deti', description:'Велосипед.', images:['184.jpg'] },
-{ id:148, name:'Стул синий в точку', price:260, category:'mebel', description:'Стул.', images:['180.jpg'] },
-{ id:149, name:'Шезлонг детский голубой', price:80, category:'deti', description:'Шезлонг.', images:['183.jpg'] },
-{ id:150, name:'Сундук белый с серебряным орнаментом', price:550, category:'mebel', description:'Сундук.', images:['188.jpg'] },
-{ id:151, name:'Сундук золотой с сердцами', price:550, category:'mebel', description:'Сундук.', images:['189.jpg'] },
-{ id:152, name:'Коляска/трицикл детская бежевая', price:170, category:'deti', description:'Коляска.', images:['182.jpg'] },
-{ id:153, name:'Трицикл детский синий/жёлтый', price:170, category:'deti', description:'Трицикл.', images:['181.jpg'] },
-{ id:154, name:'Стул с мраморным узором', price:260, category:'mebel', description:'Стул.', images:['177.jpg'] },
-{ id:155, name:'Стул белый с узором', price:260, category:'mebel', description:'Стул.', images:['176.jpg'] },
-{ id:156, name:'Стул бежевый с чёрной рамкой', price:260, category:'mebel', description:'Стул.', images:['175.jpg'] },
-{ id:157, name:'Шкаф светлое дерево', price:1000, category:'mebel', description:'Шкаф.', images:['172.jpg'] },
-{ id:158, name:'Шкаф белый с чёрно-золотыми ручками', price:850, category:'mebel', description:'Шкаф.', images:['171.jpg'] },
-{ id:159, name:'Шкаф тёмно-серый с чёрно-золотыми ручками', price:750, category:'mebel', description:'Шкаф.', images:['170.jpg'] },
-{ id:160, name:'Кронштейн для ТВ SH 20T', price:15, category:'tehnika', description:'Кронштейн.', images:['174.jpg'] },
-{ id:161, name:'Кронштейн для ТВ SH 44T', price:25, category:'tehnika', description:'Кронштейн.', images:['173.jpg'] },
-{ id:162, name:'Вафельница DSP', price:160, category:'tehnika', description:'Вафельница.', images:['169.jpg'] },
-{ id:163, name:'Электроплита Мечта серая', price:110, category:'tehnika', description:'Электроплита.', images:['168.jpg'] },
-{ id:164, name:'Газовая плита 1 конфорка', price:160, category:'tehnika', description:'Газовая плита.', images:['167.jpg'] },
-{ id:165, name:'Электроплита Zaame серая', price:110, category:'tehnika', description:'Электроплита.', images:['166.jpg'] },
-
-{ id:166, name:'Вешалка напольная тёмное дерево', price:550, category:'mebel', description:'Вешалка.', images:['191.jpg'] },
-{ id:167, name:'Шкаф светлое дерево', price:1800, category:'mebel', description:'Шкаф.', images:['192.jpg'] },
-{ id:168, name:'Шкаф бежевый с ящиками', price:2100, category:'mebel', description:'Шкаф.', images:['193.jpg'] },
-{ id:169, name:'Гахвора', price:500, category:'mebel', description:'Сундук.', images:['194.jpg'] },
-{ id:170, name:'Плита Avangard', price:2500, category:'tehnika', description:'Электроплита.', images:['195.jpg'] },
-{ id:171, name:'Термос мраморный белый', price:90, category:'tehnika', description:'Термос.', images:['196.jpg'] },
-{ id:172, name:'Термос золотой', price:100, category:'tehnika', description:'Термос.', images:['197.jpg'] },
-{ id:173, name:'Чайник Sonifer чёрный', price:220, category:'tehnika', description:'Чайник.', images:['198.jpg'] },
-{ id:174, name:'Духовой шкаф чёрный', price:3000, category:'tehnika', description:'Духовой шкаф.', images:['199.jpg'] },
-{ id:175, name:'Духовой шкаф Crystal чёрный', price:2500, category:'tehnika', description:'Духовой шкаф.', images:['200.jpg'] },
-{ id:176, name:'Чайник RAF белый', price:85, category:'tehnika', description:'Чайник.', images:['201.jpg'] },
-{ id:177, name:'Чайник RAF голубой', price:85, category:'tehnika', description:'Чайник.', images:['202.jpg'] },
-{ id:178, name:'Чайник стеклянный', price:95, category:'tehnika', description:'Чайник.', images:['203.jpg'] },
-{ id:179, name:'Чайник чёрный с геометрическим узором', price:220, category:'tehnika', description:'Чайник.', images:['204.jpg'] },
-{ id:180, name:'Глянцевый пятистворчатый распашной шкаф с антресолями под потолок', price:3600, category:'mebel', description:'размер 270х225/50.', images:['3600.jpg'] },
-{ id:181, name:'Попшимонак прихошка ', price:990, category:'mebel', description:'Размер 70×120.', images:['55555.jpg','555556.jpg'] },
-{ id:182, name:'Стол барои кухни ', price:1550, category:'mebel', description:'very god.', images:['very.jpg'] },
-{ id:1832, name:'Матовый бежевый шестистворчатый распашной шкаф с антресолями под потолок', price:550, category:'mebel', description:'дилхох размер', images:['2424.jpg','2425.jpg'] },
-
-
+    { id:40, name:'Спални (Код 5757)', price:10000, category:'mebel', description:'Качественный.', images:['5757.jpg','5758.jpg','5759.jpg','5760.jpg'] },
+    { id:41, name:'Спальня Аркон (Код 3333)', price:11000, category:'mebel', description:'Качественный.', images:['new11.jpg','new12.jpg','new13.jpg'] },
+    { id:42, name:'Спални (Код 7777)', price:9500, category:'mebel', description:'Качественный.', images:['7779.jpg','7778.jpg','7777.jpg'] },
+    { id:43, name:'Спални крем (Код 1111)', price:10500, category:'mebel', description:'Качественный.', images:['1111.jpg','1112.jpg','1114.jpg'] },
+    { id:44, name:'Спални new (Код 8888)', price:11000, category:'mebel', description:'Качественный.', images:['8888.jpg','8889.jpg','8890.jpg','8891.jpg'] },
+    { id:45, name:'Спални сери (Код 1111)', price:10500, category:'mebel', description:'Качественный.', images:['1115.jpg','1116.jpg','1117.jpg'] },
+    { id:46, name:'Спални Валенсия', price:9000, category:'mebel', description:'Качественный.', images:['new1.jpg','new2.jpg','new3.jpg'] },
+    { id:47, name:'Спальня (Код 8282)', price:9700, category:'mebel', description:'Качественный.', images:['nnew1.jpg','nnew2.jpg','nnew3.jpg','nnew4.jpg'] },
+    { id:48, name:'Дивани кунҷии «Люкс»', price:6500, category:'mebel', description:'Классическая.', images:['divan2.jpg'] },
+    { id:49, name:'Дивани кунҷии «Премиум Люкс»', price:4500, category:'mebel', description:'Классическая.', images:['divan3.jpg'] },
+    { id:50, name:'Диван (бело-чёрный)', price:3200, category:'mebel', description:'Классическая.', images:['divan1.jpg'] },
+    { id:51, name:'Велосипеди сечархаи кӯдакона ADL', price:250, category:'deti', description:'Классическая.', images:['250.jpg','251.jpg','253.jpg'] },
+    { id:52, name:'Велосипеди сечархаи кӯдакона ADL', price:250, category:'deti', description:'Классическая.', images:['250.jpg','251.jpg','253.jpg'] },
+    { id:70, name:'Термекс Crystal 50L', price:1050, category:'tehnika', description:'Классическая.', images:['70.jpg'] },
+    { id:71, name:'Термекс Bars 80L', price:1150, category:'tehnika', description:'Классическая.', images:['71.jpg'] },
+    { id:72, name:'Термекс плоски Rrystal 50L', price:1250, category:'tehnika', description:'Классическая.', images:['72.jpg'] },
+    { id:73, name:'Термекс Imperia 80L', price:1450, category:'tehnika', description:'Классическая.', images:['73.jpg'] },
+    { id:74, name:'Термекс плоски Rrystal 80L', price:1550, category:'tehnika', description:'Классическая.', images:['74.jpg'] },
+    { id:75, name:'Термекс плоски Rrystal 50L', price:1300, category:'tehnika', description:'Классическая.', images:['75.jpg'] },
+    { id:76, name:'Термекс 10л', price:650, category:'tehnika', description:'Классическая.', images:['76.jpg'] },
+    { id:77, name:'Термекс 15л', price:750, category:'tehnika', description:'Классическая.', images:['77.jpg'] },
+    { id:78, name:'Стиральная машина 10кг', price:2800, category:'tehnika', description:'Классическая.', images:['78.jpg'] },
+    { id:79, name:'Стиральная машина 8.5кг', price:2450, category:'tehnika', description:'Классическая.', images:['79.jpg'] },
+    { id:80, name:'Стиральная машина 8.5кг Inverter', price:2450, category:'tehnika', description:'Классическая.', images:['80.jpg'] },
+    { id:81, name:'Стиральная машина 7.5кг', price:2250, category:'tehnika', description:'Классическая.', images:['81.jpg'] },
+    { id:82, name:'Пылесос бочковой BARS', price:650, category:'tehnika', description:'Классическая.', images:['82.jpg'] },
+    { id:83, name:'Масляный обогреватель BARS', price:620, category:'tehnika', description:'Классическая.', images:['83.jpg'] },
+    { id:84, name:'Стиральная машина 9кг', price:2700, category:'tehnika', description:'Классическая.', images:['84.jpg'] },
+    { id:85, name:'Стиральная машина 10.5кг', price:2750, category:'tehnika', description:'Классическая.', images:['85.jpg'] },
+    { id:86, name:'Кондиционер / Сплит-система Crystal 18 (Inverter)', price:3500, category:'tehnika', description:'Классическая.', images:['86.jpg'] },
+    { id:87, name:'Кондиционер / Сплит-система BARS 12 (Inverter)', price:2600, category:'tehnika', description:'Классическая.', images:['87.jpg'] },
+    { id:88, name:'Кондиционер / Сплит-система Crystal 12 (Inverter)', price:2600, category:'tehnika', description:'Классическая.', images:['88.jpg'] },
+    { id:89, name:'Кондиционер / Сплит-система Crystal 12 (Inverter, Heat Pump)', price:2600, category:'tehnika', description:'Классическая.', images:['89.jpg'] },
+    { id:90, name:'Духовка электрическая + варочная панель Crystal', price:3500, category:'stove', description:'Классическая.', images:['90.jpg'] },
+    { id:91, name:'Холодильник чёрный Crystal (185×60)', price:4200, category:'fridge', description:'Классическая.', images:['91.jpg'] },
+    { id:92, name:'Холодильник чёрный Crystal (145×55)', price:2200, category:'fridge', description:'Классическая.', images:['92.jpg'] },
+    { id:93, name:'Холодильник серебристый Crystal (195×60, No Frost, Inverter)', price:4500, category:'fridge', description:'Классическая.', images:['93.jpg'] },
+    { id:94, name:'Холодильник серебристый Crystal (185×71)', price:4700, category:'fridge', description:'Классическая.', images:['94.jpg'] },
+    { id:95, name:'Телевизор Model 60" (126 см) 4K UHD webOS Smart TV', price:2450, category:'tv', description:'Классическая.', images:['95.jpg'] },
+    { id:96, name:'Телевизор Model 65" (140 см) 4K UHD webOS Smart TV', price:2800, category:'tv', description:'Классическая.', images:['96.jpg'] },
+    { id:97, name:'Телевизор Model 75" (152 см) 4K UHD webOS Smart TV', price:3500, category:'tv', description:'Классическая.', images:['97.jpg'] },
+    { id:98, name:'Подставки для кондиционера', price:40, category:'tehnika', description:'Классическая.', images:['98.jpg'] },
+    { id:99, name:'Термос Rrystal 80L', price:1150, category:'tehnika', description:'Классическая.', images:['99.jpg'] },
+    { id:100, name:'Плита Silver Craesit', price:180, category:'stove', description:'Классическая.', images:['114.jpg','106.jpg'] },
+    { id:101, name:'Плита Sonifer', price:250, category:'stove', description:'Классическая.', images:['113.jpg','112.jpg'] },
+    { id:102, name:'Микроволновка Crystal', price:700, category:'stove', description:'Классическая.', images:['110.jpg'] },
+    { id:103, name:'Микроволновка Империя', price:700, category:'stove', description:'Классическая.', images:['109.jpg'] },
+    { id:104, name:'Печка Eurotech', price:650, category:'stove', description:'Классическая.', images:['107.jpg','108.jpg'] },
+    { id:105, name:'Печка ODIL', price:440, category:'stove', description:'Классическая.', images:['115.jpg'] },
+    { id:106, name:'Утюг Super Crest (чёрный)', price:300, category:'tehnika', description:'Классическая.', images:['100.jpg'] },
+    { id:107, name:'Утюг Super Crest (белый/бирюзовый)', price:240, category:'tehnika', description:'Классическая.', images:['101.jpg','102.jpg'] },
+    { id:108, name:'Пылесос (серебристо-красный)', price:1050, category:'tehnika', description:'Классическая.', images:['103.jpg'] },
+    { id:109, name:'Пылесос Sonifer 2800W', price:1050, category:'tehnika', description:'Классическая.', images:['104.jpg'] },
+    { id:110, name:'Пылесосы EURO-MAX + SIZLER', price:850, category:'tehnika', description:'Классическая.', images:['105.jpg'] },
+    { id:111, name:'Стиральная машина ELEMENT 10 кг (розовые листья)', price:0, category:'tehnika', description:'Полуавтомат.', images:['140.jpg'] },
+    { id:112, name:'Стиральная машина PLATINUM 7,5 кг', price:1050, category:'tehnika', description:'Полуавтомат.', images:['141.jpg'] },
+    { id:113, name:'Стиральная машина SONOR 7 кг (река)', price:1050, category:'tehnika', description:'Полуавтомат.', images:['142.jpg'] },
+    { id:114, name:'Стиральная машина ELEMENT 7 кг (тёмные листья)', price:1000, category:'tehnika', description:'Полуавтомат.', images:['143.jpg'] },
+    { id:115, name:'Стиральная машина ELEMENT 10 кг (зелёные листья)', price:1350, category:'tehnika', description:'Полуавтомат.', images:['144.jpg'] },
+    { id:116, name:'Стиральная машина ELEMENT 7 кг (синие пузыри)', price:1000, category:'tehnika', description:'Полуавтомат.', images:['145.jpg'] },
+    { id:117, name:'Стиральная машина SONOR 8 кг (цветы)', price:1250, category:'tehnika', description:'Полуавтомат.', images:['146.jpg'] },
+    { id:118, name:'Полка пластиковая коричневая 4 яруса', price:140, category:'tehnika', description:'Стеллаж.', images:['130.jpg'] },
+    { id:119, name:'Полка обувная дерево + металл (золото)', price:155, category:'tehnika', description:'Стеллаж.', images:['131.jpg'] },
+    { id:120, name:'Полка металлическая белая 5 ярусов', price:175, category:'tehnika', description:'Стеллаж.', images:['132.jpg'] },
+    { id:121, name:'Масляный радиатор CRESS (серый)', price:650, category:'tehnika', description:'Обогреватель.', images:['133.jpg'] },
+    { id:122, name:'Масляные обогреватели EURO-MAX + NIKURA', price:600, category:'tehnika', description:'Обогреватели.', images:['134.jpg'] },
+    { id:123, name:'Масляный обогреватель NIKURA', price:0, category:'tehnika', description:'Обогреватель.', images:['135.jpg'] },
+    { id:124, name:'Масляный радиатор IMPERIA (чёрный)', price:650, category:'tehnika', description:'Обогреватель.', images:['136.jpg'] },
+    { id:125, name:'Стиральная машина Sonor белая BLDC Inverter Motor 7 кг', price:2000, category:'tehnika', description:'Автомат.', images:['147.jpg'] },
+    { id:126, name:'Стиральная машина Sonor серебристая STEAM 7 кг', price:2100, category:'tehnika', description:'Автомат.', images:['148.jpg'] },
+    { id:127, name:'Шкаф кремовый с золотыми ножками', price:580, category:'mebel', description:'Комод/шкаф.', images:['149.jpg'] },
+    { id:128, name:'Велосипед детский бежевый PRESTIGE', price:220, category:'deti', description:'Трицикл.', images:['150.jpg'] },
+    { id:129, name:'Велосипед детский белый/розовый PRESTIGE', price:220, category:'deti', description:'Трицикл.', images:['151.jpg'] },
+    { id:130, name:'Велосипед детский чёрный с корзиной', price:390, category:'deti', description:'Велосипед с доп. колёсами.', images:['152.jpg'] },
+    { id:131, name:'Самокат детский бежевый', price:0, category:'deti', description:'Самокат.', images:['153.jpg'] },
+    { id:132, name:'Самокат детский синий', price:155, category:'deti', description:'Самокат.', images:['154.jpg'] },
+    { id:133, name:'Самокат детский синий/оранжевый', price:0, category:'deti', description:'Самокат.', images:['155.jpg'] },
+    { id:134, name:'Коляска/трицикл детская бежевая', price:0, category:'deti', description:'Коляска.', images:['156.jpg'] },
+    { id:135, name:'Сундук белый с золотым медальоном', price:0, category:'mebel', description:'Сундук.', images:['157.jpg'] },
+    { id:136, name:'Сундук белый с зеркальной панелью', price:0, category:'mebel', description:'Сундук.', images:['158.jpg'] },
+    { id:137, name:'Сундук чёрный с ромбами и золотом', price:0, category:'mebel', description:'Сундук.', images:['159.jpg'] },
+    { id:138, name:'Сундук белый с золотыми ручками', price:0, category:'mebel', description:'Сундук.', images:['160.jpg'] },
+    { id:139, name:'Сундук чёрный с кругом и золотом', price:0, category:'mebel', description:'Сундук.', images:['161.jpg'] },
+    { id:140, name:'Сундук золотая с зеркалом', price:0, category:'mebel', description:'Тумба.', images:['162.jpg'] },
+    { id:141, name:'Варочная панель индукционная Crystal чёрная 4 конфорки', price:1500, category:'stove', description:'Индукционная плита.', images:['190.jpg'] },
+    { id:142, name:'Электромобиль детский фиолетовый', price:400, category:'deti', description:'Электромобиль.', images:['186.jpg'] },
+    { id:143, name:'Столик/поднос Spider-Man', price:80, category:'deti', description:'Поднос.', images:['187.jpg'] },
+    { id:144, name:'Велосипед детский серо-бирюзовый', price:350, category:'deti', description:'Велосипед.', images:['185.jpg'] },
+    { id:145, name:'Стул коричневый с отверстием', price:500, category:'mebel', description:'Стул.', images:['179.jpg'] },
+    { id:146, name:'Стул бежевый с высокой спинкой', price:260, category:'mebel', description:'Стул.', images:['178.jpg'] },
+    { id:147, name:'Велосипед детский синий', price:350, category:'deti', description:'Велосипед.', images:['184.jpg'] },
+    { id:148, name:'Стул синий в точку', price:260, category:'mebel', description:'Стул.', images:['180.jpg'] },
+    { id:149, name:'Шезлонг детский голубой', price:80, category:'deti', description:'Шезлонг.', images:['183.jpg'] },
+    { id:150, name:'Сундук белый с серебряным орнаментом', price:550, category:'mebel', description:'Сундук.', images:['188.jpg'] },
+    { id:151, name:'Сундук золотой с сердцами', price:550, category:'mebel', description:'Сундук.', images:['189.jpg'] },
+    { id:152, name:'Коляска/трицикл детская бежевая', price:170, category:'deti', description:'Коляска.', images:['182.jpg'] },
+    { id:153, name:'Трицикл детский синий/жёлтый', price:170, category:'deti', description:'Трицикл.', images:['181.jpg'] },
+    { id:154, name:'Стул с мраморным узором', price:260, category:'mebel', description:'Стул.', images:['177.jpg'] },
+    { id:155, name:'Стул белый с узором', price:260, category:'mebel', description:'Стул.', images:['176.jpg'] },
+    { id:156, name:'Стул бежевый с чёрной рамкой', price:260, category:'mebel', description:'Стул.', images:['175.jpg'] },
+    { id:157, name:'Шкаф светлое дерево', price:1000, category:'mebel', description:'Шкаф.', images:['172.jpg'] },
+    { id:158, name:'Шкаф белый с чёрно-золотыми ручками', price:850, category:'mebel', description:'Шкаф.', images:['171.jpg'] },
+    { id:159, name:'Шкаф тёмно-серый с чёрно-золотыми ручками', price:750, category:'mebel', description:'Шкаф.', images:['170.jpg'] },
+    { id:160, name:'Кронштейн для ТВ SH 20T', price:15, category:'tehnika', description:'Кронштейн.', images:['174.jpg'] },
+    { id:161, name:'Кронштейн для ТВ SH 44T', price:25, category:'tehnika', description:'Кронштейн.', images:['173.jpg'] },
+    { id:162, name:'Вафельница DSP', price:160, category:'stove', description:'Вафельница.', images:['169.jpg'] },
+    { id:163, name:'Электроплита Мечта серая', price:110, category:'stove', description:'Электроплита.', images:['168.jpg'] },
+    { id:164, name:'Газовая плита 1 конфорка', price:160, category:'stove', description:'Газовая плита.', images:['167.jpg'] },
+    { id:165, name:'Электроплита Zaame серая', price:110, category:'stove', description:'Электроплита.', images:['166.jpg'] },
+    { id:166, name:'Вешалка напольная тёмное дерево', price:550, category:'mebel', description:'Вешалка.', images:['191.jpg'] },
+    { id:167, name:'Шкаф светлое дерево', price:1800, category:'mebel', description:'Шкаф.', images:['192.jpg'] },
+    { id:168, name:'Шкаф бежевый с ящиками', price:2100, category:'mebel', description:'Шкаф.', images:['193.jpg'] },
+    { id:169, name:'Гахвора', price:500, category:'mebel', description:'Сундук.', images:['194.jpg'] },
+    { id:170, name:'Плита Avangard', price:2500, category:'stove', description:'Электроплита.', images:['195.jpg'] },
+    { id:171, name:'Термос мраморный белый', price:90, category:'tehnika', description:'Термос.', images:['196.jpg'] },
+    { id:172, name:'Термос золотой', price:100, category:'tehnika', description:'Термос.', images:['197.jpg'] },
+    { id:173, name:'Чайник Sonifer чёрный', price:220, category:'tehnika', description:'Чайник.', images:['198.jpg'] },
+    { id:174, name:'Духовой шкаф чёрный', price:3000, category:'stove', description:'Духовой шкаф.', images:['199.jpg'] },
+    { id:175, name:'Духовой шкаф Crystal чёрный', price:2500, category:'stove', description:'Духовой шкаф.', images:['200.jpg'] },
+    { id:176, name:'Чайник RAF белый', price:85, category:'tehnika', description:'Чайник.', images:['201.jpg'] },
+    { id:177, name:'Чайник RAF голубой', price:85, category:'tehnika', description:'Чайник.', images:['202.jpg'] },
+    { id:178, name:'Чайник стеклянный', price:95, category:'tehnika', description:'Чайник.', images:['203.jpg'] },
+    { id:179, name:'Чайник чёрный с геометрическим узором', price:220, category:'tehnika', description:'Чайник.', images:['204.jpg'] },
+    { id:180, name:'Глянцевый пятистворчатый распашной шкаф с антресолями под потолок', price:3600, category:'mebel', description:'размер 270х225/50.', images:['3600.jpg'] },
+    { id:181, name:'Попшимонак прихошка', price:990, category:'mebel', description:'Размер 70×120.', images:['55555.jpg','555556.jpg'] },
+    { id:182, name:'Стол барои кухни', price:1550, category:'mebel', description:'very god.', images:['very.jpg'] },
+    { id:1832, name:'Матовый бежевый шестистворчатый распашной шкаф с антресолями под потолок', price:550, category:'mebel', description:'дилхох размер', images:['2424.jpg','2425.jpg'] }
 ];
 
+// ========== АВТОМАТИЧЕСКАЯ КАТЕГОРИЗАЦИЯ ==========
+// Перераспределяет товары по категориям на основе названия
+function recategorizeProducts() {
+    const rules = [
+        { test: /велосипед|самокат|коляск|трицикл|электромобил|шезлонг|столик\/поднос/i, cat: 'deti' },
+        { test: /холодильник/i, cat: 'fridge' },
+        { test: /телевизор/i, cat: 'tv' },
+        { test: /плита|варочная панель|духовк|духовой шкаф|микроволнов|вафельниц|печка/i, cat: 'stove' },
+        { test: /обогреватель|радиатор|масляный/i, cat: 'tehnika' }
+    ];
+    products.forEach(p => {
+        for (const r of rules) {
+            if (r.test.test(p.name)) { p.category = r.cat; break; }
+        }
+    });
+}
+
+// ========== ОПРЕДЕЛЕНИЕ ТИПА ТОВАРА ==========
+function getProductType(p) {
+    const n = (p.name || '').toLowerCase();
+    if (/спальн|спални/i.test(n)) return 'bedroom';
+    if (/диван/i.test(n)) return 'sofa';
+    if (/стол/i.test(n)) return 'table';
+    if (/стул/i.test(n)) return 'chair';
+    if (/шкаф/i.test(n)) return 'wardrobe';
+    if (/сундук|гахвора/i.test(n)) return 'chest';
+    if (/вешалк/i.test(n)) return 'hanger';
+    if (/велосипед/i.test(n)) return 'bicycle';
+    if (/самокат/i.test(n)) return 'scooter';
+    if (/коляск|трицикл/i.test(n)) return 'stroller';
+    if (/электромобил/i.test(n)) return 'car';
+    if (/холодильник/i.test(n)) return 'fridge';
+    if (/телевизор/i.test(n)) return 'tv';
+    if (/плита|электроплит|газовая плита/i.test(n)) return 'stove';
+    if (/термекс/i.test(n)) return 'water_heater';
+    if (/стиральн/i.test(n)) return 'washer';
+    if (/пылесос/i.test(n)) return 'vacuum';
+    if (/кондиционер/i.test(n)) return 'ac';
+    if (/обогреват|радиатор|печка/i.test(n)) return 'heater';
+    if (/чайник/i.test(n)) return 'kettle';
+    if (/термос/i.test(n)) return 'thermos';
+    if (/микроволнов/i.test(n)) return 'microwave';
+    if (/духовк|духовой шкаф/i.test(n)) return 'oven';
+    if (/вафельниц/i.test(n)) return 'waffle';
+    if (/утюг/i.test(n)) return 'iron';
+    if (/полка|стеллаж/i.test(n)) return 'shelf';
+    if (/кронштейн/i.test(n)) return 'bracket';
+    if (/варочная панель/i.test(n)) return 'cooktop';
+    return p.category;
+}
+
+// ========== ПОХОЖИЕ ТОВАРЫ ==========
+function getSimilarProducts(product) {
+    const type = getProductType(product);
+    const sameType = products.filter(p => p.id !== product.id && getProductType(p) === type);
+    if (sameType.length >= 4) return shuffle(sameType).slice(0, 4);
+    const sameCat = products.filter(p => p.id !== product.id && p.category === product.category && !sameType.includes(p));
+    return shuffle([...sameType, ...sameCat]).slice(0, 4);
+}
 
 // ========== STATE ==========
 let cart = JSON.parse(localStorage.getItem('cart_data') || '[]');
@@ -697,7 +864,8 @@ let heroIndex = 0, heroInterval = null, searchTimeout = null;
 let depth = 0;
 let currentView = 'home';
 let pendingNavigation = null;
-let viewCache = {}; 
+let viewCache = {};
+let weatherMode = localStorage.getItem('weather_mode') || 'off';
 
 // ========== UTILS ==========
 function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
@@ -722,22 +890,104 @@ function closeCartVisually(){
     if(!isMenuOpen()) document.getElementById('overlay').classList.remove('overlay-open');
 }
 
-// ========== HISTORY-ОРИЕНТИРОВАННАЯ НАВИГАЦИЯ ==========
+// ========== ТЕМА (ДЕНЬ/НОЧЬ) ==========
+const html = document.documentElement;
+if(localStorage.getItem('theme')==='dark') html.classList.add('dark');
+else { html.classList.remove('dark'); if(!localStorage.getItem('theme')) localStorage.setItem('theme','light'); }
+
+function updateThemeIcon() {
+    const icon = document.getElementById('themeIcon');
+    if (!icon) return;
+    if (html.classList.contains('dark')) {
+        icon.className = 'fa-solid fa-sun text-sm sm:text-base text-brand-gold';
+        document.getElementById('themeToggleBtn').title = 'Светлая тема';
+    } else {
+        icon.className = 'fa-solid fa-moon text-sm sm:text-base';
+        document.getElementById('themeToggleBtn').title = 'Тёмная тема';
+    }
+}
+function toggleTheme() {
+    if (html.classList.contains('dark')) {
+        html.classList.remove('dark');
+        localStorage.setItem('theme','light');
+    } else {
+        html.classList.add('dark');
+        localStorage.setItem('theme','dark');
+    }
+    updateThemeIcon();
+}
+
+// ========== ПОГОДА (СНЕГ / ДОЖДЬ) ==========
+function applyWeather() {
+    const layer = document.getElementById('weatherLayer');
+    if (!layer) return;
+    layer.innerHTML = '';
+    if (weatherMode === 'off') return;
+
+    const count = weatherMode === 'snow' ? 45 : 70;
+    for (let i = 0; i < count; i++) {
+        const el = document.createElement('div');
+        el.className = weatherMode === 'snow' ? 'snowflake' : 'raindrop';
+        el.style.left = (Math.random() * 100) + 'vw';
+        const dur = weatherMode === 'snow' ? (Math.random() * 4 + 6) : (Math.random() * 0.6 + 0.5);
+        el.style.animationDuration = dur + 's';
+        el.style.animationDelay = (-Math.random() * dur) + 's';
+        if (weatherMode === 'snow') {
+            const sz = Math.random() * 5 + 3;
+            el.style.width = sz + 'px';
+            el.style.height = sz + 'px';
+            el.style.opacity = (Math.random() * 0.5 + 0.5).toFixed(2);
+        } else {
+            el.style.height = (Math.random() * 14 + 10) + 'px';
+            el.style.opacity = (Math.random() * 0.4 + 0.35).toFixed(2);
+        }
+        layer.appendChild(el);
+    }
+}
+function updateWeatherIcon() {
+    const icon = document.getElementById('weatherIcon');
+    const btn = document.getElementById('weatherToggleBtn');
+    if (!icon || !btn) return;
+    if (weatherMode === 'snow') {
+        icon.className = 'fa-solid fa-snowflake text-sm sm:text-base text-blue-500';
+        btn.title = 'Погода: снег (нажмите для смены)';
+    } else if (weatherMode === 'rain') {
+        icon.className = 'fa-solid fa-cloud-rain text-sm sm:text-base text-blue-500';
+        btn.title = 'Погода: дождь (нажмите для смены)';
+    } else {
+        icon.className = 'fa-solid fa-cloud text-sm sm:text-base';
+        btn.title = 'Погода: выкл';
+    }
+}
+function cycleWeather() {
+    if (weatherMode === 'off') weatherMode = 'snow';
+    else if (weatherMode === 'snow') weatherMode = 'rain';
+    else weatherMode = 'off';
+    localStorage.setItem('weather_mode', weatherMode);
+    applyWeather();
+    updateWeatherIcon();
+}
+
+// ========== ИСТОРИЯ-ОРИЕНТИРОВАННАЯ НАВИГАЦИЯ ==========
 function renderViewContent(viewId, params){
-    if(viewId==='home'){ renderProducts(shuffle(products),'homeProductGrid'); } 
+    if(viewId==='home'){
+        // КЭШ: чтобы не перемешивать товары при возврате
+        if(!viewCache['home_products']) viewCache['home_products'] = shuffle(products);
+        renderProducts(viewCache['home_products'],'homeProductGrid');
+    }
     else if(viewId==='catalog-categories'){ renderCategories(); }
     else if(viewId==='catalog-products'){
         if(params && params.type==='category'){
             const cat = categoriesData.find(c=>c.id===params.id);
             if(cat) document.getElementById('currentCategoryTitle').innerText = translations[currentLang][cat.key];
-            
+
             const cacheKey = `cat_${params.id}`;
             if(!viewCache[cacheKey]){
                 const filtered = products.filter(p=>p.category===params.id || p.sub===params.id);
                 viewCache[cacheKey] = shuffle(filtered);
             }
             renderProducts(viewCache[cacheKey],'catalogProductGrid');
-            
+
         } else if(params && params.type==='search'){
             const q = params.query.toLowerCase();
             const cacheKey = `search_${q}`;
@@ -795,7 +1045,7 @@ function navigateTo(viewId, options={}){
     history.pushState({ view: viewId, params: options.params || null, depth: depth + 1 }, '');
     depth++;
     currentView = viewId;
-    window.scrollTo(0, 0); 
+    window.scrollTo(0, 0);
 }
 
 function menuNavigate(viewId, params){
@@ -873,7 +1123,7 @@ window.addEventListener('popstate', (e) => {
 function renderCategories(){
     document.getElementById('categoryGrid').innerHTML = categoriesData.map(cat=>`
         <div onclick="openCategory('${cat.id}')" class="relative h-32 sm:h-48 rounded-2xl overflow-hidden cursor-pointer group shadow-premium">
-            <img src="${cat.img}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+            <img src="${cat.img}" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" onerror="this.src='https://via.placeholder.com/600x400?text=${encodeURIComponent(translations[currentLang][cat.key]||cat.id)}'">
             <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
             <div class="absolute bottom-3 left-3 right-3 flex items-center gap-2">
                 <div class="w-8 h-8 bg-brand-gold rounded-full flex items-center justify-center text-brand-green text-xs"><i class="fa-solid ${cat.icon}"></i></div>
@@ -884,7 +1134,7 @@ function renderCategories(){
 }
 
 function openCategory(categoryId){
-    delete viewCache[`cat_${categoryId}`]; 
+    delete viewCache[`cat_${categoryId}`];
     navigateTo('catalog-products', { params:{ type:'category', id: categoryId } });
 }
 
@@ -896,6 +1146,9 @@ function renderProducts(items, containerId){
         return `<div onclick="openProductDetails(${product.id})" class="bg-white dark:bg-gray-800 rounded-xl shadow-sm hover:shadow-md transition-all border border-gray-100 dark:border-gray-700 overflow-hidden flex flex-col cursor-pointer group">
             <div class="relative aspect-square w-full bg-gray-50 dark:bg-gray-900 overflow-hidden">
                 <img src="${imgUrl}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://via.placeholder.com/400x400?text=Фото'">
+                <button onclick="event.stopPropagation(); quickWhatsApp(${product.id})" class="absolute top-1.5 right-1.5 w-7 h-7 bg-[#25D366] text-white rounded-full flex items-center justify-center shadow-md hover:scale-110 transition-transform active:scale-90" title="Написать в WhatsApp">
+                    <i class="fa-brands fa-whatsapp text-xs"></i>
+                </button>
             </div>
             <div class="p-2.5 flex flex-col flex-1">
                 <h4 class="font-bold text-xs sm:text-sm text-gray-900 dark:text-white line-clamp-2 mb-1.5 leading-tight">${product.name}</h4>
@@ -923,10 +1176,17 @@ function renderProductDetails(id){
     document.getElementById('detailDesc').innerText = product.description || 'Описание отсутствует.';
     buildDetailThumbs();
     updateDetailImage();
-    const similar = shuffle(products.filter(p=>(p.category===product.category || p.sub===product.sub) && p.id!==product.id)).slice(0,4);
+
+    // КНОПКИ СВЯЗИ
+    const waText = `Здравствуйте! Интересует товар: *${product.name}* — ${product.price} с.`;
+    document.getElementById('detailWhatsAppBtn').href = `https://wa.me/992939275555?text=${encodeURIComponent(waText)}`;
+    document.getElementById('detailCallBtn').href = 'tel:+992939275555';
+
+    // ПОХОЖИЕ ТОВАРЫ (умный подбор)
+    const similar = getSimilarProducts(product);
     const similarGrid = document.getElementById('similarProductsGrid');
     if(similar.length===0){
-        similarGrid.innerHTML = '<p class="text-gray-500 text-xs col-span-4">Нет товаров</p>';
+        similarGrid.innerHTML = '<p class="text-gray-500 text-xs col-span-4">Нет похожих товаров</p>';
     } else {
         similarGrid.innerHTML = similar.map(prod=>{
             const im = getProductImages(prod)[0];
@@ -989,9 +1249,10 @@ function handleDetailsTouchEnd(evt){
 }
 function getCategoryKey(product){
     if(product.category==='mebel') return 'mebel';
-    if(product.sub==='tv') return 'tv';
-    if(product.sub==='fridge') return 'fridge';
-    if(product.sub==='stove') return 'stove';
+    if(product.category==='tv') return 'tv';
+    if(product.category==='fridge') return 'fridge';
+    if(product.category==='stove') return 'stove';
+    if(product.category==='deti') return 'deti';
     return 'tehnika';
 }
 
@@ -999,7 +1260,7 @@ function getCategoryKey(product){
 function performSearch(query){
     const q = query.trim();
     if(!q){ navigateTo('home'); return; }
-    delete viewCache[`search_${q.toLowerCase()}`]; 
+    delete viewCache[`search_${q.toLowerCase()}`];
     navigateTo('catalog-products', { params:{ type:'search', query: q } });
 }
 function bindSearch(){
@@ -1015,6 +1276,15 @@ function bindSearch(){
             if(e.key==='Enter'){ clearTimeout(searchTimeout); performSearch(e.target.value); }
         });
     });
+}
+
+// ========== СВЯЗЬ ==========
+const PHONE_NUMBER = '992939275555';
+function quickWhatsApp(id) {
+    const product = products.find(p => p.id === id);
+    if (!product) return;
+    const text = `Здравствуйте! Интересует товар: *${product.name}* — ${product.price} с.`;
+    window.open(`https://wa.me/${PHONE_NUMBER}?text=${encodeURIComponent(text)}`, '_blank');
 }
 
 // ========== КОРЗИНА ==========
@@ -1068,7 +1338,7 @@ function updateCartUI(){
     const cName = localStorage.getItem('profile_name') || '';
     const cPhone = localStorage.getItem('profile_phone') || '';
     const cAddr = localStorage.getItem('delivery_address') || '';
-    
+
     document.getElementById('checkoutClientName').innerText = cName || 'Не указан';
     document.getElementById('checkoutClientPhone').innerText = cPhone || 'Не указан';
     document.getElementById('checkoutAddressLabel').innerText = cAddr || 'Не выбран';
@@ -1077,7 +1347,7 @@ function updateCartUI(){
 // ========== ОФОРМЛЕНИЕ В WHATSAPP ==========
 function checkoutWhatsApp(){
     if(cart.length===0) return showToast(translations[currentLang].empty_cart,'error');
-    
+
     const name = localStorage.getItem('profile_name') || '';
     const phone = localStorage.getItem('profile_phone') || '';
     const address = localStorage.getItem('delivery_address') || '';
@@ -1098,72 +1368,52 @@ function checkoutWhatsApp(){
     text += `👤 Имя клиента: ${name}\n`;
     text += `📞 Телефон: ${phone}\n`;
     if(address) text += `📍 Адрес доставки: ${address}\n`;
-    
+
     text += '\n✅ заказ подтвержден.';
-    window.open(`https://wa.me/992939275555?text=${encodeURIComponent(text)}`, '_blank');
+    window.open(`https://wa.me/${PHONE_NUMBER}?text=${encodeURIComponent(text)}`, '_blank');
     showToast('Заказ сформирован! Открываем WhatsApp...');
 }
 
-// ========== ПОДЕЛИТЬСЯ ТОВАРОМ (С КАРТИНКАМИ) ==========
+// ========== ПОДЕЛИТЬСЯ ТОВАРОМ ==========
 function openShareModal() {
     if(!currentDetailProductId) return;
     document.getElementById('shareModal').classList.add('modal-open');
     document.body.style.overflow = 'hidden';
 }
-
 function closeShareModal() {
     document.getElementById('shareModal').classList.remove('modal-open');
     document.body.style.overflow = '';
 }
-
 async function shareProduct(platform) {
     const product = products.find(p => p.id === currentDetailProductId);
     if(!product) return;
-
     const baseUrl = window.location.origin + window.location.pathname;
     const productUrl = `${baseUrl}?product=${product.id}`;
-    
-    // Красивый текст для сообщения
     const textMessage = `✨ *${product.name}*\n\n💰 Цена: *${product.price} c.*\n📝 ${product.description || 'Отличный выбор!'}\n\n🛒 Купить в BAHOR MEBEL:\n${productUrl}`;
 
-    // Пытаемся использовать Web Share API (отправка реальных картинок на телефоне)
     if (navigator.share && navigator.canShare) {
         try {
             const filesArray = [];
-            const imgs = getProductImages(product).slice(0, 3); // Берем до 3 картинок
-
+            const imgs = getProductImages(product).slice(0, 3);
             for (let imgPath of imgs) {
                 try {
                     const response = await fetch(imgPath);
                     const blob = await response.blob();
                     const file = new File([blob], imgPath.split('/').pop(), { type: blob.type });
                     filesArray.push(file);
-                } catch (e) {
-                    console.warn("Не удалось загрузить картинку для отправки:", imgPath);
-                }
+                } catch (e) {}
             }
-
             if (filesArray.length > 0 && navigator.canShare({ files: filesArray })) {
-                await navigator.share({
-                    files: filesArray,
-                    title: product.name,
-                    text: textMessage,
-                });
+                await navigator.share({ files: filesArray, title: product.name, text: textMessage });
                 closeShareModal();
-                return; // Успешно поделились с картинками
+                return;
             }
-        } catch (error) {
-            console.log('Ошибка Web Share, переключаемся на fallback (ссылки)', error);
-        }
+        } catch (error) {}
     }
 
-    // Fallback для ПК (отправка текста и прямых ссылок на фото)
-    // Так как мессенджеры не поддерживают прикрепление файлов через URL, 
-    // мы добавим ссылки на картинки в текст сообщения.
     const imgLinks = getProductImages(product).slice(0, 3).map((img, i) => {
-         // Делаем ссылку абсолютной, чтобы она открывалась у получателя
-         const absoluteImgUrl = img.startsWith('http') ? img : `${window.location.origin}/${img}`;
-         return `Фото ${i+1}: ${absoluteImgUrl}`;
+        const absoluteImgUrl = img.startsWith('http') ? img : `${window.location.origin}/${img}`;
+        return `Фото ${i+1}: ${absoluteImgUrl}`;
     }).join('\n');
 
     const fallbackText = `✨ *${product.name}*\n\n💰 Цена: *${product.price} c.*\n📝 ${product.description || 'Отличный выбор!'}\n\n🖼 Смотреть фото:\n${imgLinks}\n\n🛒 Купить в BAHOR MEBEL:\n${productUrl}`;
@@ -1174,10 +1424,8 @@ async function shareProduct(platform) {
         const tgUrl = `https://t.me/share/url?url=${encodeURIComponent(productUrl)}&text=${encodeURIComponent(`✨ *${product.name}*\n💰 Цена: ${product.price} c.\n📝 ${product.description || ''}\n\n🖼 Фото:\n${imgLinks}`)}`;
         window.open(tgUrl, '_blank');
     }
-    
     closeShareModal();
 }
-
 function copyShareLink() {
     const product = products.find(p => p.id === currentDetailProductId);
     if(!product) return;
@@ -1190,15 +1438,7 @@ function copyShareLink() {
     });
 }
 
-// ========== ТЕМА И ЯЗЫК ==========
-const html = document.documentElement;
-if(localStorage.getItem('theme')==='dark') html.classList.add('dark');
-else { html.classList.remove('dark'); if(!localStorage.getItem('theme')) localStorage.setItem('theme','light'); }
-
-document.getElementById('profileThemeToggle').addEventListener('click', ()=>{
-    if(html.classList.contains('dark')){ html.classList.remove('dark'); localStorage.setItem('theme','light'); }
-    else { html.classList.add('dark'); localStorage.setItem('theme','dark'); }
-});
+// ========== ЯЗЫК ==========
 document.getElementById('profileLangSelect').addEventListener('change', (e)=>applyLanguage(e.target.value));
 
 function applyLanguage(lang){
@@ -1207,7 +1447,10 @@ function applyLanguage(lang){
     const sel = document.getElementById('profileLangSelect');
     if(sel) sel.value = lang;
     if(!document.getElementById('view-catalog-categories').classList.contains('hidden')) renderCategories();
-    if(!document.getElementById('view-home').classList.contains('hidden')) renderProducts(shuffle(products),'homeProductGrid');
+    if(!document.getElementById('view-home').classList.contains('hidden')){
+        if(!viewCache['home_products']) viewCache['home_products'] = shuffle(products);
+        renderProducts(viewCache['home_products'],'homeProductGrid');
+    }
 }
 
 // ========== ПРОФИЛЬ ==========
@@ -1215,23 +1458,23 @@ function loadProfile(){
     const name = localStorage.getItem('profile_name') || '';
     const avatar = localStorage.getItem('profile_avatar') || '';
     const phone = localStorage.getItem('profile_phone') || '';
-    
+
     document.getElementById('profileName').value = name;
-    document.getElementById('profilePhoneInput').value = phone; 
+    document.getElementById('profilePhoneInput').value = phone;
     document.getElementById('profileAvatar').src = avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(name||'Б')}&background=064e3b&color=fbbf24&size=200&bold=true`;
-    
+
     const addr = localStorage.getItem('delivery_address') || '';
     document.getElementById('deliveryPreview').innerText = addr || 'Не выбран';
 }
 function saveProfile(){
     const name = document.getElementById('profileName').value.trim();
-    const phone = document.getElementById('profilePhoneInput').value.trim(); 
-    
+    const phone = document.getElementById('profilePhoneInput').value.trim();
+
     localStorage.setItem('profile_name', name);
     localStorage.setItem('profile_phone', phone);
-    
+
     if(name || phone) showToast('Данные профиля сохранены!');
-    updateCartUI(); 
+    updateCartUI();
 }
 function handleAvatarChange(event){
     const file = event.target.files[0];
@@ -1261,10 +1504,10 @@ function saveDelivery(){
     localStorage.setItem('addr_city', city);
     localStorage.setItem('addr_street', street);
     localStorage.setItem('delivery_address', `${city}, ${street}`);
-    
+
     document.getElementById('savedAddressLabel').innerText = `Текущий адрес: ${city}, ${street}`;
     document.getElementById('deliveryPreview').innerText = `${city}, ${street}`;
-    updateCartUI(); 
+    updateCartUI();
     showToast('Адрес доставки сохранён!');
 }
 
@@ -1295,34 +1538,142 @@ function restartHeroInterval(){
     heroInterval = setInterval(()=>{ heroIndex = (heroIndex + 1) % 3; updateHero(); }, 5000);
 }
 
+// ========== УСТАНОВКА ПРИЛОЖЕНИЯ (PWA) ==========
+let deferredPrompt = null;
+let installBannerDismissed = false; // сбрасывается при каждой загрузке страницы
+
+function isStandalone() {
+    return window.matchMedia('(display-mode: standalone)').matches ||
+           window.navigator.standalone === true ||
+           document.referrer.includes('android-app://');
+}
+function isIOS() {
+    return /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+}
+function isMobile() {
+    return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+}
+
+window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    maybeShowInstallBanner();
+});
+
+window.addEventListener('appinstalled', () => {
+    deferredPrompt = null;
+    document.getElementById('installBanner').classList.add('hidden-banner');
+    document.getElementById('installBanner').style.display = 'none';
+    showToast('Приложение установлено!');
+});
+
+function maybeShowInstallBanner() {
+    if (isStandalone() || installBannerDismissed) return;
+    if (!isMobile()) return; // показываем только на мобильных
+
+    const banner = document.getElementById('installBanner');
+    const btn = document.getElementById('installBannerBtn');
+    const text = document.getElementById('installBannerText');
+
+    if (isIOS()) {
+        // iOS: показываем инструкцию
+        text.innerText = 'Нажмите ⬆️ внизу → «На экран «Домой»»';
+        btn.innerText = 'Понятно';
+        btn.onclick = dismissInstall;
+        banner.style.display = '';
+        banner.classList.remove('hidden-banner');
+        requestAnimationFrame(() => {
+            banner.style.transform = 'translateY(0)';
+            banner.style.opacity = '1';
+        });
+    } else if (deferredPrompt) {
+        // Android/Chrome: доступен нативный prompt
+        text.innerText = 'Быстрый доступ с главного экрана';
+        btn.innerText = 'Установить';
+        btn.onclick = triggerInstall;
+        banner.style.display = '';
+        banner.classList.remove('hidden-banner');
+        requestAnimationFrame(() => {
+            banner.style.transform = 'translateY(0)';
+            banner.style.opacity = '1';
+        });
+    }
+    // иначе (например, мобильный Firefox без PWA) — не показываем
+}
+
+function dismissInstall() {
+    installBannerDismissed = true;
+    const banner = document.getElementById('installBanner');
+    banner.style.transform = 'translateY(120%)';
+    banner.style.opacity = '0';
+    setTimeout(() => { banner.style.display = 'none'; }, 400);
+}
+
+async function triggerInstall() {
+    if (deferredPrompt) {
+        deferredPrompt.prompt();
+        try {
+            const choice = await deferredPrompt.userChoice;
+            if (choice.outcome === 'accepted') {
+                showToast('Приложение установлено!');
+            }
+        } catch (e) {}
+        deferredPrompt = null;
+        dismissInstall();
+    } else if (isIOS()) {
+        showToast('Нажмите ⬆️ внизу → «На экран «Домой»»');
+    }
+}
+
 // ========== СТАРТ ==========
 window.addEventListener('DOMContentLoaded', ()=>{
     history.replaceState({ view:'home', depth:0, scrollY:0 }, '');
 
+    // 1. Перераспределение категорий (ВАЖНО: до любого рендера!)
+    recategorizeProducts();
+
+    // 2. Язык
     applyLanguage(currentLang);
+
+    // 3. Тема и погода
+    updateThemeIcon();
+    document.getElementById('profileThemeToggle').addEventListener('click', toggleTheme);
+    updateWeatherIcon();
+    applyWeather();
+
+    // 4. Слайдер
     buildHeroDots();
     restartHeroInterval();
 
+    // 5. Splash
     const splash = document.getElementById('splashScreen');
     const progress = document.getElementById('splashProgress');
     setTimeout(()=>{ progress.style.width='100%'; }, 100);
     setTimeout(()=>{ splash.style.opacity='0'; setTimeout(()=>splash.style.display='none',500); }, 2800);
 
+    // 6. Поиск и профиль
     bindSearch();
     loadProfile();
 
+    // 7. Главная
     document.getElementById('view-home').classList.remove('hidden');
     renderViewContent('home');
     updateCartUI();
 
-    // Проверка прямых ссылок (Deep Link) при загрузке
+    // 8. Deep link
     const urlParams = new URLSearchParams(window.location.search);
     const productId = urlParams.get('product');
     if(productId && products.find(p => p.id == productId)) {
         setTimeout(() => {
             openProductDetails(parseInt(productId));
-        }, 500); 
+        }, 500);
     }
+
+    // 9. Баннер установки (PWA)
+    // Показываем через 4 секунды после загрузки (пользователь уже осмотрелся)
+    setTimeout(() => {
+        maybeShowInstallBanner();
+    }, 4000);
 });
 </script>
 </body>
