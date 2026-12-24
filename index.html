@@ -797,7 +797,6 @@ const products = [
 ];
 
 // ========== АВТОМАТИЧЕСКАЯ КАТЕГОРИЗАЦИЯ ==========
-// Перераспределяет товары по категориям на основе названия
 function recategorizeProducts() {
     const rules = [
         { test: /велосипед|самокат|коляск|трицикл|электромобил|шезлонг|столик\/поднос/i, cat: 'deti' },
@@ -971,7 +970,6 @@ function cycleWeather() {
 // ========== ИСТОРИЯ-ОРИЕНТИРОВАННАЯ НАВИГАЦИЯ ==========
 function renderViewContent(viewId, params){
     if(viewId==='home'){
-        // КЭШ: чтобы не перемешивать товары при возврате
         if(!viewCache['home_products']) viewCache['home_products'] = shuffle(products);
         renderProducts(viewCache['home_products'],'homeProductGrid');
     }
@@ -1146,9 +1144,6 @@ function renderProducts(items, containerId){
         return `<div onclick="openProductDetails(${product.id})" class="bg-white dark:bg-gray-800 rounded-xl shadow-sm hover:shadow-md transition-all border border-gray-100 dark:border-gray-700 overflow-hidden flex flex-col cursor-pointer group">
             <div class="relative aspect-square w-full bg-gray-50 dark:bg-gray-900 overflow-hidden">
                 <img src="${imgUrl}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" onerror="this.src='https://via.placeholder.com/400x400?text=Фото'">
-                <button onclick="event.stopPropagation(); quickWhatsApp(${product.id})" class="absolute top-1.5 right-1.5 w-7 h-7 bg-[#25D366] text-white rounded-full flex items-center justify-center shadow-md hover:scale-110 transition-transform active:scale-90" title="Написать в WhatsApp">
-                    <i class="fa-brands fa-whatsapp text-xs"></i>
-                </button>
             </div>
             <div class="p-2.5 flex flex-col flex-1">
                 <h4 class="font-bold text-xs sm:text-sm text-gray-900 dark:text-white line-clamp-2 mb-1.5 leading-tight">${product.name}</h4>
@@ -1278,15 +1273,6 @@ function bindSearch(){
     });
 }
 
-// ========== СВЯЗЬ ==========
-const PHONE_NUMBER = '992939275555';
-function quickWhatsApp(id) {
-    const product = products.find(p => p.id === id);
-    if (!product) return;
-    const text = `Здравствуйте! Интересует товар: *${product.name}* — ${product.price} с.`;
-    window.open(`https://wa.me/${PHONE_NUMBER}?text=${encodeURIComponent(text)}`, '_blank');
-}
-
 // ========== КОРЗИНА ==========
 function addToCart(id){
     const product = products.find(p=>p.id===id);
@@ -1370,7 +1356,7 @@ function checkoutWhatsApp(){
     if(address) text += `📍 Адрес доставки: ${address}\n`;
 
     text += '\n✅ заказ подтвержден.';
-    window.open(`https://wa.me/${PHONE_NUMBER}?text=${encodeURIComponent(text)}`, '_blank');
+    window.open(`https://wa.me/992939275555?text=${encodeURIComponent(text)}`, '_blank');
     showToast('Заказ сформирован! Открываем WhatsApp...');
 }
 
@@ -1540,7 +1526,7 @@ function restartHeroInterval(){
 
 // ========== УСТАНОВКА ПРИЛОЖЕНИЯ (PWA) ==========
 let deferredPrompt = null;
-let installBannerDismissed = false; // сбрасывается при каждой загрузке страницы
+let installBannerDismissed = false;
 
 function isStandalone() {
     return window.matchMedia('(display-mode: standalone)').matches ||
@@ -1569,14 +1555,13 @@ window.addEventListener('appinstalled', () => {
 
 function maybeShowInstallBanner() {
     if (isStandalone() || installBannerDismissed) return;
-    if (!isMobile()) return; // показываем только на мобильных
+    if (!isMobile()) return;
 
     const banner = document.getElementById('installBanner');
     const btn = document.getElementById('installBannerBtn');
     const text = document.getElementById('installBannerText');
 
     if (isIOS()) {
-        // iOS: показываем инструкцию
         text.innerText = 'Нажмите ⬆️ внизу → «На экран «Домой»»';
         btn.innerText = 'Понятно';
         btn.onclick = dismissInstall;
@@ -1587,7 +1572,6 @@ function maybeShowInstallBanner() {
             banner.style.opacity = '1';
         });
     } else if (deferredPrompt) {
-        // Android/Chrome: доступен нативный prompt
         text.innerText = 'Быстрый доступ с главного экрана';
         btn.innerText = 'Установить';
         btn.onclick = triggerInstall;
@@ -1598,7 +1582,6 @@ function maybeShowInstallBanner() {
             banner.style.opacity = '1';
         });
     }
-    // иначе (например, мобильный Firefox без PWA) — не показываем
 }
 
 function dismissInstall() {
@@ -1629,38 +1612,28 @@ async function triggerInstall() {
 window.addEventListener('DOMContentLoaded', ()=>{
     history.replaceState({ view:'home', depth:0, scrollY:0 }, '');
 
-    // 1. Перераспределение категорий (ВАЖНО: до любого рендера!)
     recategorizeProducts();
-
-    // 2. Язык
     applyLanguage(currentLang);
-
-    // 3. Тема и погода
     updateThemeIcon();
     document.getElementById('profileThemeToggle').addEventListener('click', toggleTheme);
     updateWeatherIcon();
     applyWeather();
 
-    // 4. Слайдер
     buildHeroDots();
     restartHeroInterval();
 
-    // 5. Splash
     const splash = document.getElementById('splashScreen');
     const progress = document.getElementById('splashProgress');
     setTimeout(()=>{ progress.style.width='100%'; }, 100);
     setTimeout(()=>{ splash.style.opacity='0'; setTimeout(()=>splash.style.display='none',500); }, 2800);
 
-    // 6. Поиск и профиль
     bindSearch();
     loadProfile();
 
-    // 7. Главная
     document.getElementById('view-home').classList.remove('hidden');
     renderViewContent('home');
     updateCartUI();
 
-    // 8. Deep link
     const urlParams = new URLSearchParams(window.location.search);
     const productId = urlParams.get('product');
     if(productId && products.find(p => p.id == productId)) {
@@ -1669,8 +1642,6 @@ window.addEventListener('DOMContentLoaded', ()=>{
         }, 500);
     }
 
-    // 9. Баннер установки (PWA)
-    // Показываем через 4 секунды после загрузки (пользователь уже осмотрелся)
     setTimeout(() => {
         maybeShowInstallBanner();
     }, 4000);
